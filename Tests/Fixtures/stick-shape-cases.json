@@ -1,0 +1,347 @@
+[
+ {
+  "name": "centre",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0,
+  "y": 0,
+  "out": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "inside the dead zone",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.06,
+  "y": 0.05,
+  "out": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "on the dead zone (axis)",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.1,
+  "y": 0,
+  "out": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "on the dead zone (diagonal)",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.06,
+  "y": 0.08,
+  "out": [
+   0,
+   0
+  ]
+ },
+ {
+  "name": "just past the dead zone",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0,
+  "y": -0.101,
+  "out": [
+   0,
+   -0.000001234572891917196
+  ]
+ },
+ {
+  "name": "half way",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.3,
+  "y": 0.4,
+  "out": [
+   0.11851854199244727,
+   0.15802471873201007
+  ]
+ },
+ {
+  "name": "full right",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 1,
+  "y": 0,
+  "out": [
+   1,
+   0
+  ]
+ },
+ {
+  "name": "full left",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": -1,
+  "y": 0,
+  "out": [
+   -1,
+   0
+  ]
+ },
+ {
+  "name": "corner past the circle",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 1,
+  "y": 1,
+  "out": [
+   0.7071067690849304,
+   0.7071067690849304
+  ]
+ },
+ {
+  "name": "corner, negative",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": -0.9,
+  "y": -0.9,
+  "out": [
+   -0.7071067690849304,
+   -0.7071067690849304
+  ]
+ },
+ {
+  "name": "linear",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 1
+  },
+  "x": 0.55,
+  "y": 0,
+  "out": [
+   0.5000000596046448,
+   0
+  ]
+ },
+ {
+  "name": "curve 1.5",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 1.5
+  },
+  "x": 0.4,
+  "y": 0.3,
+  "out": [
+   0.23703706706011826,
+   0.17777780471024807
+  ]
+ },
+ {
+  "name": "curve 3",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 3
+  },
+  "x": -0.5,
+  "y": 0.5,
+  "out": [
+   -0.21704642692681717,
+   0.21704642692681717
+  ]
+ },
+ {
+  "name": "outer ring reached",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0.15,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.85,
+  "y": 0,
+  "out": [
+   1,
+   0
+  ]
+ },
+ {
+  "name": "inside the outer ring",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0.15,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.6,
+  "y": -0.2,
+  "out": [
+   0.47815132984029063,
+   -0.15938377160648365
+  ]
+ },
+ {
+  "name": "past the outer ring",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0.15,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.7,
+  "y": 0.6,
+  "out": [
+   0.7592566013336182,
+   0.6507914066314697
+  ]
+ },
+ {
+  "name": "axis drop keeps a straight push straight",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0.2,
+   "exponent": 2
+  },
+  "x": 0.9,
+  "y": 0.1,
+  "out": [
+   0.7962018110735443,
+   0
+  ]
+ },
+ {
+  "name": "axis drop, vertical",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0.2,
+   "exponent": 2
+  },
+  "x": -0.05,
+  "y": -0.7,
+  "out": [
+   0,
+   -0.44595428409774485
+  ]
+ },
+ {
+  "name": "axis drop, diagonal kept",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0.2,
+   "exponent": 2
+  },
+  "x": 0.5,
+  "y": 0.5,
+  "out": [
+   0.3217585401398413,
+   0.3217585401398413
+  ]
+ },
+ {
+  "name": "axis at its largest",
+  "shape": {
+   "dead": 0.1,
+   "outer": 0,
+   "axis": 0.5,
+   "exponent": 2
+  },
+  "x": 0.4,
+  "y": 0.25,
+  "out": [
+   0.14464150759197825,
+   0.09040094351581818
+  ]
+ },
+ {
+  "name": "largest dead zone",
+  "shape": {
+   "dead": 0.9,
+   "outer": 0,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.95,
+  "y": 0,
+  "out": [
+   0.25,
+   0
+  ]
+ },
+ {
+  "name": "dead + outer at the limit",
+  "shape": {
+   "dead": 0.5,
+   "outer": 0.45,
+   "axis": 0,
+   "exponent": 2
+  },
+  "x": 0.52,
+  "y": 0,
+  "out": [
+   0.15999962389469147,
+   0
+  ]
+ },
+ {
+  "name": "everything at once",
+  "shape": {
+   "dead": 0.2,
+   "outer": 0.1,
+   "axis": 0.3,
+   "exponent": 1.5
+  },
+  "x": -0.35,
+  "y": 0.6,
+  "out": [
+   -0.29928348721802284,
+   0.5130574016018565
+  ]
+ }
+]

@@ -1,0 +1,721 @@
+{
+  "note": "What each feature is, in words for someone who sees it for the first time. The website shows it behind the question mark. `keys` are the factory defaults. `prompt` is an id in docs/agent-prompts.json.",
+  "topics": [
+    {
+      "id": "about",
+      "at": [
+        0,
+        0.3
+      ],
+      "prompt": "install",
+      "name": {
+        "zh": "DS Control",
+        "en": "DS Control"
+      },
+      "line": {
+        "zh": "初次了解，从这里开始",
+        "en": "New here? Start with this"
+      },
+      "what": {
+        "zh": "DS Control 是一款免费的电脑软件。安装后，用一只 PS5 手柄就能完成语音输入、点击和打开应用，不必一直坐在键盘前。它适合每天与 AI Agent 协作的人：说出需求，查看结果，按键确认。",
+        "en": "A free app for your computer. With it, you can sit back with a PS5 controller, talk, click and open apps, and the computer follows. It fits people who work with AI Agents every day: say what you want, look at the result, press a button."
+      },
+      "ask": {
+        "zh": [
+          [
+            "什么是 Agent？",
+            "能够代替你操作电脑的 AI，例如 Claude Code、Codex。用日常语言说明任务，它会自行完成。"
+          ],
+          [
+            "提示词如何使用？",
+            "点击“复制”，粘贴到你的 Agent 并发送。它会按内容执行，需要你操作时会给出提示。"
+          ],
+          [
+            "需要准备什么？",
+            "一只 PS5 的 DualSense 手柄，以及一台 Mac（Apple 芯片，macOS 14 或更高版本）或 Windows 11 电脑。"
+          ]
+        ],
+        "en": [
+          [
+            "What is an Agent?",
+            "An AI that can act on your computer, such as Claude Code or Codex. You tell it what you want in everyday words, and it does it."
+          ],
+          [
+            "How do I use a prompt?",
+            "Press Copy, open your Agent, paste, send. It does the work and tells you when it needs you."
+          ],
+          [
+            "What do I need?",
+            "A PS5 DualSense controller, and a Mac (Apple silicon, macOS 14 or later) or a Windows 11 PC."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "wireless",
+      "at": [
+        0.3,
+        0.85
+      ],
+      "prompt": "wireless",
+      "name": {
+        "zh": "真无线",
+        "en": "Truly wireless"
+      },
+      "line": {
+        "zh": "无需连线，功能完整",
+        "en": "No cable, nothing missing"
+      },
+      "what": {
+        "zh": "多数手柄软件需要连接数据线，才能提供完整的震动和声音。DS Control 在蓝牙下同样支持手柄麦克风、细腻震动和自适应扳机，使用时不受线缆限制。",
+        "en": "Many controller apps need a cable for full haptics and sound. DS Control has them over Bluetooth too: the built-in microphone, fine haptics, and triggers that stiffen and loosen. With no cable, you can really lean back."
+      },
+      "keys": {
+        "zh": [
+          [
+            "Create + PS",
+            "先关闭手柄，再同时按住 5 秒。灯条闪烁后，可在蓝牙列表中找到它"
+          ],
+          [
+            "PS",
+            "配对后，按一下即可连接"
+          ]
+        ],
+        "en": [
+          [
+            "Create + PS",
+            "Turn the controller off, then hold both for 5 seconds. When the light bar blinks, find it in Bluetooth"
+          ],
+          [
+            "PS",
+            "After that, one press connects it"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "没有蓝牙可以使用吗？",
+            "可以，用 USB 线连接即可。需要支持数据传输的线，仅能充电的线不适用。"
+          ],
+          [
+            "Windows 有什么不同？",
+            "在蓝牙下使用手柄麦克风仍是实验功能，需要另外安装驱动。"
+          ]
+        ],
+        "en": [
+          [
+            "Can I use a cable instead?",
+            "Yes, USB works too. Use a cable that carries data, not a charge-only one."
+          ],
+          [
+            "And on Windows?",
+            "Using the controller's microphone over Bluetooth is still experimental there and needs an extra driver."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "talk",
+      "at": [
+        0.85,
+        1.5
+      ],
+      "prompt": "talk",
+      "name": {
+        "zh": "语音输入",
+        "en": "Talk to type"
+      },
+      "line": {
+        "zh": "按住说话，松开即成文字",
+        "en": "Hold, speak, let go. It’s typed"
+      },
+      "what": {
+        "zh": "对着手柄说话，文字会出现在光标所在的位置，适用于各种应用。写消息、写文档、向 Agent 布置任务，都可以用语音完成。发送需要连续三个动作，避免误触。",
+        "en": "Speak into the controller and the words appear at your cursor, in any app. Write messages, documents or tasks for your Agent without typing. Sending takes three moves in a row, so a slip never sends anything."
+      },
+      "keys": {
+        "zh": [
+          [
+            "触控板",
+            "按住说话，松开停止"
+          ],
+          [
+            "L1 → ↓ → R2",
+            "按住 L1，按一下 ↓，再将 R2 压到底，即可发送"
+          ]
+        ],
+        "en": [
+          [
+            "Touchpad",
+            "Hold to talk, release to stop"
+          ],
+          [
+            "L1 → ↓ → R2",
+            "Hold L1, tap ↓, then pull R2 all the way. Only then is it sent"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "需要另外安装软件吗？",
+            "需要一款支持语音的输入法，中文推荐豆包输入法。DS Control 负责触发它的语音键，本身不识别语音。"
+          ],
+          [
+            "说错时如何修改？",
+            "发送之前，文字只停留在输入框中。按 △ 可以删除光标前的文字。"
+          ]
+        ],
+        "en": [
+          [
+            "Do I need anything else?",
+            "Yes, a dictation app that types while you hold its key. DS Control presses that key for you; it does not recognise speech itself."
+          ],
+          [
+            "What if I misspeak?",
+            "Until you send, it is only text on the screen. Press △ to delete backwards."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "reach",
+      "at": [
+        1.5,
+        2.5
+      ],
+      "prompt": "reach",
+      "name": {
+        "zh": "鼠标与 Reach",
+        "en": "Mouse and Reach"
+      },
+      "line": {
+        "zh": "移动光标，或直接选中目标",
+        "en": "Glide there, or jump there"
+      },
+      "what": {
+        "zh": "左摇杆相当于鼠标，支持点击、拖动和滚动。Reach 更加快捷：双击 L1，屏幕上可点击的位置会全部标出，用十字键即可跳到目标，无需反复对准。",
+        "en": "The left stick is your mouse: click, drag, scroll. Reach is faster: double-tap L1 and everything you can click is marked. Jump to the one you want with the D-pad instead of aiming."
+      },
+      "keys": {
+        "zh": [
+          [
+            "左摇杆",
+            "移动光标"
+          ],
+          [
+            "✕",
+            "点击；按住可拖动"
+          ],
+          [
+            "○",
+            "右键"
+          ],
+          [
+            "右摇杆",
+            "滚动"
+          ],
+          [
+            "L1 L1",
+            "双击打开 Reach，十字键选择，✕ 点击"
+          ]
+        ],
+        "en": [
+          [
+            "Left stick",
+            "Move the pointer"
+          ],
+          [
+            "✕",
+            "Click. Hold to drag"
+          ],
+          [
+            "○",
+            "Right-click"
+          ],
+          [
+            "Right stick",
+            "Scroll"
+          ],
+          [
+            "L1 L1",
+            "Double-tap for Reach, pick with the D-pad, press ✕"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "网页中可以使用 Reach 吗？",
+            "可以，支持 Chrome 和 Edge。需要先安装浏览器扩展 DSV。它已包含在软件中，不在 Chrome 应用商店上架，开启浏览器的开发者模式即可加载。"
+          ]
+        ],
+        "en": [
+          [
+            "Does Reach work on web pages?",
+            "Yes, in Chrome and Edge, once you add our browser extension DSV. It comes with the app, not from the Chrome Web Store: turn on Developer mode in the browser and load it."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "dive",
+      "at": [
+        2.5,
+        3.5
+      ],
+      "prompt": "dive",
+      "name": {
+        "zh": "Free Dive",
+        "en": "Free Dive"
+      },
+      "line": {
+        "zh": "Agent 执行，由你授权",
+        "en": "The Agent acts, you nod"
+      },
+      "what": {
+        "zh": "让 AI 直接操作电脑：打开应用、填写表单、点击按钮。每次操作之前，手柄会震动三下，屏幕显示即将执行的内容。按 ✕ 授权，按 ○ 拒绝。整个过程由你掌控，无需时刻盯着屏幕。",
+        "en": "Let the AI work your computer directly: open apps, fill forms, press buttons. Before it acts, the controller knocks and the screen shows what it wants to do. It goes ahead only when you press ✕, and stops when you press ○."
+      },
+      "keys": {
+        "zh": [
+          [
+            "✕",
+            "授权当前步骤"
+          ],
+          [
+            "○",
+            "拒绝并停止"
+          ],
+          [
+            "Create + Options",
+            "同时按住，立即收回控制权"
+          ]
+        ],
+        "en": [
+          [
+            "✕",
+            "Allow this step"
+          ],
+          [
+            "○",
+            "Refuse, stop"
+          ],
+          [
+            "Create + Options",
+            "Hold both to take back control at once"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "它会擅自改动我的内容吗？",
+            "默认情况下，每一步改动都需要你授权。如需放宽，只能由你在手柄上确认，Agent 无法自行更改。"
+          ],
+          [
+            "可以为不同应用分别设置吗？",
+            "可以。每个应用、每个网站都能单独选择：直接执行、需要确认，或仅指出位置，由你来按。"
+          ]
+        ],
+        "en": [
+          [
+            "Could it mess things up?",
+            "By default, every step that changes something needs your yes. Only you can loosen that, by confirming on the controller. The Agent can’t."
+          ],
+          [
+            "Can I set it per app?",
+            "Yes. For each app and each website, choose: act directly, ask first, or only point and let you press."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "aida",
+      "at": [
+        3.5,
+        4.5
+      ],
+      "prompt": "aida",
+      "name": {
+        "zh": "AIDA",
+        "en": "AIDA"
+      },
+      "line": {
+        "zh": "一句话，完成设置",
+        "en": "Say it, and it’s set"
+      },
+      "what": {
+        "zh": "AIDA 是内置的语音助手。按两个键呼出，直接说出需求，例如调硬扳机、更换主题、每 45 分钟提醒喝水，它会完成相应设置。AIDA 也能协助撰写回复和发送邮件。",
+        "en": "AIDA is a small assistant you call from the controller. Press two buttons and say what you want in plain words: firmer triggers, another colour, remind me to drink water every 45 minutes. It makes the change, so you never dig through settings. It can write replies and send mail too."
+      },
+      "keys": {
+        "zh": [
+          [
+            "L1 + R1",
+            "呼出，再按一次收起"
+          ],
+          [
+            "触控板",
+            "按住说话"
+          ]
+        ],
+        "en": [
+          [
+            "L1 + R1",
+            "Call it. Press again to put it away"
+          ],
+          [
+            "Touchpad",
+            "Hold to talk to it"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "AIDA 需要额外配置吗？",
+            "需要连接电脑上的一个 Agent，例如 Claude Code、Codex 或 DeepSeek Harness。它使用你自己的账号，DS Control 不另外收费。"
+          ],
+          [
+            "设置不满意怎么办？",
+            "每次改动都可以撤回，对 AIDA 说“撤回”即可。"
+          ]
+        ],
+        "en": [
+          [
+            "Does it work on its own?",
+            "It uses an Agent already on your computer, such as Claude Code, Codex or DeepSeek Harness, with your own account. DS Control charges nothing."
+          ],
+          [
+            "What if I don’t like a change?",
+            "Every change to the settings can be undone. Just tell it to undo."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "loadout",
+      "at": [
+        3.5,
+        4.5
+      ],
+      "prompt": "loadout",
+      "name": {
+        "zh": "装备栏",
+        "en": "Loadout"
+      },
+      "line": {
+        "zh": "常用内容，一推即达",
+        "en": "Your favourites, one flick away"
+      },
+      "what": {
+        "zh": "类似游戏中的武器轮盘。放入常用的网站、应用和操作，按住两个键，装备栏会在光标旁展开，用摇杆指向目标，松开即可打开。内容较多时，可以用文件夹分类。",
+        "en": "Like a weapon wheel in a game. Put in the sites, apps and actions you use most. Hold two buttons and it opens around your pointer; point with the stick, let go, and it runs. When it fills up, add folders."
+      },
+      "keys": {
+        "zh": [
+          [
+            "L2 + R2",
+            "按住展开"
+          ],
+          [
+            "摇杆",
+            "指向目标，松开即打开"
+          ]
+        ],
+        "en": [
+          [
+            "L2 + R2",
+            "Hold to open"
+          ],
+          [
+            "Stick",
+            "Point at one, let go to run it"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "不同应用可以使用不同的装备栏吗？",
+            "可以。例如在浏览器中放置常用网页，在编程软件中放置常用命令。"
+          ]
+        ],
+        "en": [
+          [
+            "Can each app have its own?",
+            "Yes. Keep favourite pages in the browser, for example, and common commands in your code editor."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "hop",
+      "at": [
+        4.5,
+        5.5
+      ],
+      "prompt": "hop",
+      "name": {
+        "zh": "Hop 多机跳转",
+        "en": "Hop"
+      },
+      "line": {
+        "zh": "一只手柄，几台电脑",
+        "en": "One controller, several computers"
+      },
+      "what": {
+        "zh": "同时使用 Mac 和 Windows 时，无需更换手柄，也无需重新配对。按下组合键，手柄即可从一台电脑跳转到另一台，麦克风和震动同步切换。",
+        "en": "A Mac here, a Windows PC there: no second controller, no pairing again. Press two buttons and the controller hops from one to the other. The microphone and haptics go with it."
+      },
+      "keys": {
+        "zh": [
+          [
+            "L1 + △",
+            "按住 L1，再按 △ 跳转；重复一次即可返回"
+          ]
+        ],
+        "en": [
+          [
+            "L1 + △",
+            "Hold L1 and tap △ to hop over. Again to hop back"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "如何连接两台电脑？",
+            "两台电脑安装相同版本的 DS Control，接入同一网络，并在设置中填写相同的口令。"
+          ],
+          [
+            "最多支持几台？",
+            "可以填 8 台的地址，同一网络里自动找到的不算在内。每按一次去下一台，最后回到自己这台。"
+          ]
+        ],
+        "en": [
+          [
+            "How do I link them?",
+            "Install the same version of DS Control on both, join the same network, and enter the same passphrase in the settings."
+          ],
+          [
+            "How many computers?",
+            "Up to 8 by address, and any others found on the same network. Each press goes to the next one, then back home."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "remind",
+      "at": [
+        5.5,
+        6.5
+      ],
+      "prompt": "remind",
+      "name": {
+        "zh": "Reminders 提醒",
+        "en": "Reminders"
+      },
+      "line": {
+        "zh": "准时提醒，不错过安排",
+        "en": "When it’s time, it tells you"
+      },
+      "what": {
+        "zh": "喝水、用餐、开会、休息眼睛，到达设定时间后，手柄会通过震动、灯光和语音提醒你。即使专注于工作，也不会错过。",
+        "en": "Water, lunch, a meeting, a rest for your eyes. When it’s time, the controller buzzes, lights up and says so out loud. It remembers when you’re too busy to."
+      },
+      "ask": {
+        "zh": [
+          [
+            "会打扰工作吗？",
+            "提醒时段由你决定，可以限定为工作日、特定时段，或仅在使用手柄时提醒。音量同样可以调节。"
+          ],
+          [
+            "可以更换提醒语音吗？",
+            "可以，支持自行录音或导入声音文件。"
+          ]
+        ],
+        "en": [
+          [
+            "Will it bother me?",
+            "That’s up to you. Limit it to workdays, to certain hours, or to when you’re using the controller, and set the volume."
+          ],
+          [
+            "Can it say something else?",
+            "Yes. Record your own line or add a sound file."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "memo",
+      "at": [
+        6.5,
+        7.5
+      ],
+      "prompt": "memo",
+      "name": {
+        "zh": "Snap Memo 随手记",
+        "en": "Snap Memo"
+      },
+      "line": {
+        "zh": "随时开口，即刻记录",
+        "en": "Say it before you forget it"
+      },
+      "what": {
+        "zh": "有想法时，双击按键即可开始录音，无需中断手头的工作。内容会转为文字，保存在你的电脑上。Agent 还能将其整理为清晰的要点。",
+        "en": "When an idea strikes, double-tap and say it. No need to stop what you’re doing or find a place to write. It becomes a text note on your own computer, and your Agent can tidy it into clear points."
+      },
+      "keys": {
+        "zh": [
+          [
+            "R1 R1",
+            "双击开始，再次双击结束"
+          ],
+          [
+            "✕",
+            "保存"
+          ]
+        ],
+        "en": [
+          [
+            "R1 R1",
+            "Double-tap to start, double-tap to stop"
+          ],
+          [
+            "✕",
+            "Save"
+          ]
+        ]
+      },
+      "ask": {
+        "zh": [
+          [
+            "动画中的 issue 是什么？",
+            "开发者用来记录问题和想法的条目，保存在 GitHub 网站上。随手记可以将你的语音直接转为一条 issue。"
+          ],
+          [
+            "没有 GitHub 账号可以使用吗？",
+            "可以，随手记本身就能独立使用。需要提交 issue 时，再注册账号并安装 GitHub CLI 即可。"
+          ]
+        ],
+        "en": [
+          [
+            "What is the issue in the animation?",
+            "A ticket that people who make software use for problems and ideas. It lives on a website called GitHub. Snap Memo can turn what you said into one."
+          ],
+          [
+            "Can I use it without GitHub?",
+            "Yes. It is a notebook first. If you want to raise issues later, you can add a GitHub account and the GitHub CLI then."
+          ]
+        ]
+      },
+      "also": {
+        "prompt": "github",
+        "zh": "将随手记提交为 GitHub issue",
+        "en": "To turn notes into GitHub issues"
+      }
+    },
+    {
+      "id": "lab",
+      "at": [
+        7.5,
+        8.5
+      ],
+      "name": {
+        "zh": "实验室",
+        "en": "The Lab"
+      },
+      "line": {
+        "zh": "工作之余，放松片刻",
+        "en": "Take a break and play"
+      },
+      "what": {
+        "zh": "实验室目前有两个互动体验。空中绘画：以手柄为画笔，在空中画出立体线条。掷骰子：摇动手柄，骰子的每次碰撞都有对应的触感。",
+        "en": "Two small toys. Air drawing: the controller is your brush, and turning it in the air draws lines in 3D. Dice: shake the controller and feel each die hit the box."
+      },
+      "keys": {
+        "zh": [
+          [
+            "PS",
+            "按住约 1 秒，打开 DS Control 窗口，进入“实验室”"
+          ],
+          [
+            "R2",
+            "空中绘画：按住即可落笔"
+          ]
+        ],
+        "en": [
+          [
+            "PS",
+            "Hold for about a second to open DS Control, then go to Lab"
+          ],
+          [
+            "R2",
+            "Air drawing: pull to draw"
+          ]
+        ]
+      },
+      "none": {
+        "zh": "实验室无需 Agent 演示，拿起手柄即可体验。",
+        "en": "No Agent needed here. Pick up the controller and play."
+      }
+    },
+    {
+      "id": "stretch",
+      "at": [
+        8.5,
+        9.5
+      ],
+      "prompt": "stretch",
+      "name": {
+        "zh": "离开桌面",
+        "en": "Leave the desk"
+      },
+      "line": {
+        "zh": "起身活动，工作继续",
+        "en": "Stand up. Work goes on"
+      },
+      "what": {
+        "zh": "我们开发这款软件，是因为自己和朋友都曾因久坐影响健康。手柄没有线缆，站立或走动时也能输入语音，Agent 会继续工作。连续使用一段时间后，它还会提醒你起身活动。",
+        "en": "We made this because we and our friends sat too long, and our bodies complained first. With no cable, you can talk standing up or walking around while the Agent keeps working. After a while, the controller asks you to get up and move."
+      },
+      "ask": {
+        "zh": [
+          [
+            "可以离电脑多远？",
+            "取决于蓝牙信号。同一房间内通常没有问题，隔墙时信号会减弱。看不清屏幕时，请先不要让 Agent 执行需要确认的操作。"
+          ]
+        ],
+        "en": [
+          [
+            "How far can I walk?",
+            "It depends on the Bluetooth signal. The same room is usually fine; walls make it worse. If you can’t read the screen, don’t approve steps you can’t see."
+          ]
+        ]
+      }
+    },
+    {
+      "id": "end",
+      "at": [
+        9.5,
+        11
+      ],
+      "prompt": "install",
+      "name": {
+        "zh": "开始安装",
+        "en": "Put it on your computer"
+      },
+      "line": {
+        "zh": "将提示词发送给 Agent",
+        "en": "One message to your Agent does it"
+      },
+      "what": {
+        "zh": "复制提示词，粘贴到电脑上的 Agent。它会完成下载、安装和检查，并逐步提示需要你操作的部分。如需自行安装，请继续向下滚动查看步骤。",
+        "en": "Copy the message below and paste it to the Agent on your computer. It downloads, installs and checks everything, and walks you through the few clicks only you can make. Prefer to do it yourself? The steps are further down."
+      }
+    }
+  ]
+}

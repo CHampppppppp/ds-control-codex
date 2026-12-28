@@ -1,0 +1,82 @@
+/* blocks-bench-lab · 全屏、板上的区域。Theme variables and the scale only; square corners. */
+
+/* FullScreen: the whole window, the paper; the bottom 48 stays for the footer (the pad layer puts it inside the open
+   dialog). One row on top, the rest is the body's: a child fills it without measuring anything. */
+.b-full { position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: var(--space-16) var(--space-24) 48px; border: 0; overflow: hidden;
+  display: grid; grid-template-rows: auto minmax(0, 1fr); gap: var(--space-12);
+  background: var(--paper); color: var(--ink); }
+.b-full:not([open]) { display: none; }
+.b-full::backdrop { background: var(--paper); }
+@media (prefers-reduced-motion: no-preference) {
+  .b-full[open] { animation: b-full-wipe var(--motion-page) var(--motion-ease); }   /* as long as its cue (moment) */
+}
+@keyframes b-full-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+[data-degrade~="reduced"] .b-full[open] { animation: none; }
+.b-full-bar { display: grid; min-width: 0; }
+.b-full-body { display: grid; grid-template-rows: minmax(0, 1fr); grid-auto-rows: auto; min-height: 0; min-width: 0; }
+.b-full-body > :first-child { min-height: 0; height: 100%; }
+
+/* SlabPanel: no card, the slab's colours. */
+.b-slab-panel { display: grid; gap: var(--space-16); box-sizing: border-box; width: 100%; min-width: 0; color: var(--on-slab); }
+.b-slab-panel:not([data-stage]) { padding: var(--space-16) var(--space-24) var(--space-24); }
+.b-slab-panel-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8) var(--space-24); min-width: 0; }
+.b-slab-panel-names { display: grid; gap: var(--space-4); min-width: 0; flex: 1 1 auto; }
+.b-slab-panel .b-slab-panel-title { margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; color: var(--on-slab); }
+.b-slab-panel-name { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.b-slab-panel-name .b-slab-panel-title { min-width: 0; overflow-wrap: anywhere; }
+/* The name being edited stays as large as the title it stands for. */
+.b-slab-panel-name > .b-field { flex: 1 1 auto; min-width: 0; }
+.b-slab-panel-name > .b-field[data-look="title"] > .ui-input { width: 100%; padding: 0; font-size: var(--text-heading); line-height: 1.1; }
+.b-slab-panel .b-slab-panel-hint { margin: 0; font-size: var(--text-hint); line-height: 1.5; color: var(--on-slab-2); }
+.b-slab-panel-reading { font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1; letter-spacing: -0.04em;
+  font-variant-numeric: tabular-nums; color: var(--on-slab); }
+.b-slab-panel-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.b-slab-panel-body { display: grid; gap: var(--space-12); min-width: 0; }
+/* The settings stand on the slab (no box): one left edge for the title, the plain rows and the option rows (blocks.css). */
+.b-slab-panel-body .b-opt-group-title:not(.b-sheet *) { margin-left: 0; color: var(--on-slab-2); }
+.b-slab-panel-body .b-opt-group > :is(.b-hint, .b-notice, .b-inline):not(.b-sheet *), .b-slab-panel-body :is(.b-opt-mark, .b-rows > .b-error):not(.b-sheet *) { margin-inline: 0; padding-inline: 0; }
+.b-slab-panel-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); color: var(--on-slab-2); }
+.b-slab-panel .b-hint:not(.b-sheet *), .b-slab-panel .b-notice:not(.b-sheet *) { color: var(--on-slab-2); }
+/* stage: a frame for a 3D scene, the slab showing through; everything in it in one cell. */
+.b-slab-panel[data-stage] > .b-slab-panel-body { position: relative; display: grid; grid-template: minmax(360px, 1fr) / minmax(0, 1fr); gap: 0; }
+.b-slab-panel[data-stage] > .b-slab-panel-body > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+/* The page's 「更多」 fold (pad/More) on the slab: in the slab's second ink, not the page's muted grey. */
+.b-slab-panel .pad-more-head:not(.b-sheet *) { color: var(--on-slab-2); }
+.b-slab-panel .pad-more-head:not(.b-sheet *):hover { color: var(--on-slab); }
+
+/* SceneLayout (REFIT · 场景页): the scene from the bar above to the bottom bar, one side column of options. The scene's
+   canvas bleeds over the whole page (core/stage `bleedTo`), so what is read over it and the side column stand above it. */
+.b-scene { display: grid; grid-template-columns: minmax(0, 1fr) var(--b-scene-side); column-gap: var(--b-scene-gap);
+  height: var(--b-pane, 60vh); min-width: 0; }
+.b-scene-stage { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: 0; }
+.b-scene-stage > * { grid-area: 1 / 1; min-width: 0; min-height: 0; }
+.b-scene-over { position: relative; z-index: 1; align-self: start; justify-self: start; display: grid; gap: var(--space-4);
+  padding: var(--space-16) var(--space-8); pointer-events: none; color: var(--on-slab); }
+.b-scene-over output { font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; letter-spacing: -0.02em; font-variant-numeric: tabular-nums; }
+.b-scene-over p { margin: 0; font-size: var(--text-hint); color: var(--on-slab-2); }
+.b-scene-side { position: relative; z-index: 1; display: grid; gap: var(--space-16); align-content: start; min-width: 0;
+  max-height: 100%; box-sizing: border-box; padding: var(--space-16) var(--space-8) var(--space-24); margin-inline: calc(-1 * var(--space-8));
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+/* Full screen: the window is the page. The slab under the scene is drawn here (the app's own slab is behind the layer).
+   FIX-1208 ①: it runs under the whole window, and the options are one sheet (片) standing on it at the right: as tall
+   and as wide as they are (at most 280px, `sceneFullSide`), with --cast-1 like every sheet on the slab. */
+.b-full[data-scene] { padding: 0 0 48px; grid-template-rows: minmax(0, 1fr); gap: 0; }
+.b-full[data-scene] > .b-full-body { padding-inline: var(--space-16); }
+.b-scene[data-full] > .b-scene-stage::before { content: ""; position: absolute; z-index: -1; top: 0; bottom: 0; left: -100vw; right: -100vw;
+  background: var(--slab-base); }
+/* 侧栏里的行没有左右的空，组里的说明也从同一条线起。 */
+.b-scene-side .b-opt-group > :is(.b-hint, .b-notice, .b-inline) { margin-inline: 0; }
+.b-scene[data-full] > .b-scene-side { align-self: start; margin: var(--space-16) 0 0; padding: var(--space-12) var(--space-16) var(--space-16);
+  background: var(--paper); box-shadow: var(--cast-1); }
+/* R3-03 (§3.13 A.5): too narrow for the scene beside its column under this lean: the column goes under the scene. */
+.b-scene[data-stacked] { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(320px, 1fr) auto; height: auto; }
+.b-scene[data-stacked] > .b-scene-side { max-height: none; }
+@media (max-width: 760px) {
+  .b-scene { grid-template-columns: minmax(0, 1fr); grid-template-rows: minmax(320px, 1fr) auto; height: auto; }
+  .b-scene-side { max-height: none; }
+}
+
+/* FigureSide: the figure is placed by the page (absolute, on the slab); the rows are one column beside it. */
+.b-figure-side { position: relative; }
+.b-figure-side-rows { display: grid; gap: var(--space-24); align-content: start; padding-top: var(--space-32); padding-bottom: var(--space-24); }

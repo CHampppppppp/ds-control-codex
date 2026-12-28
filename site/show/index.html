@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Control 样片</title>
+<!--
+  一套动画，两种放法。舞台在 stage.js，文案和时间在 score.js，三维在 pad.js。
+    网页：index.html        滚动推着手柄往下飞，停下来的那一节自己演
+    视频：index.html?film   按时间放；?film&t=8.2 停在某一刻；window.film 给导出脚本用
+    英文：加 &lang=en（网页上点右上角的 EN）。中英文案都在 score.js 的 WORDS，一套动画两种语言
+    版本迭代的循环：index.html?tower 只放它自己；平时在网页最底下（tower.js，素材由 pages.mjs 生成），再下面是页脚：仓库、友情链接、鸣谢
+  从仓库根目录起静态服务再打开（three 从 ui/node_modules 读）。
+-->
+<script type="importmap">{ "imports": { "three": "/ui/node_modules/three/build/three.module.js", "three/addons/": "/ui/node_modules/three/examples/jsm/" } }</script>
+<link rel="stylesheet" href="show.css">
+</head>
+<body>
+<nav><b>DS <i>CONTROL</i></b><span><button id="roll" aria-pressed="true"></button><button id="play" aria-pressed="false"></button><button id="lang"></button></span></nav>
+<main id="scroll"><div id="pin"><div id="stage"></div></div></main>
+<section id="tower"></section>
+<footer id="foot"></footer>
+<script type="module">
+import { createStage } from './stage.js'
+import { createTower } from './tower.js'
+import { FILM, LENGTH, LOOP, TOTAL, COPY, LANG, posAt } from './score.js'
+
+const query = new URLSearchParams(location.search), alone = query.has('tower'), film = !alone && (query.has('film') || query.has('t'))
+document.documentElement.lang = LANG === 'en' ? 'en' : 'zh-Hans'; ['roll', 'play', 'lang'].forEach((id, i) => { document.getElementById(id).textContent = COPY.nav[i] })
+document.getElementById('lang').onclick = () => { const next = LANG === 'en' ? 'zh' : 'en'; try { sessionStorage.setItem('lang', next) } catch {} location.reload() }
+{ // 页脚
+  const F = COPY.foot, foot = document.getElementById('foot'), add = (tag, parent, text, href) => { const n = document.createElement(tag); if (text) n.textContent = text; if (href) { n.href = href; n.target = '_blank'; n.rel = 'noopener' } parent.append(n); return n }
+  const home = add('div', foot), list = add('div', foot), thanks = add('div', foot); add('strong', home, 'DS Control'); add('a', home, COPY.repo, 'https://' + COPY.repo)
+  add('h2', list, F.friends); for (const [name, note, href] of F.links) add('span', add('a', list, name, href), note); add('h2', thanks, F.thanks); add('p', thanks, F.words)
+}
+document.body.classList.toggle('film', film || alone); document.body.classList.toggle('tower', alone)
+await Promise.all(['900 40px Lat', '500 40px Lat', '900 40px Hei', '500 40px Hei', '700 40px Din', '700 40px Code'].map(f => document.fonts.load(f, '让A')))
+const stage = alone ? null : await createStage(document.getElementById('stage'), { code: film }), tower = film ? null : await createTower(document.getElementById('tower')), still = matchMedia('(prefers-reduced-motion: reduce)').matches
+
+if (alone) {
+  window.film = { duration: tower.LOOP, fps: FILM.fps, seek: tower.draw }; tower.draw(Number(query.get('t') ?? 0))
+  if (query.has('play')) (function run(n) { tower.draw(n / 1000 % tower.LOOP); requestAnimationFrame(run) })(0)
+} else if (film) {
+  const seek = t => { const { pos, clock } = FILM.at(t); return stage.draw(pos, clock, t) }
+  window.film = { duration: FILM.duration, fps: FILM.fps, seek }
+  seek(Number(query.get('t') ?? 0))
+  if (query.has('play')) { const from = performance.now(); (function run(n) { seek((n - from) / 1000 % FILM.duration); requestAnimationFrame(run) })(from) }
+} else {
+  // 网页：滚一屏，长卷走一屏。到了一节停一段，那一节自己的钟开始走，走完从头再来。
+  const box = document.getElementById('scroll')
+  box.style.height = TOTAL * 100 + 'svh'
+  // 右上角：同一个舞台，换成按时间放。放完或者一滚动就回到网页
+  let playing = null; const roll = document.getElementById('roll'), play = document.getElementById('play')
+  const mode = from => { playing = from; play.setAttribute('aria-pressed', from != null); roll.setAttribute('aria-pressed', from == null) }
+  play.onclick = () => { scrollTo({ top: 0, behavior: 'instant' }); mode(performance.now()) }; roll.onclick = () => mode(null)
+  const clock = LENGTH.map((n, i) => still && !i ? n : 0), age = LENGTH.map(() => 0), poster = [0, 3.8, 3.6, 5.9, 7.7, 8.4, 2.8, 6, 6.2, 2.4, 9.5]; let last = performance.now(), spin = 0
+  if (scrollY > innerHeight * 0.3) clock[0] = LENGTH[0]
+  const frame = n => {
+    const dt = Math.min(0.05, (n - last) / 1000); last = n
+    if (playing != null) { const t = (n - playing) / 1000; if (t < FILM.duration && scrollY < 40) { const s = FILM.at(Math.max(0, t)); stage.draw(s.pos, s.clock, n / 1000); return requestAnimationFrame(frame) } if (t >= FILM.duration) scrollTo({ top: innerHeight * (TOTAL - 1), behavior: 'instant' }); mode(null) }
+    const pos = posAt(scrollY / innerHeight)
+    if (!still) clock[0] += dt * (pos > 0.02 && clock[0] < 5 ? 4 : 1) // 没看完开头就往下滚：把开头快进完
+    for (let i = 1; i < clock.length; i++) { const far = Math.abs(pos - i); clock[i] = far < 0.03 ? still ? poster[i] : (clock[i] + dt) % LOOP[i] : far < 0.6 ? clock[i] : 0; age[i] = far < 0.03 ? age[i] + dt : far < 0.6 ? age[i] : 0 } // 停在这一节才走，走开就从头。age 一直往上加，不跟着循环
+    const under = scrollY - innerHeight * (TOTAL - 1) // 塔露出来多少
+    if (under < innerHeight) stage.draw(pos, clock, still ? 0 : n / 1000, still ? age.map(() => 9) : age)
+    if (under > 0) { spin = still ? tower.still : (spin + dt) % tower.LOOP; tower.draw(spin) } else spin = 0
+    requestAnimationFrame(frame)
+  }
+  requestAnimationFrame(frame)
+}
+document.body.dataset.ready = '1'
+</script>
+</body>
+</html>

@@ -1,0 +1,981 @@
+{
+ "version": 1,
+ "about": "PICK-PAD: direction rules shared by browser-extension/lib/ds_gamepad_core.js and Sources/ds-pad/PickRules.swift. rect = [left, top, width, height]; viewport likewise (origin 0 for the web side). expect: an id, null for a wall / nothing, or {id, snapped} for snap.",
+ "rules": {
+  "coneDegrees": 60,
+  "sideWeight": 3,
+  "bandBonus": 10000,
+  "overlap": 0.25
+ },
+ "cases": [
+  {
+   "name": "grid: up",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "e",
+   "direction": "up",
+   "expect": "b"
+  },
+  {
+   "name": "grid: down",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "e",
+   "direction": "down",
+   "expect": "h"
+  },
+  {
+   "name": "grid: left",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "e",
+   "direction": "left",
+   "expect": "d"
+  },
+  {
+   "name": "grid: right",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "e",
+   "direction": "right",
+   "expect": "f"
+  },
+  {
+   "name": "grid: wall up",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "a",
+   "direction": "up",
+   "expect": null
+  },
+  {
+   "name": "grid: wall left",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "a",
+   "direction": "left",
+   "expect": null
+  },
+  {
+   "name": "grid: wall right",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "i",
+   "direction": "right",
+   "expect": null
+  },
+  {
+   "name": "grid: wall down",
+   "op": "next",
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "from": "i",
+   "direction": "down",
+   "expect": null
+  },
+  {
+   "name": "same row beats a nearer item off it (band bonus)",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 100, 100, 30]
+    },
+    {
+     "id": "row",
+     "rect": [600, 105, 100, 30]
+    },
+    {
+     "id": "near",
+     "rect": [250, 180, 100, 30]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "row"
+  },
+  {
+   "name": "beside is not ahead",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [400, 400, 100, 30]
+    },
+    {
+     "id": "side",
+     "rect": [420, 20, 100, 30]
+    },
+    {
+     "id": "far",
+     "rect": [900, 420, 100, 30]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "far"
+  },
+  {
+   "name": "an item inside the current one is not ahead",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [100, 100, 300, 100]
+    },
+    {
+     "id": "inner",
+     "rect": [150, 120, 50, 20]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": null
+  },
+  {
+   "name": "a slightly overlapping neighbour is still ahead (overlap)",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 100, 30]
+    },
+    {
+     "id": "next",
+     "rect": [40, 0, 100, 60]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "next"
+  },
+  {
+   "name": "sideways costs three times along (side weight)",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 10, 10]
+    },
+    {
+     "id": "wide",
+     "rect": [100, 60, 10, 10]
+    },
+    {
+     "id": "far",
+     "rect": [200, 17, 10, 6]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "far"
+  },
+  {
+   "name": "inside the 60° cone",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 10, 10]
+    },
+    {
+     "id": "in",
+     "rect": [100, 135, 10, 10]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "in"
+  },
+  {
+   "name": "outside the 60° cone",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 10, 10]
+    },
+    {
+     "id": "out",
+     "rect": [100, 190, 10, 10]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": null
+  },
+  {
+   "name": "cone: a 50° item counts only while the cone is wider than 45°",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 10, 10]
+    },
+    {
+     "id": "fifty",
+     "rect": [100, 114, 10, 10]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "fifty"
+  },
+  {
+   "name": "menu: down to the next item",
+   "op": "next",
+   "items": [
+    {
+     "id": "m1",
+     "rect": [500, 200, 220, 22]
+    },
+    {
+     "id": "m2",
+     "rect": [500, 222, 220, 22]
+    },
+    {
+     "id": "sep",
+     "rect": [500, 244, 220, 8]
+    },
+    {
+     "id": "m3",
+     "rect": [500, 252, 220, 22]
+    }
+   ],
+   "from": "m1",
+   "direction": "down",
+   "expect": "m2"
+  },
+  {
+   "name": "menu: up from the top is a wall",
+   "op": "next",
+   "items": [
+    {
+     "id": "m1",
+     "rect": [500, 200, 220, 22]
+    },
+    {
+     "id": "m2",
+     "rect": [500, 222, 220, 22]
+    }
+   ],
+   "from": "m1",
+   "direction": "up",
+   "expect": null
+  },
+  {
+   "name": "menu: down over a separator-sized item",
+   "op": "next",
+   "items": [
+    {
+     "id": "m2",
+     "rect": [500, 222, 220, 22]
+    },
+    {
+     "id": "m3",
+     "rect": [500, 252, 220, 22]
+    }
+   ],
+   "from": "m2",
+   "direction": "down",
+   "expect": "m3"
+  },
+  {
+   "name": "sidebar row: right goes to the content in its band",
+   "op": "next",
+   "items": [
+    {
+     "id": "s1",
+     "rect": [0, 100, 200, 24]
+    },
+    {
+     "id": "s2",
+     "rect": [0, 124, 200, 24]
+    },
+    {
+     "id": "s3",
+     "rect": [0, 148, 200, 24]
+    },
+    {
+     "id": "c1",
+     "rect": [260, 90, 120, 120]
+    },
+    {
+     "id": "c2",
+     "rect": [400, 90, 120, 120]
+    },
+    {
+     "id": "c3",
+     "rect": [260, 230, 120, 120]
+    }
+   ],
+   "from": "s2",
+   "direction": "right",
+   "expect": "c1"
+  },
+  {
+   "name": "sidebar row: down stays in the sidebar",
+   "op": "next",
+   "items": [
+    {
+     "id": "s1",
+     "rect": [0, 100, 200, 24]
+    },
+    {
+     "id": "s2",
+     "rect": [0, 124, 200, 24]
+    },
+    {
+     "id": "c1",
+     "rect": [260, 120, 120, 120]
+    }
+   ],
+   "from": "s1",
+   "direction": "down",
+   "expect": "s2"
+  },
+  {
+   "name": "toolbar: icons of mixed height in one row",
+   "op": "next",
+   "items": [
+    {
+     "id": "t1",
+     "rect": [10, 10, 28, 28]
+    },
+    {
+     "id": "t2",
+     "rect": [44, 14, 20, 20]
+    },
+    {
+     "id": "t3",
+     "rect": [70, 8, 80, 32]
+    },
+    {
+     "id": "body",
+     "rect": [10, 60, 600, 400]
+    }
+   ],
+   "from": "t2",
+   "direction": "right",
+   "expect": "t3"
+  },
+  {
+   "name": "toolbar: down to the body below",
+   "op": "next",
+   "items": [
+    {
+     "id": "t1",
+     "rect": [10, 10, 28, 28]
+    },
+    {
+     "id": "t2",
+     "rect": [44, 14, 20, 20]
+    },
+    {
+     "id": "body",
+     "rect": [10, 60, 600, 400]
+    }
+   ],
+   "from": "t2",
+   "direction": "down",
+   "expect": "body"
+  },
+  {
+   "name": "ties go to the first item",
+   "op": "next",
+   "items": [
+    {
+     "id": "from",
+     "rect": [0, 0, 100, 30]
+    },
+    {
+     "id": "x",
+     "rect": [300, 0, 100, 30]
+    },
+    {
+     "id": "y",
+     "rect": [300, 0, 100, 30]
+    }
+   ],
+   "from": "from",
+   "direction": "right",
+   "expect": "x"
+  },
+  {
+   "name": "a small button down to a wide row",
+   "op": "next",
+   "items": [
+    {
+     "id": "btn",
+     "rect": [300, 10, 40, 20]
+    },
+    {
+     "id": "row1",
+     "rect": [0, 60, 800, 30]
+    },
+    {
+     "id": "row2",
+     "rect": [0, 90, 800, 30]
+    }
+   ],
+   "from": "btn",
+   "direction": "down",
+   "expect": "row1"
+  },
+  {
+   "name": "initial: focused and visible",
+   "op": "initial",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "focused": "h",
+   "expect": "h"
+  },
+  {
+   "name": "initial: focused off screen falls back to the top-left third",
+   "op": "initial",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    },
+    {
+     "id": "off",
+     "rect": [100, 900, 100, 30]
+    }
+   ],
+   "focused": "off",
+   "expect": "e"
+  },
+  {
+   "name": "initial: no focus",
+   "op": "initial",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "expect": "e"
+  },
+  {
+   "name": "initial: nothing to pick",
+   "op": "initial",
+   "viewport": [0, 0, 1000, 800],
+   "items": [],
+   "expect": null
+  },
+  {
+   "name": "snap: still visible stays",
+   "op": "snap",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "a",
+     "rect": [100, 100, 100, 30]
+    },
+    {
+     "id": "b",
+     "rect": [400, 100, 100, 30]
+    },
+    {
+     "id": "c",
+     "rect": [700, 100, 100, 30]
+    },
+    {
+     "id": "d",
+     "rect": [100, 300, 100, 30]
+    },
+    {
+     "id": "e",
+     "rect": [400, 300, 100, 30]
+    },
+    {
+     "id": "f",
+     "rect": [700, 300, 100, 30]
+    },
+    {
+     "id": "g",
+     "rect": [100, 500, 100, 30]
+    },
+    {
+     "id": "h",
+     "rect": [400, 500, 100, 30]
+    },
+    {
+     "id": "i",
+     "rect": [700, 500, 100, 30]
+    }
+   ],
+   "current": "e",
+   "lastCenter": [450, 315],
+   "expect": {
+    "id": "e",
+    "snapped": false
+   }
+  },
+  {
+   "name": "snap: scrolled away jumps to the nearest visible",
+   "op": "snap",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "gone",
+     "rect": [100, -200, 100, 30]
+    },
+    {
+     "id": "p",
+     "rect": [120, 20, 100, 30]
+    },
+    {
+     "id": "q",
+     "rect": [600, 300, 100, 30]
+    }
+   ],
+   "current": "gone",
+   "lastCenter": [150, -185],
+   "expect": {
+    "id": "p",
+    "snapped": true
+   }
+  },
+  {
+   "name": "snap: nothing visible",
+   "op": "snap",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "gone",
+     "rect": [100, -200, 100, 30]
+    }
+   ],
+   "current": "gone",
+   "lastCenter": [150, -185],
+   "expect": {
+    "id": null,
+    "snapped": false
+   }
+  },
+  {
+   "name": "snap: no last centre uses the middle",
+   "op": "snap",
+   "viewport": [0, 0, 1000, 800],
+   "items": [
+    {
+     "id": "gone",
+     "rect": [100, -200, 100, 30]
+    },
+    {
+     "id": "p",
+     "rect": [10, 10, 100, 30]
+    },
+    {
+     "id": "q",
+     "rect": [450, 380, 100, 30]
+    }
+   ],
+   "current": "gone",
+   "expect": {
+    "id": "q",
+    "snapped": true
+   }
+  }
+ ]
+}

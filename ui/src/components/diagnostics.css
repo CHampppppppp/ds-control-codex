@@ -1,0 +1,3 @@
+/* 诊断页（提醒中心里，TASTE-516）：状态的每一行同一个字号；按键记录是一列等宽小字，自己滚动。 */
+.diagnostics-lines { display: grid; gap: var(--space-4); }
+.key-log-lines { list-style: none; margin: 0; padding: 0; max-height: 320px; overflow: auto; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: var(--text-group); line-height: 1.6; }

@@ -1,0 +1,1612 @@
+{
+  "//" : "AC-COVER B3: what feels go with their function, read by Tests/DSConfigTests/CLIFeelsTests.swift and ui/src/core/feels.test.ts. `ownCue` is written by DS_WRITE_FEEL_CASES=1 swift test --filter CLIFeelsTests.",
+  "actions" : [
+    "aida_toggle",
+    "arrow_down",
+    "arrow_left",
+    "arrow_right",
+    "arrow_up",
+    "at",
+    "backspace",
+    "cmd_grave",
+    "cmd_tab",
+    "computers",
+    "copy",
+    "cut",
+    "dictation",
+    "dictation_toggle",
+    "escape",
+    "handoff",
+    "interrupt",
+    "keyboard_toggle",
+    "media_next",
+    "media_play",
+    "media_prev",
+    "memo_record",
+    "mouse_left",
+    "mouse_middle",
+    "mouse_right",
+    "none",
+    "pad_back",
+    "pad_confirm",
+    "pad_down",
+    "pad_home",
+    "pad_left",
+    "pad_move",
+    "pad_nextSection",
+    "pad_nextTab",
+    "pad_options",
+    "pad_prevSection",
+    "pad_prevTab",
+    "pad_primary",
+    "pad_right",
+    "pad_scroll",
+    "pad_up",
+    "paste",
+    "redo",
+    "reset",
+    "return",
+    "save",
+    "screenshot_area",
+    "screenshot_full",
+    "selectAll",
+    "shift_return",
+    "shift_tab",
+    "slash",
+    "space",
+    "system_desktop",
+    "system_returnArm",
+    "system_showApp",
+    "system_sticks",
+    "system_webHints",
+    "tab",
+    "undo",
+    "volume_down",
+    "volume_mute",
+    "volume_up",
+    "zoomIn",
+    "zoomOut"
+  ],
+  "belongings" : [
+    {
+      "owner" : "profile",
+      "path" : "apps"
+    },
+    {
+      "owner" : "place",
+      "path" : "haptics.bindings"
+    },
+    {
+      "owner" : "place",
+      "path" : "haptics.appBindings"
+    },
+    {
+      "owner" : "trigger",
+      "path" : "triggerEffects.global"
+    },
+    {
+      "owner" : "trigger",
+      "path" : "triggerEffects.apps"
+    },
+    {
+      "owner" : "profile",
+      "path" : "light.apps"
+    },
+    {
+      "owner" : "uses",
+      "path" : "macros"
+    },
+    {
+      "owner" : "shared",
+      "path" : "haptics.cues"
+    },
+    {
+      "owner" : "shared",
+      "path" : "haptics.materials"
+    },
+    {
+      "owner" : "shared",
+      "path" : "triggerEffects.library"
+    },
+    {
+      "owner" : "shared",
+      "path" : "haptics.events"
+    },
+    {
+      "owner" : "shared",
+      "path" : "triggerUses"
+    },
+    {
+      "owner" : "shared",
+      "path" : "light.states"
+    },
+    {
+      "owner" : "shared",
+      "path" : "light.priority"
+    },
+    {
+      "owner" : "shared",
+      "path" : "light.agent"
+    },
+    {
+      "owner" : "shared",
+      "path" : "reminders.items"
+    },
+    {
+      "owner" : "shared",
+      "path" : "handBack"
+    },
+    {
+      "owner" : "shared",
+      "path" : "agent.apps"
+    }
+  ],
+  "cleared" : [
+    {
+      "after" : {
+        "base" : {
+          "cross" : "paste"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "base.cross",
+          "why" : "changed"
+        }
+      ],
+      "name" : "another function: Global's feel goes"
+    },
+    {
+      "after" : {
+        "base" : {
+          "cross" : "none"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "base.cross",
+          "why" : "removed"
+        }
+      ],
+      "name" : "none: the feel goes"
+    },
+    {
+      "after" : {
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "tick"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+
+      ],
+      "name" : "the same function: the feel stays"
+    },
+    {
+      "after" : {
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "base" : {
+          "cross" : "none"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+
+      ],
+      "name" : "nothing bound before (none): its feel stays"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:circle" : "copy"
+        }
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "triggers.double:circle",
+          "why" : "removed"
+        }
+      ],
+      "name" : "a combo removed: its feel goes"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "double:circle" : {
+            "action" : "copy"
+          }
+        }
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:circle" : "copy"
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "a combo in the trash keeps its feel"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+
+          }
+        },
+        "base" : {
+          "circle" : "paste"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "paste"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "place" : "base.circle",
+          "why" : "backToGlobal"
+        }
+      ],
+      "name" : "an App's own key back to Global's"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+
+          }
+        },
+        "base" : {
+          "cross" : "paste"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.cross" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+
+          }
+        },
+        "base" : {
+          "cross" : "copy"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.cross" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "place" : "base.cross",
+          "why" : "changed"
+        }
+      ],
+      "name" : "an App that does what Global does changes with it"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "cut"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              }
+            }
+          },
+          "bindings" : {
+            "base.circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "paste"
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              }
+            }
+          },
+          "bindings" : {
+            "base.circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "base.circle",
+          "why" : "changed"
+        }
+      ],
+      "name" : "an App's own function stays when Global's changes"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              },
+              "base.cross" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "copy"
+            }
+          }
+        },
+        "haptics" : {
+          "appBindings" : {
+            "com.google.Chrome" : {
+              "base.circle" : {
+                "cue" : "click"
+              },
+              "base.cross" : {
+                "cue" : "click"
+              }
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "place" : "base.circle",
+          "why" : "profileRemoved"
+        },
+        {
+          "app" : "com.google.Chrome",
+          "place" : "base.cross",
+          "why" : "profileRemoved"
+        }
+      ],
+      "name" : "a Profile deleted takes its feels"
+    },
+    {
+      "after" : {
+        "base" : {
+          "cross" : "binding:1"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              1
+            ]
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "base" : {
+          "cross" : "binding:1"
+        },
+        "haptics" : {
+          "bindings" : {
+            "base.cross" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              0
+            ]
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "base.cross",
+          "why" : "changed"
+        }
+      ],
+      "name" : "a private shortcut's keys recorded again"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "macro.up" : {
+              "cue" : "click"
+            },
+            "triggers.hold:cross@1.5" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macro" : {
+          "up" : "paste"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "hold:cross@1.5" : "paste"
+        }
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "macro.up" : {
+              "cue" : "click"
+            },
+            "triggers.hold:cross@1.5" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macro" : {
+          "up" : "copy"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "hold:cross@1.5" : "copy"
+        }
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "macro.up",
+          "why" : "changed"
+        },
+        {
+          "app" : null,
+          "place" : "triggers.hold:cross@1.5",
+          "why" : "changed"
+        }
+      ],
+      "name" : "the L1 layer and a combo with a dot"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "double:circle" : {
+            "action" : "copy"
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "triggers.double:circle",
+          "why" : "removed"
+        }
+      ],
+      "name" : "a combo deleted from the trash takes its feel"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:circle" : "copy"
+        }
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "double:circle" : {
+            "action" : "copy"
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "a combo back from the trash has its feel"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:circle" : "paste"
+        }
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "triggers.double:circle" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "double:circle" : {
+            "action" : "copy"
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "place" : "triggers.double:circle",
+          "why" : "changed"
+        }
+      ],
+      "name" : "another function where a combo in the trash was: the old feel goes"
+    },
+    {
+      "after" : {
+        "haptics" : {
+          "bindings" : {
+            "macro.up" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macro" : {
+          "up" : "none"
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "seq:l1>up" : {
+            "action" : "copy"
+          }
+        }
+      },
+      "before" : {
+        "haptics" : {
+          "bindings" : {
+            "macro.up" : {
+              "cue" : "click"
+            }
+          }
+        },
+        "macro" : {
+          "up" : "copy"
+        },
+        "schemaVersion" : 1
+      },
+      "cleared" : [
+
+      ],
+      "name" : "an L1 combo in the trash keeps its feel too"
+    }
+  ],
+  "letGo" : [
+    {
+      "after" : {
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "binding:1"
+            }
+          }
+        },
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "light" : [
+        "com.apple.Safari"
+      ],
+      "macros" : [
+
+      ],
+      "name" : "a Profile deleted takes the App's light colour and its unnamed shortcut; an App without a Profile keeps its colour"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "binding:1"
+            },
+            "enabled" : false
+          }
+        },
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "binding:1"
+            }
+          }
+        },
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "light" : [
+        "com.apple.Safari",
+        "com.google.Chrome"
+      ],
+      "macros" : [
+        "binding:1"
+      ],
+      "name" : "a Profile turned off keeps its colour and shortcut"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "cross" : "copy"
+            }
+          }
+        },
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "binding:1",
+              "cross" : "copy"
+            }
+          }
+        },
+        "light" : {
+          "apps" : {
+            "com.apple.Safari" : {
+              "normal" : "#00ff00"
+            },
+            "com.google.Chrome" : {
+              "normal" : "#ff0000"
+            }
+          }
+        },
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1
+      },
+      "light" : [
+        "com.apple.Safari",
+        "com.google.Chrome"
+      ],
+      "macros" : [
+
+      ],
+      "name" : "the last function removed from a Profile that stays: the App's colour stays, the shortcut goes"
+    },
+    {
+      "after" : {
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "double:circle" : {
+            "action" : "binding:1"
+          }
+        }
+      },
+      "before" : {
+        "macros" : {
+          "binding:1" : {
+            "keyCodes" : [
+              55,
+              17
+            ],
+            "mode" : "tap"
+          }
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:circle" : "binding:1"
+        }
+      },
+      "light" : [
+
+      ],
+      "macros" : [
+        "binding:1"
+      ],
+      "name" : "a shortcut a combo in the trash names stays"
+    }
+  ],
+  "ownCue" : [
+    "aida_toggle",
+    "computers",
+    "dictation",
+    "dictation_toggle",
+    "handoff",
+    "keyboard_toggle",
+    "memo_record",
+    "none",
+    "pad_back",
+    "pad_confirm",
+    "pad_down",
+    "pad_home",
+    "pad_left",
+    "pad_move",
+    "pad_nextSection",
+    "pad_nextTab",
+    "pad_options",
+    "pad_prevSection",
+    "pad_prevTab",
+    "pad_primary",
+    "pad_right",
+    "pad_scroll",
+    "pad_up",
+    "system_desktop",
+    "system_returnArm",
+    "system_showApp",
+    "system_sticks",
+    "system_webHints"
+  ],
+  "rests" : [
+    {
+      "after" : {
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy",
+              "r2" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "side" : "l2"
+        },
+        {
+          "app" : "com.google.Chrome",
+          "side" : "r2"
+        }
+      ],
+      "name" : "a Profile deleted takes both sides"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "r2" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy",
+              "r2" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "side" : "l2"
+        }
+      ],
+      "name" : "an App's own function back to Global's: that side goes, the other stays"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "none"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "side" : "l2"
+        }
+      ],
+      "name" : "an App's function set to none"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "another function on the trigger: the effect stays"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "triggers" : {
+              "seq:l1+l2>up,right" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy"
+            },
+            "triggers" : {
+              "seq:l1+l2>up,right" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "one of two functions on the trigger removed: the effect stays"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "trash" : {
+          "seq:l1+l2>up,right" : {
+            "action" : "copy"
+          }
+        },
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "triggers" : {
+              "seq:l1+l2>up,right" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : "com.google.Chrome",
+          "side" : "l2"
+        }
+      ],
+      "name" : "a combo moved to the trash was the last one"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy",
+              "r2" : "paste"
+            },
+            "enabled" : false
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy",
+              "r2" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall",
+              "r2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "a Profile turned off keeps everything"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "cross" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "an App with an effect and no function keeps it"
+    },
+    {
+      "after" : {
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "before" : {
+        "base" : {
+          "l2" : "copy",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "apps" : {
+            "com.google.Chrome" : {
+              "l2" : "confirm-wall"
+            }
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "an App with an effect and no Profile keeps it when others change"
+    },
+    {
+      "after" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "global" : {
+            "l2" : "confirm-wall"
+          }
+        }
+      },
+      "before" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "l2" : "undo",
+          "r2" : "none"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "global" : {
+            "l2" : "confirm-wall"
+          }
+        }
+      },
+      "cleared" : [
+
+      ],
+      "name" : "Global's stays while an App has a function there"
+    },
+    {
+      "after" : {
+        "base" : {
+          "l2" : "none",
+          "r2" : "none"
+        },
+        "macro" : {
+          "r2" : "at"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "global" : {
+            "r2" : "confirm-wall"
+          }
+        }
+      },
+      "before" : {
+        "base" : {
+          "l2" : "none",
+          "r2" : "undo"
+        },
+        "macro" : {
+          "r2" : "at"
+        },
+        "schemaVersion" : 1,
+        "triggerEffects" : {
+          "global" : {
+            "r2" : "confirm-wall"
+          }
+        }
+      },
+      "cleared" : [
+        {
+          "app" : null,
+          "side" : "r2"
+        }
+      ],
+      "name" : "Global's goes with the last function set anywhere; the factory's L1 + R2 does not hold it"
+    }
+  ]
+}

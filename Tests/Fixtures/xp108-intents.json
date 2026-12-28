@@ -1,0 +1,840 @@
+{
+  "chord-key-before-modifier" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "chord-primary-a-s-d-f" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 1,
+          "name" : "KeyS"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 2,
+          "name" : "KeyD"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 3,
+          "name" : "KeyF"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 3,
+          "name" : "KeyF"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 2,
+          "name" : "KeyD"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 1,
+          "name" : "KeyS"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "chord-primary-shift-digit4" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 56,
+          "name" : "ShiftLeft"
+        },
+        "down" : true,
+        "modifiers" : 9,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 21,
+          "name" : "Digit4"
+        },
+        "down" : true,
+        "modifiers" : 9,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 21,
+          "name" : "Digit4"
+        },
+        "down" : false,
+        "modifiers" : 9,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 56,
+          "name" : "ShiftLeft"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "confirm-return" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : true,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "hold-fn-then-flush" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 63,
+          "name" : "Fn"
+        },
+        "down" : true,
+        "modifiers" : 32,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 63,
+          "name" : "Fn"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "hold-modifier" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "hold-modifier-with-tap-inside" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : true,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "hold-ordinary-key" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : true,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 0,
+          "name" : "KeyA"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "shortcut-interrupt" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 59,
+          "name" : "ControlLeft"
+        },
+        "down" : true,
+        "modifiers" : 2,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 8,
+          "name" : "KeyC"
+        },
+        "down" : true,
+        "modifiers" : 2,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 8,
+          "name" : "KeyC"
+        },
+        "down" : false,
+        "modifiers" : 2,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 59,
+          "name" : "ControlLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "shortcut-paste" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 9,
+          "name" : "KeyV"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 9,
+          "name" : "KeyV"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "shortcut-redo" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 56,
+          "name" : "ShiftLeft"
+        },
+        "down" : true,
+        "modifiers" : 9,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 6,
+          "name" : "KeyZ"
+        },
+        "down" : true,
+        "modifiers" : 9,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 6,
+          "name" : "KeyZ"
+        },
+        "down" : false,
+        "modifiers" : 9,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 56,
+          "name" : "ShiftLeft"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "modifierChange"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "modifierChange"
+      }
+    }
+  ],
+  "switch-begin-cancel" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 53,
+          "name" : "Escape"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 53,
+          "name" : "Escape"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "switch-begin-left-right-confirm" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : true,
+        "modifiers" : 9,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : false,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 55,
+          "name" : "PrimaryLeft"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "symbol-at" : [
+    {
+      "text" : {
+        "_0" : " @",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    }
+  ],
+  "symbol-slash" : [
+    {
+      "text" : {
+        "_0" : " \/",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    }
+  ],
+  "tap-primary-tab" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : true,
+        "modifiers" : 1,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 48,
+          "name" : "Tab"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "tap-return" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : true,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "tap-shift-return" : [
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : true,
+        "modifiers" : 8,
+        "report" : "key"
+      }
+    },
+    {
+      "key" : {
+        "_0" : {
+          "code" : 36,
+          "name" : "Enter"
+        },
+        "down" : false,
+        "modifiers" : 0,
+        "report" : "key"
+      }
+    }
+  ],
+  "text-45-units-with-pairs" : [
+    {
+      "text" : {
+        "_0" : "aaaaaaaaaaaaaaaaaaa",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    },
+    {
+      "text" : {
+        "_0" : "😀bbbbbbbbbbbbbbbbbb",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    },
+    {
+      "text" : {
+        "_0" : "bbbbbb",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    }
+  ],
+  "text-short" : [
+    {
+      "text" : {
+        "_0" : "hello",
+        "down" : true
+      }
+    },
+    {
+      "text" : {
+        "_0" : "",
+        "down" : false
+      }
+    }
+  ]
+}

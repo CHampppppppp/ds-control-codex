@@ -1,0 +1,90 @@
+{
+  "apps": {
+    "com.apple.finder": {
+      "base": {
+        "l2": "undo",
+        "r2": "selectAll",
+        "square": "copy",
+        "triangle": "paste"
+      }
+    },
+    "com.apple.Preview": {
+      "base": {
+        "create": "save",
+        "l2": "zoomOut",
+        "r2": "zoomIn",
+        "r3": "reset",
+        "square": "copy"
+      },
+      "triggers": {
+        "double:square": "selectAll"
+      }
+    },
+    "com.google.Chrome": {
+      "base": {
+        "l2": "undo",
+        "r2": "redo"
+      },
+      "triggers": {
+        "double:circle": "copy",
+        "double:triangle": "cut",
+        "hold:triangle": "paste"
+      }
+    }
+  },
+  "base": {
+    "circle": "escape",
+    "create": "screenshot_area",
+    "cross": "mouse_left",
+    "down": "arrow_down",
+    "home": "none",
+    "l1": "cmd_grave",
+    "l2": "none",
+    "l3": "mouse_middle",
+    "left": "arrow_left",
+    "leftStick": "none",
+    "options": "tab",
+    "optionsHold": "escape",
+    "r1": "cmd_tab",
+    "r2": "none",
+    "r3": "none",
+    "right": "arrow_right",
+    "rightStick": "none",
+    "square": "mouse_right",
+    "touchpad": "space",
+    "touchpadHold": "dictation",
+    "triangle": "return",
+    "up": "arrow_up"
+  },
+  "macro": {
+    "circle": "cut",
+    "create": "selectAll",
+    "cross": "paste",
+    "down": "none",
+    "l3": "none",
+    "left": "undo",
+    "options": "save",
+    "r1": "slash",
+    "r2": "at",
+    "r3": "reset",
+    "right": "redo",
+    "rightStickDown": "zoomOut",
+    "rightStickUp": "zoomIn",
+    "square": "copy",
+    "triangle": "handoff",
+    "up": "interrupt"
+  },
+  "schemaVersion": 1,
+  "triggers": {
+    "chord:r1+circle": "zoomIn",
+    "double:touchpad": "dictation_toggle",
+    "seq:l1+l2>circle": "volume_mute",
+    "seq:l1+l2>cross": "media_play",
+    "seq:l1+l2>down": "volume_down",
+    "seq:l1+l2>left": "media_prev",
+    "seq:l1+l2>right": "media_next",
+    "seq:l1+l2>square": "screenshot_area",
+    "seq:l1+l2>triangle": "screenshot_full",
+    "seq:l1+l2>up": "volume_up"
+  }
+}

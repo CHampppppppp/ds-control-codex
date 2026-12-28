@@ -1,0 +1,16 @@
+/* CFG-LIGHT · 灯光（工坊「灯光」）的预览图，和设置 › 手柄 › 灯条 的状态表里的色点。布局是编辑画布（SlabPanel canvas，ST-12）；
+   控件和行都是积木。灯的颜色是内容，写在 palette.ts，由 TSX 内联给。 */
+.light-picture { display: grid; grid-template: minmax(0, 1fr) auto / 120px minmax(0, 1fr); gap: var(--space-8) var(--space-16); padding: var(--space-16); box-sizing: border-box; }
+.light-picture > .b-hint { grid-area: 2 / 2; }
+.light-swatch-big { grid-area: 1 / 1; overflow: hidden; }
+.light-swatch-big > div { width: 100%; height: 100%; }
+/* 五颗玩家灯，和手柄上一样排成一行。 */
+.light-leds { grid-area: 2 / 1; display: flex; justify-content: space-between; align-items: center; }
+.light-led { width: 16px; height: 8px; }
+.light-graph-box { grid-area: 1 / 2; position: relative; min-height: 0; }
+.light-graph { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.light-states, .light-apps { display: grid; gap: var(--space-8); }
+.light-state { display: inline-flex; align-items: center; gap: var(--space-8); }
+.light-state small { color: var(--quiet); }
+.light-states > .b-hint, .light-apps > .b-inline { margin-inline: var(--space-24); }
+.light-dot { width: 14px; height: 14px; border-radius: 50%; flex: none; border: 1px solid var(--border); }

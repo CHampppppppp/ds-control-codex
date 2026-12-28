@@ -1,0 +1,12 @@
+/* TASTE-501 · 总览图。不定位（标签按斜板的框摆，外面不能有定位的盒子）；下方那一排居中，在标签下面。 */
+.b-overview { display: block; min-width: 0; }
+.b-overview[data-prototype="board"] .b-overview-below { padding-block: var(--space-8); }
+.b-overview-reserve { pointer-events: none; }
+.b-overview-below { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: var(--space-16); padding-block: var(--space-16); }
+/* REFIT 面: what stands under the figure is on the slab: the slab's ground and ink, so a segmented switch or a dropdown
+   placed there reads on it in every theme. */
+.b-overview-below { position: relative; --paper: var(--slab-base); --ink: var(--on-slab); --ink-2: var(--on-slab-2); --ink-3: color-mix(in srgb, var(--on-slab) 50%, var(--slab-base));
+  --rule: color-mix(in srgb, var(--on-slab) 20%, transparent); --text: var(--ink); --muted: var(--ink-2); --quiet: var(--ink-3); color: var(--on-slab); }
+/* On the board the measured controller and caption set the height. The old
+   420px editor minimum pushes both action strips underneath the footer. */
+.ds-app .b-overview[data-prototype="board"] > .controller-workspace { min-height: 0; }

@@ -1,0 +1,45 @@
+/* ST-04 · 小色谱（approved-picker.png）：名字和「还原此色」一行，下面饱和 × 明度的一块，色相一条，色值框和候选色一行，
+   最下面一行读数。宽是固定的一块，浮层按它量；不折成横排（它在横片里也是竖着的一块）。 */
+.b-spectrum { display: grid; grid-template-columns: 264px; gap: var(--space-8); white-space: normal; color: var(--ink); font-size: var(--text-legend); }
+.b-spectrum-head { display: flex; align-items: center; justify-content: space-between; gap: var(--space-8); min-height: 24px; }
+.b-spectrum-head > b { font-size: var(--text-body); font-weight: var(--weight-strong); }
+.b-spectrum-restore { padding: 0; border: 0; background: none; color: var(--ink-2); font: inherit; cursor: pointer; }
+.b-spectrum-restore:hover:not(:disabled) { color: var(--ink); text-decoration: underline; }
+.b-spectrum-restore:disabled { opacity: .45; cursor: default; }
+/* 一块：鼠标按住拖；手柄 ✕ 拿起来（拿着时一圈字色）。 */
+.b-spectrum-plane { position: relative; display: block; width: 100%; height: 120px; padding: 0; border: 0; background: none; cursor: crosshair; touch-action: none;
+  box-shadow: 0 0 0 1px var(--rule); }
+.b-spectrum-plane[data-held] { box-shadow: 0 0 0 2px var(--ink); }
+.b-spectrum-plane > canvas, .b-spectrum-hue > canvas { display: block; width: 100%; height: 100%; }
+.b-spectrum-hue { position: relative; display: block; height: 12px; cursor: ew-resize; touch-action: none; }
+.b-spectrum-mark { position: absolute; width: var(--space-12); height: var(--space-12); border-radius: 50%; transform: translate(-50%, -50%); pointer-events: none;
+  box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); }
+.b-spectrum-foot { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.b-spectrum-foot > .b-field { flex: none; }
+.b-spectrum-foot > .b-swatches { flex: 1; min-width: 0; gap: var(--space-4); }
+.b-spectrum-foot > .b-swatches > button { width: 20px; height: 20px; }
+/* D-04：提示的位置一直留着，出现和消失时浮层不变高，指针下的色块不跳。 */
+.b-spectrum-note { min-height: 1lh; color: var(--ink); }
+.b-spectrum-note[data-guard]:not([data-none])::before { content: ""; display: inline-block; width: var(--space-8); height: var(--space-8); margin-right: var(--space-4); border-radius: 50%; background: var(--alert); }
+/* D-07、F-15：读数一行放不下就折行，不省略；色值就在上面的框里，这里不重复，中文一行放得下。 */
+.b-spectrum-reading { min-height: 1lh; color: var(--ink-2); font-variant-numeric: tabular-nums; }
+/* 两栏（data-compact，或矮的窗口）：样章上一件的上下都放不下整块时（themeCanvas.tsx 量出来），以及矮的窗口（最小 960 × 640）：排成左右两栏（左边一块和色相，右边色值、候选色和读数），矮到一百九十上下，
+   样章上任何一件的上面或下面总有一边放得下，色谱不盖住它要改的那一件（ST-04 验收「小窗无取色条遮住目标」）。 */
+.b-spectrum[data-compact] { grid-template-columns: 200px 216px; grid-template-areas: "head head" "plane foot" "hue read"; column-gap: var(--space-12); }
+.b-spectrum[data-compact] .b-spectrum-head { grid-area: head; }
+.b-spectrum[data-compact] .b-spectrum-plane { grid-area: plane; height: 68px; }
+.b-spectrum[data-compact] .b-spectrum-hue { grid-area: hue; align-self: start; }
+.b-spectrum[data-compact] .b-spectrum-foot { grid-area: foot; flex-direction: column; align-items: stretch; gap: var(--space-8); }
+.b-spectrum[data-compact] .b-spectrum-foot > .b-field { width: auto; }
+.b-spectrum[data-compact] .b-spectrum-note { grid-column: 1 / -1; }
+.b-spectrum[data-compact] .b-spectrum-reading { grid-area: read; align-self: start; }
+@media (max-height: 720px) {
+  .b-spectrum { grid-template-columns: 200px 216px; grid-template-areas: "head head" "plane foot" "hue read"; column-gap: var(--space-12); }
+  .b-spectrum-head { grid-area: head; }
+  .b-spectrum-plane { grid-area: plane; height: 68px; }
+  .b-spectrum-hue { grid-area: hue; align-self: start; }
+  .b-spectrum-foot { grid-area: foot; flex-direction: column; align-items: stretch; gap: var(--space-8); }
+  .b-spectrum-foot > .b-field { width: auto; }
+  .b-spectrum-note { grid-column: 1 / -1; }
+  .b-spectrum-reading { grid-area: read; align-self: start; }
+}

@@ -1,0 +1,98 @@
+/* TASTE-211 · 输入和选择类. The look of the text and number boxes, the dropdown and its list, the multi-select chips, and
+   the big pickers (installed apps, the Mac keyboard). Like the rest of the game menu: flat, the page's own colours;
+   what is chosen is the slab; the list that opens is the bar. SHAPE-04 (design.md §3.17 第四问): where you write is a
+   small round box with a thin ring, the same on every surface: one line 6 (`--round-token`), several lines 10 (`--round-hud`).
+   The older look in styles.css is gone (TASTE-211 follow-up); the layout these controls need is here too. */
+
+/* ── Layout ── */
+.ui-input, .ui-textarea { width: 100%; min-width: 0; }
+.ui-input { user-select: text; }
+.ui-input:disabled, .ui-textarea:disabled, .ui-select:disabled { cursor: not-allowed; }
+
+/* ── Text and number boxes: a ring, no rule under it, no cut ── */
+.b-field > :is(.ui-input, .ui-textarea), .b-field-area > .ui-textarea {
+  min-height: 40px; padding: var(--space-8) var(--space-12); border: 1px solid color-mix(in srgb, var(--ink) 28%, transparent); border-radius: var(--round-token);
+  background: color-mix(in srgb, var(--ink) 5%, var(--paper)); color: var(--ink); font-size: var(--text-hint);
+}
+.b-field > .ui-textarea, .b-field-area > .ui-textarea { border-radius: var(--round-hud); }
+.b-field > :is(.ui-input, .ui-textarea):hover:not(:disabled) { border-color: var(--slab); }
+.b-field > :is(.ui-input, .ui-textarea)::placeholder { color: var(--ink-3); }
+/* Being edited: the ring turns to the slab and the box takes its tint, so a draft is never mistaken for the stored value. */
+.b-field > [data-editing], .b-field-area > [data-editing] { border-color: var(--slab); background: var(--slab-tint); }
+.b-field > :is(.ui-input, .ui-textarea):disabled { border-color: var(--rule); color: var(--ink-3); opacity: 1; }
+.b-field .b-field-unit { color: var(--ink-2); font-size: var(--text-legend); }
+.b-field .b-field-note { color: var(--alert-text); font-size: var(--text-legend); }
+
+/* ── The dropdown (SHAPE-06, design.md §3.17 「下拉一种长相」): one head on every surface, one list ──
+   The head: square, the surface's own light ground (the surface's ink, thin, over whatever it stands on: light grey on the
+   ground, a shade of the slab on the slab, never a white sheet there; one colour per surface, open or not, for S10), a 2px rule in the surface's ink, a fixed cell for the chevron. As wide
+   as its longest option (select.tsx puts the widest, unseen, in the same grid cell), at most 320; normal and small. */
+.ui-select-shell { position: relative; display: inline-flex; flex: none; width: max-content; max-width: min(320px, 100%); min-width: 0; align-items: center; }
+.ui-select-shell > .ui-select { display: flex; align-items: center; box-sizing: border-box; width: 100%; min-width: 0; min-height: 40px;
+  padding: 0 var(--space-32) 0 var(--space-12); border: 0; border-bottom: 2px solid var(--ink); border-radius: 0; clip-path: none;
+  background: color-mix(in srgb, var(--ink) 8%, transparent); color: var(--ink); font-size: var(--text-hint); text-align: left; cursor: pointer; }
+.ui-select-shell > .ui-select[aria-expanded="true"] + svg { transform: rotate(180deg); }
+.ui-select-shell > .ui-select:disabled { border-bottom-color: var(--rule); color: var(--ink-3); opacity: 1; }
+.ui-select-value { display: grid; min-width: 0; }
+.ui-select-value > *, .ui-select-value::after { grid-area: 1 / 1; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.ui-select-value::after { content: attr(data-widest); visibility: hidden; }
+.ui-select-placeholder { color: var(--ink-2); }
+.ui-select-shell > svg { position: absolute; right: var(--space-12); color: var(--ink-2); pointer-events: none; }
+.ui-select-shell[data-small] > .ui-select { min-height: var(--spacing-pager); padding: 0 var(--space-24) 0 var(--space-8); font-size: var(--text-legend); }
+.ui-select-shell[data-small] > svg { right: var(--space-8); }
+/* The list: one look for every dropdown and the row's Options menu. The bar's colour, square, the third layer's shadow;
+   the chosen one a bar of 光 at its left end, the one with the focus the slab. Never narrower than its head (select.tsx).
+   Placed inside an open <dialog> when there is one; stronger than the dialogs' own `div` layout rules. */
+/* 在墨色的抽屉里，菜单和底是一个颜色：描一道边。 */
+dialog .ui-dropdown-content { outline: 1px solid var(--border-strong); }
+.ui-dropdown-content { z-index: 50; display: flex; flex-direction: column; justify-content: flex-start; gap: 0; box-sizing: border-box;
+  min-width: 200px; max-width: min(480px, calc(100vw - 24px)); padding: var(--space-4) 0; border: 0; border-radius: 0;
+  background: var(--bar); color: var(--on-bar); box-shadow: var(--cast-3); }
+.ui-dropdown-item { position: relative; display: flex; flex: none; align-items: center; gap: var(--space-8); width: 100%; min-height: var(--spacing-callout);
+  padding: 0 var(--space-16); border: 0; border-radius: 0; background: none; color: var(--on-bar); font: inherit; font-size: var(--text-hint);
+  text-align: left; white-space: nowrap; outline: none; user-select: none; cursor: pointer; }
+/* A second column (SHAPE-07: the platform and the owner beside a repository's short name). */
+.ui-dropdown-item small { margin-left: auto; padding-left: var(--space-16); color: var(--on-bar-2); font-size: var(--text-legend); }
+.ui-dropdown-item[aria-selected="true"] { box-shadow: inset 4px 0 0 var(--acid); font-weight: var(--weight-strong); }
+.ui-dropdown-item[data-highlighted]:not(:disabled) { background: var(--slab); color: var(--on-slab); }
+.ui-dropdown-item:is(:disabled, [data-disabled]) { color: var(--on-bar-2); pointer-events: none; }
+
+/* ── Chips (tags, weekdays, which wheel). REFIT (design.md §3.12 形): a chip is a content token, the player's own word,
+   not a piece of the layout, so it is the one rounded shape: a tinted fill, on = an ink plate. ── */
+.b-chips .b-chip { min-height: var(--spacing-pager); padding: 0 var(--space-12); border: 0; border-radius: var(--round-token);
+  background: color-mix(in srgb, var(--ink) 9%, transparent); color: var(--ink); font-size: var(--text-legend); }
+.b-chips .b-chip:hover:not(:disabled) { background: color-mix(in srgb, var(--ink) 16%, transparent); }
+/* even：一样宽（星期几），按下变粗也不变宽，换行后上下对齐。 */
+.b-chips .b-chip[aria-pressed="true"] { background: var(--ink); color: var(--paper); font-weight: var(--weight-strong); }
+.b-chips .b-chip:disabled { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink-3); opacity: 1; }
+/* M2：最后一片「新标签」不是一个标签，是添加：前面一个加号，底透明，只描一道线；按下变成原地的小输入框。 */
+.b-chips .b-chip[data-add] { display: inline-flex; align-items: center; gap: var(--space-4); background: none; box-shadow: inset 0 0 0 1px var(--rule); color: var(--ink-2); }
+.b-chip-add { display: inline-flex; }
+
+/* ── Installed apps: one app per line, ruled, the chosen state on the right ── */
+.app-picker-list { gap: 0; border: 0; border-top: 2px solid var(--ink); border-radius: 0; }
+.app-picker-list > li + li { border-top: 1px solid var(--rule); }
+.app-picker-list .app-picker-app { min-height: var(--spacing-option); border-radius: 0; }
+.app-picker-list .app-picker-app:disabled .app-picker-state { color: var(--ink-3); }
+.app-picker-name strong { font-size: var(--text-hint); }
+
+/* ── The Mac keyboard: square keys outlined in ink; a chosen key is the slab (its trigger is the dropdown's head) ── */
+.mac-keycap { border: 1px solid var(--ink); border-radius: 0; background: var(--paper); color: var(--ink); font-size: var(--text-group); }
+.mac-keycap:hover:not(:disabled) { border-color: var(--slab); color: var(--slab); }
+.mac-keycap[aria-pressed="true"] { border-color: var(--slab); background: var(--slab); color: var(--on-slab); }
+.mac-keycap:disabled { border-color: var(--rule); color: var(--ink-3); }
+.mac-keycap-fixed { border: 0; background: none; }
+
+/* MP-01 (design.md §3.16.2) · `look="title"`: a heading written in place. No box, large and strong, one line cut short
+   with …; the ring shows while it is being edited. The focus is the ring of 光 (blocks.css). The size is the scale's option step: §3.16 asks 22 / 18, which the scale does not have. */
+.b-field[data-look="title"] > .ui-input { min-height: 0; padding: var(--space-4) 0; border-color: transparent; background: none;
+  font-size: var(--text-option); font-weight: var(--weight-strong); text-overflow: ellipsis; white-space: nowrap; }
+.b-field[data-look="title"] > .ui-input:hover:not(:disabled) { border-color: var(--rule); }
+.b-field[data-look="title"] > .ui-input[data-editing] { border-color: var(--ink); background: none; }
+
+/* MP-01 (design.md §3.16.4) · `line`: one line that never wraps; what does not fit scrolls sideways (no bar). A chip not
+   chosen is an outline, a chosen one solid ink. Room above and below so the focus slice is not cut by the scroller. */
+.b-chips[data-line] { flex-wrap: nowrap; overflow-x: auto; overflow-y: hidden; overscroll-behavior-x: contain; scrollbar-width: none; padding: var(--space-4) 0; }
+.b-chips[data-line]::-webkit-scrollbar { display: none; }
+.b-chips[data-line] > * { flex: none; }
+.b-chips[data-line] .b-chip:not([aria-pressed="true"], [data-add]) { background: none; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 30%, transparent); }

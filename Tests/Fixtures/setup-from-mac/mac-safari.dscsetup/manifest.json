@@ -1,0 +1,13 @@
+{
+  "app" : "com.apple.Safari",
+  "createdAt" : "2026-12-21T21:28:06Z",
+  "dsControlPackage" : 1,
+  "files" : {
+    "profile.json" : {
+      "bytes" : 397,
+      "sha256" : "c4981d845973c338fbb4168eb32d9cce379a0ac52dbe36691ddb4080e2d49f87"
+    }
+  },
+  "kind" : "profile",
+  "name" : "mac-safari"
+}

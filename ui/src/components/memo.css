@@ -1,0 +1,35 @@
+/* UNIFY · 随手记（the notes tab, the review window, the note panel's form）. Controls and layout are the blocks';
+   this file only holds what is the notes' own: a field that grows, the dialog titles and the player bar. */
+
+/* ---- titles and fields (the review window, the note panel) ---- */
+.memo-grow { flex: 1 1 220px; }
+.memo-heading { margin: 0; font-size: var(--text-option); }
+.memo-heading small { font-weight: 400; color: var(--muted); }
+
+/* ---- the player bar ---- */
+.memo-playbar { display: flex; align-items: center; gap: var(--space-4) var(--space-8); min-width: 0; padding: 8px 12px; border: 1px solid var(--border-strong); border-radius: 0; }
+.memo-playbar > .b-icon { flex: none; }
+.memo-playbar-jump.b-icon { width: 34px; height: 34px; }
+.memo-playbar-jump svg { width: 22px; height: 22px; stroke-width: 1.6; }
+.memo-playbar-jump span { position: absolute; font-size: var(--text-group); font-weight: 700; padding-top: 0; }
+.memo-playbar > .memo-playbar-strip { flex: 1 1 160px; }
+.memo-original { white-space: pre-wrap; max-height: 50vh; overflow: auto; margin: 0; }
+
+/* ---- ST-08 · the note on the paper (STAGE §4.3 纸面阅读): title, one line of facts, the text; the player is the pane's foot ---- */
+.memo-note { display: flex; flex-direction: column; gap: var(--space-12); min-width: 0; padding-top: var(--space-16); }
+.memo-note-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--space-8) var(--space-24); min-width: 0; }
+.memo-note-title { flex: 1 1 auto; min-width: 0; margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.15; overflow-wrap: anywhere; }
+.memo-reading { min-width: 0; font-size: var(--text-option); line-height: 1.7; overflow-wrap: anywhere; }
+.memo-reading > :first-child { margin-top: 0; }
+.memo-reading :is(h1, h2, h3) { margin: var(--space-16) 0 var(--space-8); font-size: var(--text-option); font-weight: var(--weight-strong); }
+.memo-reading :is(ul, ol) { padding-left: var(--space-24); }
+.memo-reading pre { overflow-x: auto; }
+.memo-reading :is(code, pre) { background: var(--raised); }
+.memo-reading img { max-width: 100%; }
+/* F-11 · 编辑时正文框吃掉标题和动作之间剩下的高，矮的窗口里收到 140：它在播放条上面结束，不写到播放条下面去。 */
+.memo-note[data-editing] { flex: 1 0 auto; }
+.memo-note[data-editing] > .memo-editor { flex: 1 0 auto; grid-template-rows: auto minmax(0, 1fr); }
+.memo-note[data-editing] :is(.memo-editor-source, .memo-editor-preview) { height: 100%; }
+.memo-note > .memo-original { max-height: none; overflow: visible; font-size: var(--text-option); line-height: 1.7; }
+/* Pinned under the reading pane the player is a strip of the paper, not a box: one rule above it. */
+.b-list-detail-foot > .memo-playbar { border-width: 1px 0 0; border-color: var(--rule); padding-inline: 0; }

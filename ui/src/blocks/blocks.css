@@ -1,0 +1,385 @@
+/* UNIFY · the building blocks (docs/ui-rules.md §积木). Colours and radii are the app's variables (styles.css). */
+
+/* ---- 输入框 ---- */
+.b-field { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 4px var(--space-4); min-width: 0; max-width: 100%; }
+.b-field > .ui-input { flex: 1 1 auto; }
+.b-field-number > .ui-input { flex: 0 1 auto; width: 6.5em; text-align: right; font-variant-numeric: tabular-nums; }
+.b-field-area { display: flex; width: 100%; }
+.b-field-area > .ui-textarea { width: 100%; resize: vertical; }
+.b-field-unit { color: var(--muted); font-size: 12px; }
+.b-field-note { flex-basis: 100%; color: var(--alert-text); font-size: 12px; }
+/* TASTE-213 · 手柄取色器：按钮是一块色片加它的值；拿起来在下面开一块面板（色相 × 饱和的平面、明暗条、色板、读数）。 */
+.b-colorpad { display: inline-flex; }
+.b-color { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-8); height: var(--spacing-callout);
+  padding: 0 var(--space-12) 0 var(--space-4); border: 0; border-radius: 0; background: transparent; color: inherit; cursor: pointer;
+  font-size: var(--text-hint); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.b-color-chip { width: var(--space-32); height: var(--space-32); background: var(--b-color); box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); }
+.b-color:disabled { opacity: .5; cursor: not-allowed; }
+.b-colorpad-panel { position: fixed; z-index: 900; display: grid; grid-template-columns: minmax(320px, max-content); gap: var(--space-8); padding: var(--space-12);
+  background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule); }
+.b-colorpad-area { position: relative; display: block; }
+.b-colorpad-plane { display: block; width: 100%; height: 120px; cursor: crosshair; touch-action: none; }
+.b-colorpad-mark { position: absolute; width: var(--space-12); height: var(--space-12);
+  border-radius: 50%; box-shadow: 0 0 0 2px var(--paper), 0 0 0 3px var(--ink); transform: translate(-50%, -50%); pointer-events: none; }
+.b-colorpad-value { position: relative; height: var(--space-8); background: color-mix(in srgb, currentColor 16%, transparent); cursor: ew-resize; touch-action: none; }
+.b-colorpad-value::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); background: currentColor; }
+.b-colorpad-swatches { display: flex; flex-wrap: wrap; gap: var(--space-4); }
+.b-colorpad-swatches > i { width: var(--space-16); height: var(--space-16); cursor: pointer; box-shadow: inset 0 0 0 1px color-mix(in srgb, currentColor 24%, transparent); }
+.b-colorpad-reading { font-size: var(--text-legend); white-space: nowrap; font-variant-numeric: tabular-nums; color: var(--ink-2); }
+
+/* ---- 选择 ---- */
+/* SHAPE-03（§3.17 第六问）：分段是字加底线，和小分页一样。没有底、没有外框；选中的（多选时每个选中的）字色加粗，下面一条字色的线。 */
+.b-segmented { display: inline-flex; flex-wrap: wrap; gap: var(--space-16); max-width: 100%; }
+.b-segmented > button { position: relative; isolation: isolate; flex: 0 0 auto; min-height: var(--spacing-pager); padding: 0 var(--space-4); border: 0; border-radius: 0;
+  background: none; color: var(--ink-2); font-size: var(--text-hint); line-height: 1; white-space: nowrap; cursor: pointer; }
+.b-segmented > button:hover:not(:disabled) { color: var(--ink); }
+.b-segmented > button:is([aria-checked="true"], [aria-pressed="true"]) { color: var(--ink); font-weight: var(--weight-strong); box-shadow: inset 0 -3px 0 currentColor; }
+.b-segmented > button:disabled { opacity: .45; cursor: not-allowed; }
+.b-slider { display: flex; align-items: center; gap: var(--space-8); min-width: 0; width: 100%; }
+.b-slider > input { flex: 1; min-width: 0; margin: 0; }
+.b-slider-value { min-width: 3.5em; text-align: right; color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
+
+/* ---- 按钮 ---- */
+.b-icon { position: relative; }
+/* SHAPE-03（design.md §3.17「斜的只有四样」）：按钮的底是它后面的一层（::before），和焦点同一层（焦点来了替掉它）。
+   只有主动作是斜的：板色的片，切的宽 = 自己的高（--slice-h）× 主题的斜度，带一道字色的硬影（refit.css）。
+   危险、按下的是直角的片；次按钮是直角的一圈描边；安静的只有字。圆角跟着按钮自己（圆钮是圆的）。 */
+.ui-button:is(.ui-button--default, .ui-button--destructive, [aria-pressed="true"]:not(.b-chip)):not([data-pad-focus])::before {
+  content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; }
+.ui-button:is(.ui-button--default, [aria-pressed="true"]:not(.b-chip)):not([data-pad-focus])::before { background: var(--slab); }
+.ui-button--default:not(.ui-button--icon) { --b-run: calc(var(--slice-h) * max(var(--cut-tl, 0), var(--cut-bl, 0), var(--cut-tr, 0), var(--cut-br, 0)));
+  padding-inline: calc(var(--space-16) + var(--b-run)); }
+.ui-button--default.ui-button--lg { padding-inline: calc(var(--space-32) + var(--b-run)); }
+.ui-button--destructive:not([data-pad-focus])::before { background: var(--alert); }
+/* Where 警 is 光 (混凝土) a red plate would read as the focus: 警 words on a 墨 plate instead. */
+/* R3-02: near or apart is the nearest theme scope's (theme/scope.css), as a switch, not a selector on an ancestor. The class
+   is written twice to keep the weight the old `[data-alert="near"] …` rule had. */
+.ui-button--destructive.ui-button--destructive:not([data-pad-focus]) { color: var(--in-near, var(--alert)) var(--out-near, var(--on-alert)); }
+.ui-button--destructive.ui-button--destructive:not([data-pad-focus])::before { background: var(--in-near, var(--ink)) var(--out-near, var(--alert)); }
+.ui-button:is(.ui-button--outline, .ui-button--secondary):not([data-pad-focus], [aria-pressed="true"]) { box-shadow: inset 0 0 0 1.5px currentColor; }
+/* TASTE-214: delete is 警. Where 警 is close to 光 or the slab (混凝土), the bin gets an outline in 墨 (`data-alert="near"`, theme/apply.ts). */
+.b-icon[data-tone="danger"], .b-delete-icon { color: var(--alert-text); }
+:is(.b-icon[data-tone="danger"] > svg, .b-delete-icon, .b-opt[data-tone="danger"] svg) {
+  filter: var(--in-near, drop-shadow(1px 0 0 var(--ink)) drop-shadow(-1px 0 0 var(--ink)) drop-shadow(0 1px 0 var(--ink)) drop-shadow(0 -1px 0 var(--ink))); }
+/* On a red button the bin is the button's own colour. */
+.ui-button--destructive .b-delete-icon { color: inherit; filter: none; }
+/* The name of an icon-only button: a flat 底栏 strip above it while it has the focus (mouse or controller). */
+.b-icon-tip { position: fixed; inset: auto; margin: 0; z-index: 1000; border: 0; max-width: min(32em, calc(100vw - 32px));
+  padding: var(--space-4) var(--space-8); background: var(--bar); color: var(--on-bar); box-shadow: var(--cast-1);
+  font: inherit; font-size: var(--text-legend); font-weight: var(--weight-regular); line-height: 1.3; overflow-wrap: anywhere; pointer-events: none; }
+/* The one primary button of a bar (the player's play button): a slab plate, as tall as the others. */
+.b-icon[data-filled] { color: var(--on-plate); }
+.b-icon[data-filled]:not([data-pad-focus])::before { content: ""; position: absolute; z-index: -1; inset: 0; border-radius: inherit; background: var(--slab); }
+.b-icon[data-filled]:not([data-filled="line"]) > svg { width: 20px; height: 20px; fill: currentColor; }
+/* TB-03 (design.md §3.14.1): round buttons — the real actions beside a picture of slices. The fill and the focus are a pill
+   or a circle, not a cut slice. `data-lit`: the one button filled with 光 (工坊 › 主题's 保存). */
+.ui-button[data-round] { border-radius: 999px; }
+.ui-button[data-lit]:not(:disabled) { color: var(--on-acid); font-weight: var(--weight-strong); }
+.ui-button[data-lit]:not(:disabled, [data-pad-focus])::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--acid); box-shadow: 0 0 0 2px var(--on-acid); }
+
+/* ---- 行 ---- */
+/* F-22、F-23：说明的字用它所在的面的次要字色，不自己打折（在板的卡片上打折只有 2.7:1）。 */
+.b-hint { margin: 0; color: var(--ink-2); font-size: var(--text-group); line-height: 1.5; }
+.b-hint[data-tone="warning"], .b-error { color: var(--alert-text); }
+.b-error { font-size: var(--text-group); }
+/* TASTE-204: rows of one group touch, a rule under each; every row is at least an option row high (52) with 17px names. */
+.b-rows { --b-rule: color-mix(in srgb, currentColor 16%, transparent); container-type: inline-size; display: grid; gap: 0; min-width: 0; }
+.b-row { display: grid; grid-template-columns: var(--b-row-title, minmax(110px, 40%)) minmax(0, 1fr); gap: var(--space-4) var(--space-16); align-items: center; min-width: 0; min-height: var(--spacing-option); padding: var(--space-8) 0; box-shadow: inset 0 -1px 0 var(--b-rule); }
+.b-row-title { min-width: 0; font-size: var(--text-option); }
+.b-row-title > small { display: inline-block; margin-left: var(--space-8); color: var(--ink-2); font-size: var(--text-group); }
+.b-row-control { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); min-width: 0; }
+.b-copy { display: inline-flex; align-items: center; gap: var(--space-4); min-width: 0; max-width: 100%; }
+.b-copy-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; user-select: text; }
+.b-row-hint, .b-row > .b-error { grid-column: 2; color: var(--muted); font-size: var(--text-group); line-height: 1.45; }
+.b-row > .b-error { color: var(--alert-text); }
+.b-row[data-wide] { grid-template-columns: minmax(0, 1fr); }
+.b-row[data-wide] > .b-row-hint, .b-row[data-wide] > .b-error { grid-column: 1; }
+.b-row[data-mirror] { grid-template-columns: minmax(0, 1fr) var(--b-row-title, minmax(110px, 40%)); }
+.b-row[data-mirror] > .b-row-title { grid-column: 2; grid-row: 1; text-align: right; }
+.b-row[data-mirror] > .b-row-control { grid-column: 1; grid-row: 1; justify-content: flex-end; }
+.b-row[data-mirror] > .b-row-hint, .b-row[data-mirror] > .b-error { grid-column: 1; text-align: right; }
+
+/* ---- 选项行（TASTE-204，样稿 .opt）：名字在左，值在右；整行是一站 ---- */
+.b-opt { display: grid; grid-template-columns: minmax(min(45%, 200px), 1fr) minmax(0, max-content); align-items: center; gap: var(--space-16);
+  width: 100%; min-height: var(--spacing-option); padding: 0 var(--space-24); font-size: var(--text-option); font-weight: var(--weight-regular); line-height: 1;
+  white-space: nowrap; text-align: left; box-shadow: inset 0 -1px 0 var(--b-rule, color-mix(in srgb, currentColor 16%, transparent)); cursor: pointer; outline: none; }
+.b-opt:has(> .row-options-anchor) { position: relative; }   /* its Options menu opens right under the row */
+.b-opt > .row-options-anchor { top: auto; bottom: 0; }
+.b-opt[data-pad-focus] { box-shadow: none; }
+/* UI-0.6.1 · on the slab, in a `SlabPanel`: the row's words line up with the panel's title and plain rows, so the row reaches
+   into the panel's margin on both sides for its focus band; its rule stays as long as the plain rows' own. */
+.b-slab-panel-body .b-opt:not(.b-sheet *) { position: relative; width: auto; margin-inline: calc(-1 * var(--space-24)); box-shadow: none; }
+.b-slab-panel-body .b-opt:not(.b-sheet *, [data-pad-focus])::after { content: ""; position: absolute; inset: auto var(--space-24) 0; height: 1px; background: var(--b-rule); pointer-events: none; }
+.b-opt[aria-disabled="true"] { opacity: .45; cursor: not-allowed; }
+/* UI-0.6.1: a name or a value too long for its column goes on to a second line and the row grows; it is never cut. Room for
+   p, y and g: Segoe UI needs more than the row's line height of 1. The names of keys stay whole (`.input-symbol`). */
+.b-opt-name, .b-opt-value .b-opt-text { min-width: 0; padding-block: var(--space-8); line-height: 1.3; white-space: normal; overflow-wrap: anywhere; text-wrap: balance; }
+.b-opt-value .b-opt-text :not(.input-chord, .input-chord *) { white-space: inherit; }
+.b-opt-value { display: inline-flex; align-items: center; justify-content: flex-end; gap: var(--space-12); min-width: 0; color: color-mix(in srgb, currentColor var(--b-opt-quiet, 72%), transparent); }
+.b-opt[data-pad-focus] .b-opt-value { font-weight: var(--weight-strong); }
+.b-opt-text { text-align: right; }
+.b-opt-text[data-off] { color: color-mix(in srgb, currentColor 70%, transparent); }
+.b-opt-arrow { flex: none; font-weight: var(--weight-strong); opacity: 0; }
+.b-opt[data-pad-focus] .b-opt-arrow, .b-opt:hover .b-opt-arrow { opacity: 1; }
+/* F-22：值已经淡过一次，› 不再叠一次；板上和选中的行（板色）淡得少一点，够 3.5:1。 */
+.b-opt-go { flex: none; }
+:is([data-surface="slab"], .b-slab-panel, .b-context) .b-opt:not(:is([data-surface="sheet"], [data-surface="paper"]) *), .b-opt:is([data-reach="current"], [aria-current="true"]:not([data-pad-focus])) { --b-opt-quiet: 90%; }
+.b-opt-meter { position: relative; flex: 0 1 auto; min-width: 0; width: 120px; height: 8px; background: color-mix(in srgb, currentColor 16%, transparent); cursor: ew-resize; }
+.b-opt-meter::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v, 0) * 100%); background: currentColor; transition: width var(--motion-focus, 100ms) ease-out; }
+/* UI-0.6.1: one row with a long reading (「15 minutes」) widens the column for its whole group, so the meters stay in line. */
+:is(.b-rows, .b-opt-group) { --b-opt-number: 4em; }
+:is(.b-rows, .b-opt-group):has(> .b-opt [data-room]) { --b-opt-number: 5em; }
+:is(.b-rows, .b-opt-group):has(> .b-opt [data-room="longer"]) { --b-opt-number: 6.25em; }
+.b-opt-number { flex: none; min-width: var(--b-opt-number, 4em); text-align: right; font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.b-opt-type .ui-input { width: 7em; }
+.b-opt[data-tone="danger"], .b-opt[data-tone="danger"] .b-opt-value { color: var(--alert-text); }
+.b-opt-mark:empty { display: none; }
+.b-opt-mark, .b-rows > .b-error { display: flex; justify-content: flex-end; padding: var(--space-4) var(--space-24); }
+.b-rows > .b-error { justify-content: flex-start; color: var(--alert-text); }
+@container (max-width: 340px) { .b-opt-meter { display: none; } }
+/* F-16：很窄的清单（窄而高的窗口，板的斜边占掉一截）里，按键摘要放到名字下面一行，整个看得见。 */
+@container (max-width: 300px) {
+  .b-rows:has(.b-opt-value .input-chord) > .b-opt, .b-opt:has(.b-opt-value .input-chord) { grid-template-columns: minmax(0, 1fr); height: auto; min-height: var(--spacing-option); row-gap: var(--space-4); padding-block: var(--space-8); line-height: 1.3; }
+  .b-opt:has(.input-chord) .b-opt-value { justify-content: space-between; font-size: var(--text-hint); }
+}
+@media (prefers-reduced-motion: reduce) { .b-opt-meter::before { transition: none; } }
+/* One breakpoint for the whole group: below it every row is label above control. */
+@container (max-width: 340px) {
+  .b-row, .b-row[data-mirror] { grid-template-columns: minmax(0, 1fr); }
+  .b-row-hint, .b-row > .b-error { grid-column: 1; }
+  .b-row[data-mirror] > .b-row-title, .b-row[data-mirror] > .b-row-control { grid-column: 1; grid-row: auto; }
+}
+
+/* ---- 卡片 ---- */
+.b-card { display: grid; gap: 12px; align-content: start; min-width: 0; margin: 0; padding: var(--space-12) 16px; border: 1px solid var(--border); border-radius: 0; background: var(--surface); }
+.b-card-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; min-width: 0; }
+.b-card-head > div:first-child { display: grid; gap: var(--space-4); min-width: 0; }
+.b-card-head h3 { margin: 0; font-size: var(--text-option); font-weight: var(--weight-strong); }
+.b-card-actions, .b-card-foot { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) 8px; }
+/* 题头里的按钮先占够自己的宽，让名字去折行；太多时才折（英文「Re-record」和删除本来会分成两行）。 */
+.b-card-head > .b-card-actions { flex: none; max-width: 70%; justify-content: flex-end; }
+.b-card-body { display: grid; gap: 12px; min-width: 0; }
+.b-card-foot { padding-top: var(--space-8); border-top: 1px solid var(--border); }
+
+/* ---- 芯片条 ---- */
+.b-chips { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4) 8px; min-width: 0; }
+.b-chip { max-width: 100%; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; cursor: pointer; }   /* the look: inputs.css */
+.b-chip:disabled { cursor: not-allowed; }
+.b-chip-badge { margin-left: var(--space-4); padding: 0 var(--space-4); border-radius: 999px; background: color-mix(in oklch, currentColor 14%, transparent); font-size: var(--text-group); font-weight: 500; }
+.b-chips-extra { margin-left: auto; display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+
+/* ---- 页面布局（只有三种）---- */
+.b-layout { display: grid; gap: 16px; min-width: 0; width: 100%; }
+.b-layout-bar { grid-column: 1 / -1; display: flex; flex-wrap: wrap; align-items: center; gap: 8px var(--space-8); min-width: 0; }
+.b-list-detail { grid-template-columns: var(--b-list, minmax(240px, 320px)) minmax(0, 1fr); align-items: start; }
+/* F-12：栏是定高的，行按内容高（有 min-height 的行，auto 只给它 min-height，会被压矮、字叠到下一行）。 */
+.b-list-detail-list, .b-list-detail-detail { display: grid; grid-auto-rows: max-content; gap: 8px; min-width: 0; align-content: start; }
+.b-card-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, var(--b-card-min, 260px)), 1fr)); gap: 12px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.b-card-grid > [data-wide] { grid-column: 1 / -1; }
+.b-settings { align-items: start; }
+.b-settings[data-aside] { grid-template-columns: var(--b-aside, 376px) minmax(0, 1fr); }
+.b-settings[data-aside][data-stacked] { grid-template-columns: minmax(0, 1fr); }
+.b-settings-aside { min-width: 0; }
+/* TASTE-505: on the slab's middle (the column's width comes from layout.tsx `useSlabAside`). */
+.b-settings[data-aside-align="slab"] > .b-settings-aside { display: grid; justify-items: center; }
+/* Columns that fill top to bottom (not a row grid): a short card never leaves a hole beside a tall one. */
+.b-settings-groups { columns: 400px; column-gap: var(--space-12); min-width: 0; }
+.b-settings-groups > * { break-inside: avoid; margin: 0 0 var(--space-12); }
+.b-settings-groups > [data-wide] { column-span: all; }
+@media (max-width: 760px) {
+  .b-list-detail, .b-settings[data-aside] { grid-template-columns: minmax(0, 1fr); }
+}
+
+/* ---- 提示、并排、弹窗 ---- */
+.b-notice { margin: 0; color: var(--ink-2); font-size: var(--text-legend); line-height: 1.5; }
+.b-notice[data-tone="error"] { color: var(--alert-text); }
+.b-inline { display: flex; flex-wrap: wrap; align-items: center; gap: 8px; min-width: 0; }
+.b-inline[data-spread] > :first-child { margin-right: auto; }
+/* 控件前的一个短字（L2、R2）和它不分开成两行。 */
+.b-inline[data-tight] { flex-wrap: nowrap; }
+.b-inline-name { color: var(--ink-2); font-size: var(--text-legend); }
+.b-inline-end { display: flex; align-items: center; gap: 8px; min-width: 0; margin-left: auto; }
+/* In a row that is itself flex (a layout's bar) a spread row still takes the width, so its last item reaches the right end. */
+.b-inline[data-spread] { flex: 1 1 auto; }
+.b-field-icon { position: relative; flex: 1 1 220px; }
+.b-field-icon > svg { position: absolute; left: var(--space-12); color: var(--quiet); pointer-events: none; }
+/* `.b-field.b-field-icon`: the field padding (`.b-field > :is(.ui-input, …)`, same weight, in inputs.css) must not cover the icon. */
+.b-field.b-field-icon > .ui-input { padding-left: var(--space-32); }
+
+.b-settings-item { display: grid; gap: var(--space-12); min-width: 0; align-content: start; }
+.b-settings-item:empty { display: none; }
+
+/* ---- 翻页条：窄窗口下页签名不拆字，放不下就换行 ---- */
+
+/* ---- 步骤 ---- */
+/* TASTE-214: each step a line with its number on a small slab plate (cut like every slice); no frame around a step. */
+.b-steps { display: grid; gap: var(--space-8); font-size: var(--text-hint); }
+.b-steps > ol { margin: 0; padding: 0; list-style: none; counter-reset: step; display: grid; gap: var(--space-8); }
+.b-steps > ol > li { counter-increment: step; position: relative; min-height: var(--spacing-pager); padding: var(--space-4) 0 var(--space-4) var(--space-48); line-height: 1.5; }
+.b-steps > ol > li::before { content: counter(step); position: absolute; left: 0; top: 0; width: var(--spacing-callout); height: var(--spacing-pager);
+  display: grid; place-items: center; background: var(--slab); color: var(--on-plate); font-size: var(--text-legend); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+
+/* ---- 色盘 ---- */
+.b-swatches { display: inline-flex; flex-wrap: wrap; align-items: center; gap: 8px; }
+.b-swatches > button { width: 26px; height: 26px; padding: 0; border: 1px solid var(--border-strong); border-radius: 50%; cursor: pointer; }
+.b-swatches > button[aria-checked="true"] { outline: 2px solid var(--text); outline-offset: 2px; }
+.b-swatches > .b-swatch-none { width: auto; min-height: 26px; padding: 0 var(--space-8); border-radius: 0; background: var(--inset); color: var(--muted); font-size: 12px; white-space: nowrap; }
+.b-swatches > .b-swatch-none[aria-checked="true"] { outline: 0; border-color: var(--accent); background: var(--accent-soft); color: var(--accent-text); font-weight: 600; }
+.b-swatches > button:disabled { opacity: .45; cursor: not-allowed; }
+
+
+/* ---- 物理确认 (PICK-GUARD) ---- */
+.b-confirm-sticks { display: flex; flex-wrap: wrap; justify-content: center; gap: 12px 32px; }
+.b-confirm-dial { display: grid; justify-items: center; gap: 4px; margin: 0; }
+.b-confirm-dial > svg { width: 132px; height: 132px; }
+.b-confirm-dial > figcaption { color: var(--muted); font-size: 12px; }
+.b-confirm-rim { fill: var(--inset); stroke: var(--border-strong); stroke-width: 1; }
+.b-confirm-reach { fill: none; stroke: var(--border); stroke-width: 1; stroke-dasharray: 2 3; }
+.b-confirm-target { fill: var(--accent-soft); stroke: var(--accent); stroke-width: 1; }
+.b-confirm-arrow { stroke: var(--accent); stroke-width: 1.5; stroke-linecap: round; }
+.b-confirm-dot { fill: var(--text); transition: fill .12s var(--ease-out); }
+.b-confirm-dial[data-in] .b-confirm-dot { fill: var(--success); }
+.b-confirm-triggers { display: grid; gap: 8px; }
+.b-confirm-trigger { display: grid; grid-template-columns: 2.5em minmax(0, 1fr); align-items: center; gap: var(--space-8); font-size: 12px; color: var(--muted); }
+.b-confirm-track { position: relative; height: 10px; overflow: hidden; border: 1px solid var(--border); border-radius: 999px; background: var(--inset); }
+.b-confirm-band { position: absolute; top: 0; bottom: 0; background: var(--accent-soft); }
+.b-confirm-fill { position: absolute; top: 0; bottom: 0; left: 0; border-right: 2px solid var(--text); }
+.b-confirm-trigger[data-in] .b-confirm-fill { border-right-color: var(--success); }
+.b-confirm-progress { height: 6px; overflow: hidden; border-radius: 999px; background: var(--inset); }
+.b-confirm-progress > span { display: block; height: 100%; background: var(--success); transition: width .1s linear; }
+.b-confirm-countdown { display: grid; gap: 4px; font-size: var(--text-legend); font-variant-numeric: tabular-nums; }
+.b-confirm-countdown-track { height: 6px; overflow: hidden; border-radius: 999px; background: var(--inset); }
+.b-confirm-countdown-track > span { display: block; height: 100%; background: var(--warning); transition: width .1s linear; }
+.b-confirm-countdown[data-low] { color: var(--alert-text); font-weight: 600; }
+.b-confirm-countdown[data-low] .b-confirm-countdown-track > span { background: var(--failure); }
+
+/* AC-SAFE: a section bar with its own 恢复默认 at the end. */
+.b-sections-bar { display: flex; align-items: center; gap: 8px; }
+/* The bar keeps its own width (a strip of paper as wide as its tabs): stretched, it would lay paper over the top of a
+   slab that stands under it (装备栏). The end piece goes to the right by its own margin (sectionsEnd.css). */
+.b-sections-bar > :first-child { flex: 0 1 auto; min-width: 0; }
+
+/* ---- 斜板（TASTE-202）：全 App 一块；三种质感只改画法 ---- */
+.b-slab { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; color: var(--slab); }
+.b-slab-fill { fill: var(--slab-fill); }
+/* R3-02: the texture reaches the slab as variables of the nearest theme scope (theme/scope.css). */
+.b-slab-scan { display: var(--tex-scan); opacity: .2; }
+.b-slab-line { fill: none; stroke: var(--slab); stroke-width: var(--tex-line-w); opacity: var(--tex-line-a); }
+
+/* ---- 切片和焦点（TASTE-203）---- */
+/* 一个切角：四个系数在根节点上（主题的形和斜度），乘上小片自己的高（--slice-h）。SHAPE-03：只切主动作的底；
+   SHAPE-05：焦点换掉它的颜色，形不变（别的焦点跟着对象自己的形，不切）。 */
+.ui-button--default:not([data-round])::before {
+  clip-path: polygon(calc(var(--slice-h, 0px) * var(--cut-tl, 0)) 0, calc(100% - var(--slice-h, 0px) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--slice-h, 0px) * var(--cut-br, 0)) 100%, calc(var(--slice-h, 0px) * var(--cut-bl, 0)) 100%);
+}
+/* 小片（底栏的草稿、样章里的警示）是直角的一块（§3.17 第六问）。 */
+.b-slice { display: inline-flex; align-items: center; padding: 0 var(--space-16); background: var(--slab); color: var(--on-plate); }
+.b-slice[data-fill="acid"] { background: var(--acid); color: var(--on-acid); }
+.b-slice[data-fill="alert"] { background: var(--alert); color: var(--on-alert); }
+
+/* 焦点跟着对象的形（design.md §3.17，SHAPE-05）。颜色只有光，形是对象自己的：手柄和鼠标悬停共用（pad/PadLayer.tsx），两种画法（slice.tsx 的 focusForm）：
+   · 能按的（按钮、下拉、页签、行、标签；data-pad-focus=""）：整块换成光，字换成光上的字色。光是垫在后面的一层，圆角跟着对象（inherit），
+     切角只有对象自己的底本来就切的时候才有（上面那条）。描边：光和底或板太近时主题给 --focus-line（否则 transparent），四个方向各错 1px 的投影围出一圈。
+   · 能写的、实物、高过一行的（输入框、开关、色块、画布、卡片；"frame"）：外面描一圈光，外沿一条字色细线，里面的字和底不动（refit.css）。
+   · 站在板上的立体主角（"figure"）：什么都不画。 */
+:root, [data-theme-scope] { --focus-outline: drop-shadow(1px 0 0 var(--focus-line)) drop-shadow(-1px 0 0 var(--focus-line)) drop-shadow(0 1px 0 var(--focus-line)) drop-shadow(0 -1px 0 var(--focus-line)); }
+[data-pad-focus] { isolation: isolate; transition: filter var(--motion-focus) var(--motion-ease); }
+[data-pad-focus=""] { filter: var(--focus-outline); }
+/* 光要一个有定位的控件：静态的变 relative。放在最底下的 theme 层里、用没有权重的 :where，控件自己的定位（任何一条规则、
+   Tailwind 的 utilities 层或行内样式）都比它强，原地不动。不用读样式，手柄每走一步少一次样式计算（focus-speed）。 */
+@layer theme { :where([data-pad-focus]) { position: relative; } }
+[data-pad-focus=""], [data-pad-focus=""] * { color: var(--on-acid) !important; }
+[data-pad-focus=""]::before { content: ""; position: absolute; inset: 0; z-index: -1; border-radius: inherit; background: var(--acid); pointer-events: none; }
+/* 描一圈的间距和外沿的细线：对象站着的那个面的底色和字色（refit.css 的「焦点 · 描一圈」）。在面上算好往下传，输入框自己那张片改了 --paper 也不跟着变。 */
+:root, [data-theme-scope], [data-surface], .b-slab-panel, .b-context, .b-card, .b-drawer-body { --b-ring-gap: var(--paper); --b-ring-line: var(--ink); }
+/* 拿起来的数字框、滑条：两边的 ‹ ›（pad/PadLayer.tsx HeldArrows），跟着控件走。 */
+.b-held { position: fixed; z-index: 1000; pointer-events: none; color: var(--acid); font-size: var(--text-hint); font-weight: var(--weight-strong); }
+.b-held > span { position: absolute; top: 50%; transform: translateY(-50%); }
+.b-held > span:first-child { right: calc(100% + var(--space-4)); }
+.b-held > span:last-child { left: calc(100% + var(--space-4)); }
+
+/* ---- 分档计数（TASTE-214，给骰子的计分）：每档一根条，按最多的那档的比例；上面是次数，下面是档名 ---- */
+.b-tally { display: flex; gap: var(--space-4); height: 120px; margin: 0; padding: 0; list-style: none; min-width: 0; }
+.b-tally > li { flex: 1 1 0; min-width: 0; display: grid; grid-template-rows: auto minmax(0, 1fr) auto; justify-items: center; gap: var(--space-4);
+  font-size: var(--text-group); font-variant-numeric: tabular-nums; line-height: 1; }
+.b-tally-track { display: flex; align-items: flex-end; width: 100%; }
+.b-tally-track > i { width: 100%; min-height: 1px; background: var(--b-tally, var(--slab)); transition: height var(--motion-focus) ease-out; }
+.b-tally-count { color: color-mix(in srgb, currentColor 72%, transparent); }
+.b-tally-label { color: color-mix(in srgb, currentColor 64%, transparent); white-space: nowrap; }
+@media (prefers-reduced-motion: reduce) { .b-tally-track > i { transition: none; } }
+/* TASTE-210：焦点落在没设置的键位标签上，「未设置」跟着焦点片的字色，淡一点。 */
+.b-keylabel[data-pad-focus][data-empty] .b-keylabel-text { color: inherit; opacity: .6; }
+/* SHAPE-FIX · 标签是能按的：焦点整块换成光，「新标签」和一行里没选的标签那一圈细线跟着去掉（§3.17，S5）。 */
+.b-chips .b-chip[data-pad-focus=""]:not([aria-pressed="true"]), .b-chips[data-line] .b-chip[data-pad-focus=""]:not([aria-pressed="true"]) { box-shadow: none; }
+/* blocks-followups · 清单里开着详情的那一行（OpenRow `current`）：焦点离开清单以后，还看得出右边开的是哪一行。
+   SHAPE-02（§3.17）：行是直的一条板色，焦点来了由焦点替掉；挨着板边的清单里由伸过板边的那一条（.b-reach）画，行自己什么也不画（SHAPE-FIX：一个轮廓）。 */
+.b-opt[aria-current="true"]:not([data-pad-focus], [data-reach]) { background: var(--slab); color: var(--on-plate); box-shadow: none; filter: var(--lift-3); }
+/* SHAPE-02 · 清单里选中或有焦点的一行（edgeRoom.tsx 的 ReachBands）：从窗口左边起，右头伸过板边约 28px、按斜度切，
+   浮在板上（第三层影子）。条画在清单外面（清单自己会滚，会把它裁掉），压在板上、垫在清单的字下面；行本身不再画底。
+   切过角的东西用 filter 的影子：影子在外层，切在里层。 */
+.b-reach { position: absolute; z-index: 0; pointer-events: none; filter: var(--lift-3); }
+.b-reach[data-reach="focus"] { filter: var(--focus-outline) var(--lift-3); }
+.b-reach[hidden] { display: none; }
+.b-reach > i { position: absolute; inset: 0; background: var(--slab); clip-path: polygon(0 0, var(--b-reach-top) 0, var(--b-reach-bottom) 100%, 0 100%); }
+.b-reach[data-edge="r"] > i { clip-path: polygon(var(--b-reach-top) 0, 100% 0, 100% 100%, var(--b-reach-bottom) 100%); }
+.b-reach[data-reach="focus"] > i { background: var(--acid); }
+.b-opt[data-reach] { background: none; box-shadow: none; filter: none; outline: 0; border-bottom-color: transparent; }
+.b-opt[data-reach]::before { display: none; }
+/* SHAPE-FIX · 有焦点的行（不挨板边、没有那一条的）也浮起来：第三层影子，和选中的行一样（样稿 .lrow.sel）。描边只在主题给了 --focus-line 时有颜色。 */
+.b-opt[data-pad-focus=""]:not([data-reach]) { filter: var(--focus-outline) var(--lift-3); }
+.b-opt[data-reach="current"] { color: var(--on-plate); }
+.b-list-detail-list, .b-list-detail-detail, .b-settings-list { position: relative; }
+/* 按键摘要折成两行时靠右，和别的行的值对齐。 */
+.b-opt-value .input-chord { justify-content: flex-end; }
+/* 值里的键帽摘要（ShortcutLabel）也不折行，长了就截断（TASTE-503 第 5 条）。 */
+.b-opt-value * { white-space: nowrap; }
+/* TASTE-905 · 叠放的行（`stack`）：清单里一行要说的多（提醒的规则和下次时间、随手记的时长和整理状态），
+   值放到名字下面一行，折行而不截断；行跟着内容长高，至少一行选项高。 */
+.b-opt[data-stack] { grid-template-columns: minmax(0, 1fr); height: auto; min-height: var(--spacing-option); row-gap: var(--space-4);
+  padding-block: var(--space-12); line-height: 1.3; white-space: normal; }
+.b-opt[data-stack] :is(.b-opt-name, .b-opt-text) { padding-block: 0; }
+.b-opt[data-stack] .b-opt-value { justify-content: space-between; font-size: var(--text-hint); }
+.b-opt[data-stack] .b-opt-value .b-opt-text { overflow: visible; text-align: left; white-space: normal; overflow-wrap: anywhere; }
+/* UI-0.6.1 · 行尾带开关（OpenRow `toggle`）：开关自成一列，叠放的行里居中在名字和值两行的右边。 */
+.b-opt[data-toggle] { grid-template-columns: minmax(min(45%, 200px), 1fr) minmax(0, max-content) max-content; }
+.b-opt[data-stack][data-toggle] { grid-template-columns: minmax(0, 1fr) max-content; }
+.b-opt[data-stack] > .b-opt-toggle { grid-area: 1 / 2 / span 2; }
+.b-opt-toggle { display: inline-flex; align-items: center; }
+/* R3-09 · 带名字的色块（SwatchField named）：圆在上，名字在下，一排不折行。
+   圆的东西不套斜片（§3.12 形）：选中的那个圆外面一圈发光的板色圆环，名字加粗、前面一个点（同衣架的「正在穿」）；
+   手柄指着的那个圆外面描一圈光（焦点只是这一圈，不铺底）。 */
+.b-swatches[data-named] { flex-wrap: nowrap; align-items: stretch; gap: 0; }
+.b-swatches[data-named] > button, .b-swatch-custom { position: relative; display: inline-grid; justify-items: center; align-content: center; gap: var(--space-8);
+  box-sizing: border-box; width: auto; min-width: 56px; height: 64px; padding: 0 var(--space-8); border: 0; border-radius: 0; background: none; color: var(--ink-2); outline: 0; }
+.b-swatch-dot, .b-swatch-custom .b-color-chip { display: block; width: 28px; height: 28px; border-radius: 50%;
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent); transition: box-shadow var(--motion-focus, 120ms) var(--motion-ease, ease-out); }
+.b-swatch-name { font-size: var(--text-legend); line-height: 14px; white-space: nowrap; }
+.b-swatches[data-named] > button[aria-checked="true"], .b-swatch-custom[data-custom] { color: var(--ink); font-weight: var(--weight-strong); }
+.b-swatches[data-named] > button[aria-checked="true"] > .b-swatch-dot, .b-swatch-custom[data-custom] .b-color-chip {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent), 0 0 0 3px var(--paper), 0 0 0 5px var(--slab), 0 0 10px 4px color-mix(in srgb, var(--slab) 55%, transparent); }
+.b-swatches[data-named] > button[aria-checked="true"] > .b-swatch-name::before,
+.b-swatch-custom[data-custom] > .b-swatch-name::before { content: ""; display: inline-block; width: 5px; height: 5px; margin: 0 4px var(--space-4) 0; border-radius: 50%; background: currentColor; }
+/* 焦点：不铺光，圆外面描一圈（和 refit.css「焦点 · 描一圈」同一个圈）；字不变色。 */
+.b-swatches[data-named] > button[data-pad-focus], .b-swatch-custom [data-pad-focus] { filter: none; }
+/* 焦点的「光上的字」是 !important（上面焦点那一段）：圆色块不铺底，字照旧是字色。 */
+.b-swatches[data-named] > button[data-pad-focus], .b-swatches[data-named] > button[data-pad-focus] *,
+.b-swatch-custom:has([data-pad-focus]), .b-swatch-custom:has([data-pad-focus]) * { color: var(--ink) !important; }
+.b-swatches[data-named] > button[data-pad-focus]::before, .b-swatch-custom [data-pad-focus]::before { display: none; }
+/* FIX-1207 · 样章上取色的地方（themeCanvas.css）：焦点不是一块光片（会盖住样张），是它自己的细框。
+   TB-05：取色的头挪进了 .b-canvas-anchor，原来的 `> .b-popover >` 一条也不中了，焦点的光片就把件盖成了实色。不再写死层级。 */
+.b-canvas-spot .b-popover-head[data-pad-focus]::before { display: none; }
+.b-canvas-spot .b-popover-head[data-pad-focus], .b-spot-edge[data-pad-focus], .b-spot-tex[data-pad-focus], .b-spot-grip[data-pad-focus] { filter: none; }
+/* 高过一行的件（data-pad-focus="frame"）也不要焦点的光框和辉光：细框是取色处自己画的那一圈。 */
+.b-canvas-spot .b-popover-head[data-pad-focus] { outline: 0; box-shadow: none; }
+.b-swatches[data-named] > button[data-pad-focus] > .b-swatch-dot, .b-swatch-custom [data-pad-focus] .b-color-chip {
+  box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--ink) 32%, transparent), 0 0 0 2px var(--b-ring-gap), 0 0 0 5px var(--acid), 0 0 0 6px var(--b-ring-line); }
+/* 自选：取色器的按钮只剩一个圆（不写色值）；没选自选时是一圈虚线的空圆。 */
+.b-swatch-custom .b-colorpad, .b-swatch-custom .b-color { justify-content: center; }
+.b-swatch-custom .b-color { height: 28px; padding: 0; }
+.b-swatch-custom .b-color-value { display: none; }
+.b-swatch-custom:not([data-custom]) .b-color-chip { background: transparent; box-shadow: none; outline: 1.5px dashed var(--ink-3); outline-offset: -1.5px; }
+
+.b-canvas-sample .b-sample-head .b-segmented > button[aria-checked="true"]:not([data-pad-focus]) {
+  background: var(--slab); color: var(--on-plate); box-shadow: none;
+}

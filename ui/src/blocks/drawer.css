@@ -1,0 +1,31 @@
+/* TASTE-209 · 编辑抽屉。墨色（底栏色 --bar / --on-bar），从右边滑进来，左边沿着斜板左边的斜度切（--lean-l × 抽屉高）。
+   进 300ms，出更快；减弱动态效果时直接到位。 */
+.b-drawer { --b-drawer-slant: calc(100vh * max(var(--lean-l, 0), -1 * var(--lean-l, 0)));
+  position: fixed; inset: 0 0 0 auto; width: min(calc(480px + var(--b-drawer-slant)), 100vw); height: 100vh; max-width: none; max-height: none; margin: 0 0 0 auto;
+  padding: 0; border: 0; border-radius: 0; background: transparent; color: var(--on-bar); overflow: visible; }
+/* A workbench: wide enough for the whole Mac keyboard (914px) beside the padding. */
+.b-drawer[data-wide] { width: min(calc(1000px + var(--b-drawer-slant)), 100vw); }
+/* FIX-1207 #6: the drawer is the top layer, but a modal dialog never covers the window's own scrollbar: a page taller
+   than the window (键位 at the smallest window) kept its scrollbar beside the drawer. The page holds still while a drawer is open. */
+:root:has(dialog.b-drawer[open]) { overflow: hidden; }
+/* Carries the drawer's shadow (refit.css), which the clipped panel cannot cast itself. */
+.b-drawer-lift { position: absolute; inset: 0; pointer-events: none; }
+.b-drawer-lift > .b-drawer-panel { pointer-events: auto; }
+.b-drawer::backdrop { background: color-mix(in srgb, var(--ink) 24%, transparent); }
+.b-drawer-panel { --h: 100vh; position: absolute; inset: 0; display: flex; flex-direction: column; gap: var(--space-16);
+  padding: var(--space-48) var(--space-32) calc(48px + var(--space-16)) calc(var(--space-48) + var(--b-drawer-slant)); background: var(--bar); overflow: auto;
+  clip-path: polygon(calc(var(--h) * max(0, var(--lean-l, 0))) 0, 100% 0, 100% 100%, calc(var(--h) * max(0, -1 * var(--lean-l, 0))) 100%);
+  animation: b-drawer-in var(--motion-page) var(--motion-ease) both; }
+.b-drawer[data-closing] .b-drawer-panel { animation: b-drawer-out calc(var(--motion-page) * .6) ease-in both; }
+@keyframes b-drawer-in { from { transform: translateX(100%); } }
+@keyframes b-drawer-out { to { transform: translateX(100%); } }
+.b-drawer .b-drawer-title { margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; color: var(--on-bar); }
+.b-drawer-back { position: relative; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-4); align-self: flex-start;
+  height: var(--spacing-pager); padding: 0 var(--space-8) 0 0; border: 0; border-radius: 0; background: transparent; color: var(--on-bar-2);
+  font-size: var(--text-hint); cursor: pointer; }
+.b-drawer-body { display: grid; gap: var(--space-16); align-content: start; min-width: 0; color: var(--on-bar);
+  /* TASTE-520: whatever is put in the drawer (rows, fields, lists) reads the bar's colours as its paper and ink. */
+  --paper: var(--bar); --ink: var(--on-bar); --ink-2: var(--on-bar-2); --ink-3: var(--on-bar-3);
+  --rule: color-mix(in srgb, var(--on-bar) 18%, var(--bar)); }
+[data-degrade~="reduced"] .b-drawer-panel { animation: none; }
+@media (prefers-reduced-motion: reduce) { .b-drawer-panel { animation: none; } }

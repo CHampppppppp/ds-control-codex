@@ -1,0 +1,50 @@
+/* TASTE-801: the droplets wear the theme, the same in the settings page and in the floating wheel (both draw Droplets).
+   A cell is the theme's slot colour unless the player picked their own (`look.color` sets --droplet inline);
+   a name is a flat plate of the theme's bar. Sizes and spacing are on the scale. */
+/* R3-02: glass or not is the nearest theme scope's (theme/scope.css): with glass (全息, 辉光) the theme's slot colour, the slab
+   at a tenth, would be erased by the droplets' goo filter, so a cell is the slab mixed into its own 底, solid, and carries
+   the theme's slot line as a halo. The mix is made here, on the droplets. */
+.droplets {
+  --droplet: color-mix(in srgb, color-mix(in srgb, var(--slab) 18%, var(--paper)) calc(var(--tex-glass) * 100%), var(--slot-bg));
+  filter: var(--tex-droplet-halo);
+  overflow: visible;
+  user-select: none;
+  pointer-events: none;
+}
+.droplet-fill circle { fill: var(--droplet); }
+/* TB-04: a symbol is the theme's text on a cell (格上的字色); on the picked droplet, 光's own text colour. */
+.droplet-glyph { color: var(--slot-fg); }
+.droplet-glyph [data-picked] { color: var(--on-acid); }
+.droplet-picked circle { fill: var(--acid); }
+.droplet-label { display: flex; justify-content: center; }
+.droplet-label span {
+  max-width: 180px;
+  padding: var(--space-4) var(--space-12);
+  background: var(--bar);
+  color: var(--on-bar);
+  font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif;
+  font-size: var(--text-legend);
+  font-weight: var(--weight-strong);
+  line-height: 1.35;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  animation: droplet-label-in var(--motion-focus) var(--motion-ease);
+}
+/* R3-15 (design.md §3.13 B 三色到场): the picked droplet's name is 光 — what is chosen right now — so the floating wheel shows
+   底 (the cells' mix), 板 (the slot colour) and 光 together. */
+.droplet-label[data-picked] span { background: var(--acid); color: var(--on-acid); }
+.droplet-label.quiet span { background: color-mix(in srgb, var(--bar) 75%, transparent); font-weight: var(--weight-regular); }
+@keyframes droplet-label-in { from { opacity: 0; transform: translateY(-4px) scale(0.92); } }
+@media (prefers-reduced-motion: reduce) { .droplet-label span { animation: none; } }
+.droplet-empty circle { fill: var(--droplet); opacity: 0.35; }
+.droplet-label { height: 100%; align-items: center; }
+.droplet-label.start { justify-content: flex-start; }
+.droplet-label.end { justify-content: flex-end; }
+.droplet-label.small span {
+  padding: 0 var(--space-8);
+  font-size: var(--text-group);
+  font-weight: var(--weight-regular);
+  background: color-mix(in srgb, var(--bar) 70%, transparent);
+  animation: none;
+}

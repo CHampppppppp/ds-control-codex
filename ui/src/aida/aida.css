@@ -1,0 +1,45 @@
+/* AIDA: away (design.md §3.17), so rounded: the shell 16, bubbles, box and menu 10, small
+   buttons 6. The one slant is the head. The shell's place inside the window is `AidaShape.inset`. */
+.aida { position: fixed; inset: 0; display: block; color: var(--ink); font-size: var(--text-hint); line-height: 1.5; }
+.aida-shell { position: absolute; inset: 116px 24px 28px; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--round-panel); background: var(--paper); box-shadow: 0 0 0 1px var(--rule), 0 8px 22px color-mix(in srgb, var(--shade) 30%, transparent); }
+
+.aida-head { position: relative; z-index: 2; flex: none; height: 44px; }
+.aida-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.aida-head .ui-button { justify-content: flex-start; width: 100%; height: 40px; border-radius: var(--round-token); }
+.aida-current { display: flex; align-items: center; justify-content: space-between; padding-left: var(--space-12); color: var(--ink); font-size: var(--text-legend); font-weight: var(--weight-strong); }
+.aida-head .aida-current .ui-button { flex: none; width: 40px; justify-content: center; }
+:is(.aida-recent, .aida-current) > span { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+.aida-log { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-8); padding: var(--space-12) var(--space-12) var(--space-4); overflow: auto; }
+.aida-log > :first-child { margin-top: auto; }
+.aida-bubble { box-sizing: border-box; max-width: 100%; margin: 0; padding: var(--space-8) var(--space-12); border-radius: var(--round-hud); background: var(--card); overflow-wrap: anywhere; }
+.aida-bubble[data-me] { align-self: flex-end; max-width: 88%; background: color-mix(in srgb, var(--slab) 20%, var(--paper)); white-space: pre-wrap; }
+.aida-answer { align-self: flex-start; max-width: 88%; }
+.aida-bubble > * { margin: 0; }
+.aida-bubble > * + * { margin-top: var(--space-8); }
+.aida-bubble :is(h1, h2, h3, h4) { font-size: inherit; }
+.aida-bubble :is(ul, ol) { padding-left: var(--space-24); list-style: revert; }
+.aida-bubble pre { white-space: pre-wrap; }
+.aida-bubble code { font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--text-legend); }
+.aida-bubble code.language-text { font: inherit; }
+.aida-answer .b-icon { border-radius: var(--round-token); }
+.aida-note { margin: 0; padding: 0 var(--space-4); color: var(--ink-2); font-size: var(--text-legend); }
+.aida-note[data-failed] { color: var(--alert-text); }
+
+.aida-ask { position: relative; flex: none; margin: var(--space-4) var(--space-12) var(--space-12); padding: var(--space-8) var(--space-48) var(--space-8) var(--space-12); border: 1.5px solid var(--slab); border-radius: var(--round-hud); }
+.aida-ask > textarea { display: block; box-sizing: border-box; width: 100%; min-height: 44px; max-height: 92px; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; resize: none; }
+.aida-ask > .b-icon { position: absolute; right: 7px; bottom: 7px; width: 32px; height: 32px; min-height: 0; }
+
+/* Closing (moods.ts `leave`): the shell folds up into the controller, which then leaps and dives; the window carries it. */
+.aida-shell { transform-origin: 78px 0; transition: transform 200ms cubic-bezier(0.3, 0, 0.2, 1), opacity 200ms; }
+.aida[data-away] .aida-shell { transform: translateY(-24px) scale(0.04); opacity: 0; pointer-events: none; }
+/* The shell on its way into the step strip (`PickStripPlace`: 340 wide, about 140 high) and back; the window crosses the screen meanwhile. */
+.aida[data-fold] :is(.aida-shell, .aida-pad) { transition: none; opacity: 0; }
+.aida-fold { position: absolute; left: 24px; bottom: 28px; animation: aida-fold var(--motion-page) var(--motion-ease) both; }
+.aida-fold[data-fold="out"] { animation-name: aida-unfold; }
+@keyframes aida-fold { from { width: 360px; height: 540px; border-radius: var(--round-panel); background: var(--paper); } to { width: 340px; height: 140px; border-radius: var(--round-hud); background: var(--island); } }
+@keyframes aida-unfold { from { width: 340px; height: 140px; border-radius: var(--round-hud); background: var(--island); } to { width: 360px; height: 540px; border-radius: var(--round-panel); background: var(--paper); } }
+/* The controller stands on the shell's top edge; its canvas runs over the whole window (`bleedTo`), so a somersault is not cut. */
+.aida-pad { position: absolute; z-index: 3; left: 24px; top: 22px; width: 158px; height: 108px; pointer-events: none; }
+.aida-pad * { pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .aida .aida-shell { transition: none; } }

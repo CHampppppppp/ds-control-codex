@@ -1,0 +1,12 @@
+{
+  "about": "KBD-SHIFT: what the floating keyboard's caps show, by key code. `us`: the US layout with shift (letters go upper case in code). `pinyin`: the system Pinyin's default full-width punctuation, `plain` without shift and `shift` with it; a key not listed falls back to the US table. Display only: the keys still go out as key codes and the input method decides the character.",
+  "us": {
+    "shift": { "50": "~", "18": "!", "19": "@", "20": "#", "21": "$", "23": "%", "22": "^", "26": "&", "28": "*", "25": "(", "29": ")",
+      "27": "_", "24": "+", "33": "{", "30": "}", "42": "|", "41": ":", "39": "\"", "43": "<", "47": ">", "44": "?" }
+  },
+  "pinyin": {
+    "plain": { "43": "，", "47": "。", "41": "；", "42": "、", "50": "·", "33": "【", "30": "】" },
+    "shift": { "43": "《", "47": "》", "18": "！", "21": "¥", "22": "……", "25": "（", "29": "）", "27": "——", "44": "？",
+      "41": "：", "39": "“", "33": "「", "30": "」", "50": "～" }
+  }
+}

@@ -1,0 +1,33 @@
+name: Something is broken · 出错了
+description: It does not work, or does the wrong thing. 用不了，或者做得不对。
+labels: [bug]
+body:
+  - type: textarea
+    id: what
+    attributes:
+      label: What happened · 发生了什么
+      description: What you did, what you expected, and what happened instead. 你做了什么，以为会怎样，结果怎样。
+    validations: { required: true }
+  - type: dropdown
+    id: system
+    attributes:
+      label: System · 系统
+      options: [macOS, Windows]
+    validations: { required: true }
+  - type: dropdown
+    id: link
+    attributes:
+      label: Controller connection · 手柄怎么连的
+      options: [USB, Bluetooth · 蓝牙, Both at once · 两个都连着, Not about the controller · 和手柄无关]
+    validations: { required: true }
+  - type: input
+    id: version
+    attributes:
+      label: DS Control and system version · DS Control 和系统的版本
+      placeholder: DS Control 0.6.0, macOS 27.2
+    validations: { required: true }
+  - type: textarea
+    id: more
+    attributes:
+      label: Screenshots or diagnostics · 截图或诊断信息
+      description: Look through it for anything private before you post. 发之前看一眼有没有私人内容。

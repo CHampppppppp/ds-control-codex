@@ -1,0 +1,13 @@
+/* CFG-HAPTIC · Workshop 「音圈」：the lanes and the timbre picture (what is drawn), and the 手柄 tab's event table.
+   Layout is the edit canvas (SlabPanel canvas, ST-12); theme variables and the scale only. */
+/* The two lanes share the canvas's height (3 : 2), so both are whole in the smallest window too (Envelope.tsx draws them as tall as shown). */
+.haptic-lanes { position: relative; display: grid; grid-template: minmax(0, 3fr) minmax(0, 2fr) / minmax(0, 1fr); }
+.haptic-lanes[data-single] { grid-template-rows: minmax(0, 1fr); }
+.haptic-lane { display: block; width: 100%; height: 100%; min-height: 0; touch-action: none; cursor: crosshair; }
+.haptic-point-info { font-variant-numeric: tabular-nums; }
+.haptic-harmonics { display: grid; grid-template-columns: repeat(8, minmax(0, 1fr)); gap: var(--space-8); }
+.haptic-harmonic { display: grid; gap: var(--space-4); justify-items: stretch; min-width: 0; text-align: center; }
+.haptic-harmonic-well { position: relative; height: 72px; border: 1px solid var(--border); background: var(--inset); overflow: hidden; }
+.haptic-harmonic-bar { position: absolute; left: 0; right: 0; bottom: 0; background: var(--accent); }
+.haptic-harmonic small { color: var(--quiet); }
+.haptic-events { display: grid; gap: var(--space-8); }

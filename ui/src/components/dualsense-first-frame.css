@@ -1,0 +1,3 @@
+/* TASTE-304: the flat first frame covers the scene's canvas exactly: the baked picture is the camera's fitting box, and
+   `contain` fits it the way the scene's camera does (by whichever side is tighter, centred). */
+.dualsense-first-frame { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: contain; pointer-events: none; }

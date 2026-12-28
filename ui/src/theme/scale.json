@@ -1,0 +1,9 @@
+{
+  "$comment": "TASTE-102: the scale of design.md §3.4, the one source for web and native. Edit here, then run `node scripts/gen-theme.mjs`.",
+  "text": { "moment": 76, "heading": 36, "option": 17, "hint": 15, "legend": 13, "group": 12 },
+  "weight": { "regular": 400, "strong": 600 },
+  "space": [4, 8, 12, 16, 24, 32, 48],
+  "height": { "pager": 30, "callout": 42, "tab": 44, "option": 52 },
+  "motion": { "focus": 100, "page": 300, "slab": 500 },
+  "ease": [0.22, 1, 0.36, 1]
+}

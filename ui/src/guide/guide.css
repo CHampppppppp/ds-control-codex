@@ -1,0 +1,69 @@
+/* The first-run guide: away (design.md §3.17), as AIDA's window is: the shell 16, what is in
+   it 10. The controller stands over the card, and the card's place inside the window is `GuideShape` (AidaShape.swift). */
+.guide { position: fixed; inset: 0; display: block; color: var(--ink); font-size: var(--text-hint); line-height: 1.5; }
+.guide-shell { position: absolute; inset: 232px 24px 28px; display: flex; flex-direction: column; overflow: hidden; border-radius: var(--round-panel); background: var(--paper); box-shadow: 0 0 0 1px var(--rule), 0 8px 22px color-mix(in srgb, var(--shade) 30%, transparent); }
+
+.guide-head { flex: none; display: flex; align-items: center; justify-content: space-between; height: 44px; padding-right: var(--space-4); }
+/* The one slant. */
+.guide-chapter { display: flex; flex: none; white-space: nowrap; align-items: center; gap: var(--space-12); height: 100%; padding: 0 var(--space-32) 0 var(--space-16); background: var(--slab); color: var(--on-slab); font-weight: var(--weight-strong); clip-path: polygon(0 0, 100% 0, calc(100% - 44px * max(var(--lean-r, 0), -1 * var(--lean-r, 0))) 100%, 0 100%); }
+.guide-chapter > span { display: flex; gap: var(--space-4); }
+.guide-chapter i { width: 8px; height: 8px; border-radius: 50%; background: color-mix(in srgb, var(--on-slab) 35%, transparent); }
+.guide-chapter i[data-on] { background: var(--acid); }
+
+.guide-how { display: inline-flex; align-items: center; gap: var(--space-4); margin-left: auto; padding-right: var(--space-4); color: var(--ink-2); font-size: var(--text-legend); white-space: nowrap; }
+
+.guide-page { flex: 1; min-height: 0; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-16) var(--space-16) var(--space-8); overflow: auto; }
+.guide-page > * { flex: none; margin: 0; }
+.guide-say { font-size: var(--text-heading); line-height: 1.35; font-weight: var(--weight-strong); text-wrap: pretty; }
+.guide-say[data-long] { font-size: calc(var(--text-heading) * 0.75); }
+.guide-say > span { white-space: pre-wrap; animation: guide-word 120ms backwards; }
+@keyframes guide-word { from { opacity: 0; } }
+.guide-note { color: var(--ink-2); }
+.guide-keys { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); font-size: var(--text-option); }
+.guide-keys b { margin-left: var(--space-8); font-variant-numeric: tabular-nums; }
+.guide-list { padding: 0; list-style: none; }
+.guide-list li { display: flex; align-items: center; justify-content: space-between; gap: var(--space-12); padding: var(--space-8) 0; border-bottom: 1px solid var(--rule); }
+.guide-list li > span + span { color: var(--ink-2); }
+.guide-list li[data-on] > span + span { color: var(--ink); font-weight: var(--weight-strong); }
+.guide-box { padding: var(--space-8) var(--space-12); border: 1.5px solid var(--slab); border-radius: var(--round-hud); }
+/* As AIDA's box: no ring, the caret in it is the focus. */
+.guide-box > textarea { display: block; box-sizing: border-box; width: 100%; padding: 0; border: 0; outline: 0; background: none; color: inherit; font: inherit; font-size: var(--text-option); resize: none; }
+.guide-page > .b-notice { padding: var(--space-8) var(--space-12); border-radius: var(--round-hud); background: color-mix(in srgb, var(--alert) 12%, var(--paper)); color: var(--ink); font-size: var(--text-hint); }
+/* The keys to find: found, asked for now, still to come. */
+.guide-parts { display: flex; justify-content: space-between; padding: var(--space-8) var(--space-12); border-radius: var(--round-hud); font-size: var(--text-heading); }
+.guide-parts i { display: inline-flex; padding: var(--space-4); border-bottom: 3px solid transparent; opacity: 0.35; }
+.guide-parts i[data-on] { opacity: 1; border-color: var(--acid); }
+.guide-parts i[data-now] { opacity: 1; border-color: currentColor; }
+/* Things to do instead of keys to find: words, and as many lines as they need. */
+.guide-drills { flex-wrap: wrap; margin: 0; list-style: none; font-size: var(--text-hint); font-weight: var(--weight-strong); }
+.guide-drills li { padding: var(--space-4) 0; border-bottom: 3px solid transparent; opacity: 0.35; }
+.guide-drills li[data-on] { opacity: 1; border-color: var(--acid); }
+.guide-drills li[data-now] { opacity: 1; border-color: currentColor; }
+.guide-sample { display: grid; place-items: center; height: 76px; overflow: hidden; border-radius: var(--round-hud); background: var(--card); font-size: var(--text-option); font-weight: var(--weight-strong); white-space: nowrap; }
+.guide-sample[data-large] { font-size: calc(var(--text-heading) * 1.5); }
+/* What is to be copied keeps its name whole; the thing itself is cut. */
+.guide-copies li > span:first-child { flex: none; }
+/* Two beside each other: all of them in one look. */
+.guide-others > li { white-space: nowrap; }
+.guide-others { display: grid; grid-template-columns: 1fr 1fr; gap: 0 var(--space-24); }
+.guide-others .guide-keys { flex-wrap: nowrap; font-size: var(--text-hint); white-space: nowrap; }
+/* All of it: the page scrolls, with the right stick too. */
+.guide-prompt { padding: var(--space-8) var(--space-12); border-radius: var(--round-hud); background: var(--card); font: inherit; font-size: var(--text-legend); white-space: pre-wrap; overflow-wrap: anywhere; }
+/* What can be chosen, one under another as in a game's menu; the one the controller is on says which key takes it. */
+.guide-acts { display: flex; flex-direction: column; flex: none; gap: var(--space-8); padding: var(--space-4) var(--space-16) var(--space-8); }
+.guide-acts:empty { display: none; }
+.guide-foot { flex: none; display: flex; align-items: center; gap: var(--space-4); min-height: 44px; padding: 0 var(--space-8) var(--space-8) var(--space-16); }
+.guide-foot > span { flex: 1; min-width: 0; color: var(--ink-2); font-size: var(--text-legend); }
+.guide-foot > span[data-on] { color: var(--ink); font-weight: var(--weight-strong); }
+/* While the keys are being learned, → from here is the only way to 「先收起」 above: a short word (Skip) must still reach under it
+   (geometry.ts: no more than half a control's width of overlap). `walk-webkit.swift … en` holds it. */
+.guide-foot > button:last-child { min-width: 80px; }
+
+/* It flies in from the corner, turning over on the way (Companion.tsx); its canvas runs over the whole window, so nothing is cut. */
+.guide-body { position: absolute; z-index: 3; left: 78px; top: 20px; width: 300px; height: 205px; pointer-events: none; }
+.guide-body[data-target] { pointer-events: auto; cursor: pointer; }
+.guide-body > .aida-pad { width: 100%; height: 100%; }
+.guide-body > .aida-pad * { pointer-events: none; }
+.guide-body[data-open] { animation: guide-fly 750ms cubic-bezier(0.22, 1, 0.36, 1) backwards; }
+@keyframes guide-fly { from { transform: translate(260px, -180px) scale(0.4); } }
+@media (prefers-reduced-motion: reduce) { .guide-say > span, .guide-body[data-open] { animation: none; } }

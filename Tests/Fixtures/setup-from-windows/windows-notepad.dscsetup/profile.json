@@ -1,0 +1,27 @@
+{
+  "apps" : {
+    "win:exe:notepad.exe" : {
+      "base" : {
+        "square" : "user:sign",
+        "triangle" : "user:new-tab"
+      }
+    }
+  },
+  "macros" : {
+    "user:new-tab" : {
+      "keyCodes" : [
+        55,
+        17
+      ],
+      "mode" : "tap"
+    },
+    "user:sign" : {
+      "steps" : [
+        {
+          "text" : "此致 regards"
+        }
+      ]
+    }
+  },
+  "schemaVersion" : 1
+}

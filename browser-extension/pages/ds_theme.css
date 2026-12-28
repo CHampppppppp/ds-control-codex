@@ -1,0 +1,95 @@
+/* DS Control (UNIFY): the extension's own pages in DS Control's look — the app's surfaces, text colours, accent and
+ * controls. Loaded after the page's Vimium stylesheets; it only restyles, nothing here changes what a page does. */
+:root {
+  color-scheme: dark;
+  --ds-canvas: #15171d;
+  --ds-surface: #1e2028;
+  --ds-raised: #272a34;
+  --ds-inset: #191b22;
+  --ds-border: rgba(255, 255, 255, 0.13);
+  --ds-border-strong: rgba(255, 255, 255, 0.24);
+  --ds-text: #f3f4f8;
+  --ds-muted: #b6b9c6;
+  --ds-quiet: #8b8fa0;
+  --ds-accent: #4b6bfb;
+  --ds-accent-text: #9fb2ff;
+  --ds-failure: #ff7a7a;
+  --vimium-background-color: var(--ds-canvas);
+  --vimium-background-text-color: var(--ds-text);
+  --vimium-foreground-color: var(--ds-surface);
+  --vimium-foreground-text-color: var(--ds-text);
+  --vimium-link-color: var(--ds-accent-text);
+  --validationErrorColor: var(--ds-failure);
+  --border-color: var(--ds-border-strong);
+}
+
+html, body, body.vimium-body {
+  background: var(--ds-canvas);
+  color: var(--ds-text);
+  font: 13px/1.55 -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+}
+
+a, a:visited { color: var(--ds-accent-text); text-decoration: none; }
+a:hover { text-decoration: underline; }
+a:active { color: var(--ds-text); }
+
+header, h1 {
+  border-bottom: 1px solid var(--ds-border);
+  color: var(--ds-text);
+  font-size: 16px;
+  font-weight: 600;
+}
+h1 { border-bottom: 0; }
+h2 { color: var(--ds-muted); font-size: 13px; font-weight: 600; }
+
+button {
+  height: 30px;
+  padding: 0 12px;
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 8px;
+  background: var(--ds-raised);
+  color: var(--ds-text);
+  font: inherit;
+  font-weight: 560;
+  cursor: pointer;
+}
+button:hover:not(:disabled) { border-color: var(--ds-accent); }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+button#save, button#save-options, button.primary { border-color: transparent; background: var(--ds-accent); color: #fff; }
+
+input[type="text"], input[type="number"], input:not([type]), textarea, select {
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 8px;
+  background: var(--ds-inset);
+  color: var(--ds-text);
+  padding: 6px 9px;
+  font: inherit;
+}
+input:focus, textarea:focus, select:focus { outline: none; border-color: var(--ds-accent); }
+input[type="checkbox"], input[type="radio"] { accent-color: var(--ds-accent); }
+textarea, pre, code, .code { font-family: ui-monospace, "SF Mono", Menlo, monospace; font-size: 12px; }
+pre { border-left-color: var(--ds-border); }
+
+.example, .help, .caption { color: var(--ds-quiet); }
+table { border-collapse: collapse; }
+td, th { border-color: var(--ds-border); color: var(--ds-text); }
+tr:hover > td { background: rgba(255, 255, 255, 0.03); }
+
+footer, #footer, #footer-content {
+  background: var(--ds-surface);
+  border-top: 1px solid var(--ds-border);
+  color: var(--ds-muted);
+}
+
+/* The toolbar popup. */
+#dialog-body, #not-enabled-error { color: var(--ds-text); }
+#how-many-enabled { color: var(--ds-accent-text); }
+
+/* Help dialog and the command list. */
+#dialog, .dialog, #vimiumHelpDialog { background: var(--ds-surface); color: var(--ds-text); border: 1px solid var(--ds-border); border-radius: 12px; }
+.key-block, .key, kbd {
+  border: 1px solid var(--ds-border-strong);
+  border-radius: 6px;
+  background: var(--ds-raised);
+  color: var(--ds-text);
+}

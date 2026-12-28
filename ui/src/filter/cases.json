@@ -1,0 +1,48 @@
+{
+  "comment": "FILTER: what both sides read the same way. Run by ui/src/filter/stored.test.ts and Tests/DSConfigTests/FilterConfigTests.swift.",
+  "validBlocks": [
+    { "block": {}, "current": [] },
+    { "block": { "current": [] }, "current": [] },
+    { "block": { "current": [{ "id": "real" }, { "id": "comic", "ink": 2 }] }, "current": [{ "id": "real" }, { "id": "comic", "ink": 2 }] },
+    { "block": { "current": [{ "id": "oil", "radius": 8, "swirl": 1 }, { "id": "pixel", "size": 2, "levels": 16 }] }, "current": [{ "id": "oil", "radius": 8, "swirl": 1 }, { "id": "pixel", "size": 2, "levels": 16 }] },
+    { "block": { "mine": { "night-comic": { "name": "夜里的漫画", "chain": [{ "id": "comic", "levels": 4 }] } } }, "current": [] },
+    { "block": { "current": [{ "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }] }, "current": [{ "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }] }
+  ],
+  "invalidBlocks": [
+    { "why": "not an object", "block": [] },
+    { "why": "unknown field", "block": { "chain": [] } },
+    { "why": "current not a list", "block": { "current": { "id": "real" } } },
+    { "why": "unknown filter", "block": { "current": [{ "id": "hologram" }] } },
+    { "why": "low poly was dropped", "block": { "current": [{ "id": "lowpoly" }] } },
+    { "why": "step without id", "block": { "current": [{ "ink": 2 }] } },
+    { "why": "unknown number", "block": { "current": [{ "id": "comic", "size": 2 }] } },
+    { "why": "number out of range", "block": { "current": [{ "id": "comic", "ink": 9 }] } },
+    { "why": "number below range", "block": { "current": [{ "id": "pixel", "size": 1 }] } },
+    { "why": "number as text", "block": { "current": [{ "id": "real", "light": "0.5" }] } },
+    { "why": "nine steps", "block": { "current": [{ "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }, { "id": "ascii" }] } },
+    { "why": "upper-case saved id", "block": { "mine": { "Night": { "name": "x", "chain": [] } } } },
+    { "why": "saved without a name", "block": { "mine": { "night": { "chain": [] } } } },
+    { "why": "saved name with spaces around", "block": { "mine": { "night": { "name": " x", "chain": [] } } } },
+    { "why": "saved without a chain", "block": { "mine": { "night": { "name": "x" } } } },
+    { "why": "saved with a bad chain", "block": { "mine": { "night": { "name": "x", "chain": [{ "id": "nope" }] } } } }
+  ],
+  "encode": [
+    { "name": "夜里的漫画", "chain": [{ "id": "real" }, { "id": "comic", "ink": 2, "levels": 4 }], "text": "dsfilter:1/real+comic:ink=2,levels=4/夜里的漫画" },
+    { "name": "空", "chain": [], "text": "dsfilter:1//空" },
+    { "name": "a/b", "chain": [{ "id": "oil", "swirl": 0.35 }], "text": "dsfilter:1/oil:swirl=0.35/a/b" }
+  ],
+  "invalidShare": [
+    { "text": "dstheme:1/real/x", "error": "filter.share.prefix.error" },
+    { "text": "dsfilter:2/real/x", "error": "filter.share.version.error" },
+    { "text": "dsfilter:1/real", "error": "filter.share.parts.error" },
+    { "text": "dsfilter:1/hologram/x", "error": "filter.share.id.error" },
+    { "text": "dsfilter:1/real+/x", "error": "filter.share.id.error" },
+    { "text": "dsfilter:1/comic:ink=9/x", "error": "filter.share.number.error" },
+    { "text": "dsfilter:1/comic:size=2/x", "error": "filter.share.number.error" },
+    { "text": "dsfilter:1/comic:ink=1,ink=2/x", "error": "filter.share.number.error" },
+    { "text": "dsfilter:1/comic:ink=1e1/x", "error": "filter.share.number.error" },
+    { "text": "dsfilter:1/comic:ink/x", "error": "filter.share.number.error" },
+    { "text": "dsfilter:1/ascii+ascii+ascii+ascii+ascii+ascii+ascii+ascii+ascii/x", "error": "filter.share.long.error" },
+    { "text": "dsfilter:1/real/", "error": "theme.share.name.error" }
+  ]
+}

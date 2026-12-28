@@ -1,0 +1,14 @@
+/* LAB: the frames the 3D scenes draw in (空中作画、掷骰子). Their controls and layout are the shared blocks (`SceneLayout`);
+   the scenes themselves are scene.ts and dice/view.ts. Theme variables and the scale only, square corners. */
+.lab-body-panel .b-notice { font-variant-numeric: tabular-nums; }
+/* The frame fills the scene's place; it has no ground of its own (the slab shows through). */
+.lab-canvas { position: relative; width: 100%; height: 100%; min-height: 0; touch-action: none; }
+/* The scene's own element (full.tsx `useStageHost`) fills the frame; its canvas is placed by the stage (it runs past the
+   frame to the page's edges) and takes no pointer, so what it lies over is still clicked. */
+.lab-stage { position: absolute; inset: 0; }
+.lab-stage canvas { display: block; pointer-events: none; }
+.lab-empty { position: absolute; z-index: 1; inset: 0; margin: 0; display: grid; place-items: center; font-size: var(--text-group); color: var(--on-slab-2); pointer-events: none; }
+/* ST-16E E-04：空中作画的网格画过板边（立体不截断），但不从选项的字下面穿过：选项列垫一层纸，一直垫到窗口右边和底栏。 */
+.pad-page > * .b-scene:not([data-full]) > .b-scene-side { background: var(--paper); }
+/* E-11：选项列的组名和它下面的行对齐在同一条左边线上（别处的组名让 24，是因为那里的行自己有 24 的内边距）。 */
+.b-scene-side .b-opt-group-title { margin-left: 0; }

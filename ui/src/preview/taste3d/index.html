@@ -1,0 +1,29 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>TASTE 立体样稿</title>
+  </head>
+  <body>
+    <div id="stage">
+      <svg id="slab" viewBox="0 0 1180 684" aria-hidden="true">
+        <defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1.5" fill="var(--slab)" /></pattern></defs>
+        <ellipse id="ring" cx="590" cy="470" rx="250" ry="24" />
+        <polygon id="slab-fill" /><polygon id="slab-scan" /><polygon id="slab-line" />
+      </svg>
+      <div id="gl"></div>
+      <svg id="flat" viewBox="0 0 1180 684" aria-hidden="true"><g id="callout"><line /><circle r="5" /></g></svg>
+      <div id="label"></div>
+      <div id="status"></div>
+    </div>
+    <div id="panel">
+      <div><em id="l-theme"></em><span id="p-theme"></span></div>
+      <div><em id="l-tex"></em><span id="p-tex"></span><em id="l-shape"></em><span id="p-shape"></span>
+        <em id="l-angle"></em><input id="p-angle" type="range" min="-20" max="20" step="1" /><b id="v-angle"></b></div>
+      <div><em id="l-state"></em><span id="p-state"></span><em id="l-gem"></em><span id="p-gem"></span></div>
+      <div><em id="l-perf"></em><span id="p-spin"></span><code id="perf"></code><small id="reduced"></small></div>
+    </div>
+    <script type="module" src="./main.ts"></script>
+  </body>
+</html>

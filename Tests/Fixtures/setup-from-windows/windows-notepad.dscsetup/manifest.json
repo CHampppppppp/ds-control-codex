@@ -1,0 +1,13 @@
+{
+  "app" : "win:exe:notepad.exe",
+  "createdAt" : "2026-12-21T21:46:34Z",
+  "dsControlPackage" : 1,
+  "files" : {
+    "profile.json" : {
+      "bytes" : 404,
+      "sha256" : "b3da5f59645722aa271cfa830bbc5bdd405aa47e56d7948cf3fef757cae8cb57"
+    }
+  },
+  "kind" : "profile",
+  "name" : "windows-notepad"
+}

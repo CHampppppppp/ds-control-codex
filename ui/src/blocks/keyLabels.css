@@ -1,0 +1,31 @@
+/* TASTE-210 · 键位标签和指向线。标签 42 高、17px，沿着斜板的边排（位置由 keyLabels.tsx 算）；焦点是共用的焦点片。
+   指向线和圈用「线」色（--wire：板上看得清的墨或板上字色），辉光质感下发光（design.md §3.9：光晕只给板边、焦点、灯条和指向线）。 */
+.b-keylabels { position: absolute; inset: 0; pointer-events: none; }
+.b-keylabels-wires { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+/* REFIT: the line is 光 (design.md §3.9: 光 is the focus, the light bar and the pointer line): it starts on the paper and
+   ends on the slab, and only 光 is told apart from both. */
+.b-pointer line { stroke: var(--acid); stroke-width: 2; }
+/* REFIT: the part lights itself on the model; the line only ends in a dot at its centre. */
+.b-pointer circle { fill: var(--on-acid); stroke: var(--acid); stroke-width: 2; }
+.b-pointer { filter: var(--tex-pointer-glow); }
+
+.b-keylabel { --slice-h: 42px; position: absolute; isolation: isolate; display: inline-flex; align-items: center; gap: var(--space-8);
+  height: 42px; padding: 0 var(--space-16); border: 0; border-radius: 0; background: transparent; color: var(--ink);
+  font-size: var(--text-hint); line-height: 1; white-space: nowrap; cursor: pointer; pointer-events: auto; }
+/* REFIT: the key's picture a size up from the hints' (it is what the eye looks for first on this page). */
+.b-keylabel .padicon { width: 28px; height: 28px; }
+.b-keylabel[data-side="l"] { justify-content: flex-end; }
+.b-keylabel > :not(.b-keylabel-text) { flex: none; }
+/* 905 / 703: a long binding wraps to a second line inside the 42 before it is cut (two lines of 17px at 1.15 fit). */
+.b-keylabel-text { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: normal; line-height: 1.15; word-break: keep-all; overflow-wrap: break-word; text-wrap: balance;
+  display: -webkit-box; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.b-keylabel-text { text-align: start; }
+.b-keylabel[data-side="l"] .b-keylabel-text { text-align: end; }
+.b-keylabel[data-empty] .b-keylabel-text { color: var(--ink-2); }
+/* ST-06: an action only inherited is said quieter; the mark after the text (a difference, an app count) is never cut. */
+.b-keylabel[data-quiet] .b-keylabel-text { color: var(--ink-2); }
+.b-keylabel-mark { display: inline-flex; align-items: center; gap: var(--space-4); }
+/* ST-16E E-05 · 整幅展示的两列：行间一条细线，自己设的动作加粗，沿用的不加；指着的那一行有底，指向线才有起点。 */
+.b-keylabel-rule { stroke: color-mix(in srgb, var(--on-slab) 24%, var(--slab-base)); stroke-width: 1; }
+[data-board] .b-keylabel:not([data-quiet], [data-empty]) .b-keylabel-text { font-weight: var(--weight-strong); }
+[data-board] .b-keylabel[data-pointed] { background: color-mix(in srgb, var(--on-slab) 14%, var(--slab-base)); }

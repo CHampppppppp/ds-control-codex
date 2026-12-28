@@ -1,0 +1,39 @@
+/* TASTE-404 · 窗口尺寸 (design.md §3.11). The shell's own rules; the numbers come from windowLayout() as variables on
+   .ds-app (useWindowLayout.tsx), so nothing here switches at a breakpoint. `.ds-shell` outranks the older shell rules in
+   styles.css, which load after this file. */
+
+/* The tab bar's ends sit 留边 g from the window's edges. */
+.ds-app.ds-shell main > .b-tabbar { padding-inline: var(--gutter); }
+
+/* TASTE-905: a page slides in from 32px to the side; the window never scrolls sideways for it (or for the slab's bleed).
+   `clip`, not `hidden`: main does not become a scroll container, so the sticky tab bar still sticks. */
+.ds-app.ds-shell main { overflow-x: clip; }
+
+/* The page area fills the window below the tabs, even when the page is short. */
+.ds-app.ds-shell .ds-stage { min-height: var(--page-height); }
+
+/* The slab runs to both edges of the window over the page area's height (its frame is W × P). */
+/* REFIT 「一个坐标系」: the page area `.ds-stage` IS the page frame, W × P with its origin at the page area's top left,
+   and it runs to both edges of the window. Whatever speaks page coordinates is laid straight on that one box: the slab,
+   the key labels and their lines, the 3D canvas (core/stage.ts `bleedTo`). No box is inset from another, so nothing
+   has an offset to add (the first version had the labels in a box 36px narrower than the slab's, and every line missed). */
+.ds-app.ds-shell main { padding-inline: 0; }
+.ds-app.ds-shell .ds-stage-slab { inset: 0 auto auto 0; width: var(--window-width); height: var(--page-height); }
+.ds-app.ds-shell .b-keylabels { inset: 0 auto auto calc(-1 * var(--stage-x, 0px)); width: var(--window-width); height: var(--page-height); }
+
+/* Past 1440 the page stops widening and sits in the middle (the stage); the bars and the slab still run edge to edge. */
+/* Positioned, so every engine measures what is inside it from the same corner (a transform alone makes a containing
+   block in one engine and not an offset parent in another). Its own 16 of side room is inside it. */
+.ds-app.ds-shell .ds-stage > .pad-page { position: relative; box-sizing: border-box; width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--space-16); }
+
+/* Below 1000 wide the header's name goes: it fades in 100ms and moves nothing else. */
+.ds-app.ds-shell .tb-brand { transition: opacity var(--motion-focus) linear; }
+.ds-app.ds-shell[data-hide-name] .tb-brand { opacity: 0; pointer-events: none; }
+@media (prefers-reduced-motion: reduce) { .ds-app.ds-shell .tb-brand { transition: none; } }
+
+/* REFIT: the section bar is a strip of the page's paper from the window's left edge (the mock's `.sub`); its ends sit 留边 g
+   from the window's edges like the header's, so the two rows line up. */
+/* ST-16E E-13: also where the strip is not a direct child of the page (工坊, 提醒 › 全部规则), so it does not jump 16 between pages. */
+.ds-app.ds-shell .pad-page .b-sections-bar, .ds-app.ds-shell .pad-page :not(.b-sections-bar) > .b-sectionbar, .ds-app.ds-shell .pad-page > .b-sectionbar { margin-inline: calc(-1 * var(--space-16)); }
+.ds-app.ds-shell .pad-page .b-sectionbar { padding-left: var(--gutter); }
+.ds-app.ds-shell .pad-page .b-sections-bar > .b-sections-end { padding-right: var(--gutter); }

@@ -1,0 +1,65 @@
+/* CFG-REMIND · Workshop: the voice editor's parts (waveform, track, pieces) and the key guide. The page itself is the edit
+   canvas (SlabPanel canvas); theme variables and the scale only, square corners. */
+
+.workshop-wave {
+  position: relative; height: 128px; background: var(--inset); border: 1px solid var(--border); cursor: text; touch-action: none; overflow: hidden; }
+.workshop-wave-position { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; pointer-events: none; }
+.workshop-selection-handle > .workshop-wave-position { opacity: 0; }
+.workshop-wave-selection { position: absolute; top: 0; bottom: 0; background: var(--accent-soft); border-inline: 1px solid var(--accent); pointer-events: none; }
+.workshop-wave-empty { position: absolute; inset: 0; display: grid; place-items: start center; color: var(--muted); pointer-events: none; }
+/* 空的音轨不画中线（会从字里穿过去）；字靠上，画布被压矮时也看得见。 */
+.workshop-wave:has(> .workshop-wave-empty) canvas { visibility: hidden; }
+.workshop-wave-empty > .b-moment[data-compact] { height: auto; padding: 0; }
+.workshop-wave-empty > .b-moment[data-compact] > .b-moment-body { padding-block: var(--space-8); }
+
+/* One editable track: ruler, clip headers and waveform share the same time axis. */
+.workshop-audio-track { min-width: 0; display: grid; gap: var(--space-8); }
+.workshop-track-toolbar { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); padding: var(--space-4); border: 1px solid var(--border); background: var(--inset); }
+.workshop-track-toolgroup { display: flex; align-items: center; gap: var(--space-4); padding-right: var(--space-8); border-right: 1px solid var(--border); }
+.workshop-track-toolgroup:last-child { border: 0; padding-right: 0; }
+.workshop-audio-track .ui-button.workshop-track-action { width: 40px; height: 40px; flex: 0 0 40px; }
+.workshop-audio-track .ui-button.workshop-track-danger, .workshop-audio-track .ui-button.workshop-track-danger:hover:not(:disabled) { color: var(--alert-text); }
+.workshop-track-zoom { margin-left: auto; }
+.workshop-track-zoom > span { min-width: 42px; text-align: center; color: var(--muted); font-size: var(--text-group); font-variant-numeric: tabular-nums; }
+.workshop-track-scroll { overflow-x: auto; overflow-y: hidden; border: 1px solid var(--border); }
+.workshop-track-content { min-width: 100%; }
+.workshop-audio-track .workshop-wave { height: 216px; border: 0; }
+/* ST-16E E-02：矮的窗口里音轨矮一半，刻度、波形和「还没有声音」都在画布里看得全，不用先滚。 */
+@media (max-height: 720px) { .workshop-audio-track .workshop-wave { height: 84px; } }
+.workshop-wave[data-mode="cut"] { cursor: crosshair; }
+.workshop-wave[data-has-clips="true"] canvas { top: 32px; height: calc(100% - 32px); }
+.workshop-wave[data-has-clips="true"] .workshop-wave-selection { top: 32px; }
+.workshop-selection-handle { position: absolute; top: 34px; z-index: 4; display: grid; place-items: center; width: 28px; height: 28px; padding: 0; border: 1px solid var(--accent); background: var(--raised); color: var(--accent-text); cursor: ew-resize; touch-action: none; }
+.workshop-selection-handle[data-selection-edge="end"] { transform: translateX(-100%); }
+.workshop-track-selection-tools { position: absolute; top: 104px; z-index: 5; display: flex; gap: var(--space-4); padding: var(--space-4); border: 1px solid var(--border); background: var(--raised); transform: translateX(-50%); }
+.workshop-clips { position: relative; min-width: 0; height: 36px; padding: 0; border: 0; border-bottom: 1px solid var(--border); background: var(--inset); }
+.workshop-clips > .b-hint { position: absolute; inset: 0; margin: 0; display: grid; place-items: center; }
+.workshop-timeline { position: relative; height: 36px; overflow: hidden; list-style: none; margin: 0; padding: 0; }
+.workshop-timeline > li { position: absolute; top: 0; height: 36px; min-width: 0; box-sizing: border-box; border-right: 1px solid var(--accent); background: var(--surface); }
+.workshop-timeline > li[data-selected="true"] { border-color: var(--accent); background: var(--accent-soft); box-shadow: inset 0 0 0 1px var(--accent); }
+.workshop-piece { display: flex; align-items: center; gap: 4px; box-sizing: border-box; width: 100%; min-width: 2px; height: 36px; overflow: hidden; text-align: left; padding: 0; background: transparent; border: 0; color: var(--text); cursor: grab; }
+.workshop-piece > span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-size: var(--text-group); }
+.workshop-piece > svg { flex-shrink: 0; margin-left: var(--space-4); }
+.workshop-piece:active { cursor: grabbing; }
+.workshop-piece-tools { position: absolute; right: 0; top: 0; display: none; align-items: center; padding: var(--space-4); background: var(--raised); }
+.workshop-timeline > li:hover .workshop-piece-tools { display: flex; }
+.workshop-piece-tools button { width: 28px; height: 28px; }
+.workshop-position-area { position: relative; min-width: 0; }
+.workshop-trim { display: grid; gap: 12px; min-width: min(420px, 80vw); }
+.workshop-trim > h3 { margin: 0; }
+.workshop-track-status { display: flex; flex-wrap: wrap; justify-content: space-between; gap: var(--space-8); font-size: var(--text-group); font-variant-numeric: tabular-nums; color: var(--muted); }
+.workshop-voice .pad-more-body:not([hidden]) { display: grid; gap: var(--space-12); }
+@media (max-width: 720px) { .workshop-track-toolbar { gap: var(--space-4); } .workshop-track-toolgroup { padding-right: var(--space-4); } }
+
+
+/* ST-10 · 语音剪辑 on the edit canvas (SlabPanel canvas): the track fills the canvas; it scrolls inside
+   the canvas when taller, never the page. */
+.workshop-voice-canvas { display: grid; align-content: start; gap: var(--space-8); padding: var(--space-12); overflow-y: auto; min-height: 0; }
+/* On the canvas the track's toolbar has no frame of its own (its inset fill sets it apart): it is a stop (data-pad-group),
+   and a frame left around the light that fills it would be a second outline (shape rule S5). */
+.workshop-voice-canvas .workshop-track-toolbar { border-color: transparent; }
+/* The sound card stays above the track once the recording is over. The track is then lower, so card and waveform are both
+   in the canvas without scrolling; the shortest windows have room for the track alone, which shows the same playhead. */
+.workshop-voice-canvas:has(> .workshop-voice-sound) .workshop-wave { height: 84px; }
+@media (max-height: 720px) { .workshop-voice-canvas > .workshop-voice-sound[data-live="kept"] { display: none; } }
+@media (min-height: 960px) { .workshop-voice-canvas:has(> .workshop-voice-sound) .workshop-wave { height: 216px; } }

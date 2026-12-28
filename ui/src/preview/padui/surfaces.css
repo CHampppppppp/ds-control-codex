@@ -1,0 +1,41 @@
+/* 悬浮面板和虚拟键盘样稿：只用 App 现有的颜色变量，扁平、无渐变。 */
+body { background: var(--canvas); }
+#root { padding-bottom: 40px; }
+
+.surfaces-desk { position: fixed; inset: 34px 400px 40px 24px; display: grid; place-items: center; }
+.surfaces-app { display: grid; gap: 6px; padding: 28px 32px; max-width: 420px; border: 1px dashed var(--border-strong); border-radius: 10px; color: var(--muted); font-size: 13px; }
+.surfaces-app b { color: var(--text); font-weight: 600; }
+
+.memo-panel { position: fixed; top: 52px; right: 16px; width: 360px; display: grid; gap: 14px; padding: 16px; border-radius: 12px; background: var(--surface); font-size: 13px; }
+.memo-panel header { display: grid; gap: 2px; }
+.memo-panel header small { color: var(--quiet); font-size: 12px; }
+.memo-panel label { display: grid; gap: 6px; color: var(--muted); font-size: 12px; }
+.memo-field { min-height: 36px; padding: 8px 10px; border-radius: 8px; background: var(--inset); color: var(--text); font-size: 13px; white-space: pre-wrap; word-break: break-all; outline: none; }
+.memo-body { min-height: 96px; }
+.memo-placeholder { color: var(--quiet); }
+.memo-field u { text-decoration: underline dotted; text-underline-offset: 3px; color: var(--accent-text); }
+.memo-tags { display: flex; flex-wrap: wrap; gap: 6px; }
+.memo-tag { padding: 5px 12px; border: 0; border-radius: 999px; background: var(--raised); color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.memo-tag[aria-pressed="true"] { background: var(--accent-soft); color: var(--accent-text); }
+.memo-panel footer { display: flex; justify-content: flex-end; gap: 8px; }
+.memo-note { margin: 0; color: var(--muted); font-size: 12px; }
+
+.vk-caret { display: inline-block; width: 2px; height: 1.1em; margin: 0 1px; vertical-align: text-bottom; background: var(--text); animation: vk-blink 1s steps(1) infinite; }
+@keyframes vk-blink { 50% { opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .vk-caret { animation: none; } }
+
+.vk { position: fixed; left: 50%; bottom: 56px; transform: translateX(-50%); width: 760px; display: grid; gap: 6px; padding: 12px; border-radius: 12px; background: var(--chrome); }
+.vk-line { display: flex; align-items: center; gap: 12px; min-height: 36px; padding: 0 4px 6px; border-bottom: 1px solid var(--border); }
+.vk-target { color: var(--quiet); font-size: 12px; }
+.vk-candidates { display: flex; gap: 4px; flex: 1; }
+.vk-candidates small { color: var(--quiet); font-size: 12px; }
+.vk-row { display: flex; justify-content: center; gap: 6px; }
+.vk button { min-width: 62px; height: 44px; display: inline-grid; place-items: center; gap: 0; border: 0; border-radius: 8px; background: var(--raised); color: var(--text); font: inherit; font-size: 15px; cursor: pointer; outline: none; }
+.vk button small { color: var(--quiet); font-size: 10px; line-height: 1; }
+.vk-candidates button { min-width: 44px; height: 32px; background: none; font-size: 16px; }
+.vk-bottom button { min-width: 90px; font-size: 13px; }
+.vk-bottom .vk-space { flex: 1; max-width: 300px; }
+.vk-bottom .vk-done { background: var(--accent); color: white; }
+.vk-bottom .vk-done small { color: inherit; opacity: .8; }
+
+.memo-panel :focus, .vk :focus { outline: none; }

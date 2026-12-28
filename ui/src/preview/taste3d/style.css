@@ -1,0 +1,47 @@
+/* TASTE-001 立体样稿。颜色全部来自 main.ts 写进的五个主题变量；这里没有别的颜色。 */
+:root { --font: -apple-system, BlinkMacSystemFont, "PingFang SC", sans-serif; }
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+html { background: var(--paper); }
+body { background: var(--paper); color: var(--ink); font: 400 13px/1.4 var(--font); transition: background .3s; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+
+#stage { position: absolute; width: 1180px; height: 684px; transform-origin: 0 0; }
+#stage > svg, #gl, #gl canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+#flat { pointer-events: none; overflow: visible; }
+
+/* 板：平涂实心；全息半透明加扫描线和细边；辉光只剩一圈发光的边 */
+#slab-fill { fill: var(--slab-fill); }
+#slab-scan { fill: url(#scan); opacity: .2; display: none; }
+#slab-line { fill: none; stroke: var(--slab); stroke-width: 0; }
+#ring { display: none; fill: none; stroke: var(--slab); stroke-width: 2; }
+[data-tex="holo"] #slab-scan { display: block; }
+[data-tex="holo"] #slab-line { stroke-width: 1; opacity: .8; }
+[data-tex="glow"] #slab-line { stroke-width: 2; }
+[data-tex="glow"] #slab { filter: drop-shadow(0 0 6px var(--slab)) drop-shadow(0 0 22px color-mix(in srgb, var(--slab) 70%, transparent)); }
+[data-tex="glow"] #ring { display: block; }
+
+/* 指向线和标签：平面层 */
+#callout line { stroke: var(--wire); stroke-width: 2; }
+#callout circle { fill: color-mix(in srgb, var(--acid) 60%, transparent); stroke: var(--wire); stroke-width: 2; }
+#callout[data-tone="alert"] circle { fill: color-mix(in srgb, var(--alert) 60%, transparent); }
+[data-tex="glow"] #callout { filter: drop-shadow(0 0 4px var(--slab)); }
+#label { position: absolute; display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 20px; background: var(--acid); color: var(--on-acid); font: 400 16px/1 var(--font); white-space: nowrap;
+  clip-path: polygon(8px 0, 100% 0, calc(100% - 8px) 100%, 0 100%); }
+#label b { font-weight: 700; }
+#label[data-tone="alert"] { background: var(--alert); color: var(--on-alert); }
+[data-tex="glow"] #label { filter: drop-shadow(0 0 8px var(--acid)); }
+#status { position: absolute; left: 0; right: 0; top: 280px; text-align: center; font-size: 16px; }
+
+/* 调参台（样稿工具，不是界面的一部分） */
+#panel { position: fixed; left: 0; right: 0; bottom: 0; display: grid; gap: 6px; padding: 10px 16px; background: color-mix(in srgb, var(--ink) 92%, var(--paper)); color: var(--paper); font-size: 12px; }
+#panel > div { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 6px; }
+#panel em { font-style: normal; opacity: .6; margin: 0 4px 0 10px; }
+#panel em:first-child { margin-left: 0; }
+#panel span { display: inline-flex; flex-wrap: wrap; gap: 4px; }
+#panel button { display: inline-flex; align-items: center; gap: 4px; height: 24px; padding: 0 9px; border-radius: 3px; box-shadow: inset 0 0 0 1px color-mix(in srgb, var(--paper) 25%, transparent); }
+#panel button[aria-pressed="true"] { background: var(--paper); color: var(--ink); }
+#panel button i { width: 9px; height: 9px; border-radius: 2px; }
+#panel input[type=range] { width: 180px; }
+#panel code { font: 12px/1 ui-monospace, monospace; opacity: .85; margin-left: 8px; }
+#panel small { margin-left: 8px; opacity: .8; }

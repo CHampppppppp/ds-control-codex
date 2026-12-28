@@ -1,0 +1,25 @@
+/* TASTE-205 · 情境面板. On the slab, in the slab's ink: a diagram, the name, one sentence, default and range. Nothing in
+   it animates: when the focus moves the words and the drawing change in place, so the panel does not flash. */
+.b-context { display: grid; gap: var(--space-12); align-content: start; color: var(--on-slab); text-align: left; }
+.b-context[data-placed] { position: absolute; z-index: 1; box-sizing: border-box; }
+.b-context-art { display: block; width: var(--b-context-art, 168px); height: var(--b-context-art, 168px); margin: 0 0 var(--space-8) calc(-1 * var(--space-12)); }
+.b-context-art .l { fill: none; stroke: var(--on-slab-2); stroke-width: 1.5; }
+.b-context-art .l3 { fill: none; stroke: var(--on-slab-2); stroke-width: 3; stroke-linecap: round; }
+.b-context-art .w { fill: var(--on-slab); }
+.b-context-art .wl { fill: none; stroke: var(--on-slab); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.b-context-art .a { fill: var(--acid); }
+.b-context-art .al { fill: none; stroke: var(--acid); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.b-context .b-context-name { margin: 0; font-size: var(--text-heading); line-height: 1.2; font-weight: var(--weight-strong); letter-spacing: -0.02em; overflow-wrap: anywhere; }
+/* Two lines' room, so a shorter sentence does not pull the default and range up under the eye. */
+.b-context .b-context-about { margin: 0; min-height: 3.2em; color: var(--on-slab-2); font-size: var(--text-option); line-height: 1.6; }
+.b-context-meta { display: flex; flex-wrap: wrap; min-width: 0; overflow-wrap: anywhere; gap: var(--space-4) var(--space-16); color: var(--on-slab-2); font-size: var(--text-option);
+  font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; letter-spacing: .04em; }
+.b-context-meta:empty { display: none; }
+/* TASTE-510: a meta of several lines (双机: the state, then what to do about it). */
+.b-context-line { flex-basis: 100%; }
+
+/* HOP-WHEEL: a board on the slab in the panel's place, and what the panel would have said in a line under it. */
+.b-board { position: absolute; z-index: 1; }
+.b-board[data-small] { --text-heading: 20px; }
+.b-board-says { position: absolute; left: 0; right: 0; margin: 0; color: var(--on-slab); font-size: var(--text-option); line-height: 1.5; text-align: center; text-wrap: balance; }
+.b-board-says small { display: flex; flex-direction: column; color: var(--on-slab-2); font-size: var(--text-hint); }

@@ -1,0 +1,103 @@
+/* ST-03 · 工坊 › 主题（STAGE design.md §3.2，approved-theme.png）：上面一条真动作，中间左边约三分之二是样章（一个框，
+   里面是场景页签、场景、底栏），右边约三分之一是调色栏（五行颜色、斜度、质感），最下面一排主题架。整页不滚，
+   高到底栏（--b-pane）；主题架自己横着滚。取色的地方是一层看不见的按钮，盖在场景的每一件上。 */
+.b-canvas { position: relative; display: grid; grid-template-columns: minmax(0, 7fr) minmax(248px, 3fr); grid-template-rows: auto minmax(0, 1fr) auto;
+  column-gap: var(--space-24); height: var(--b-pane, 60vh); min-height: 0; min-width: 0; box-sizing: border-box; padding: 0 var(--space-24) var(--space-8);
+  container: canvas / inline-size; }
+.b-canvas-scene { position: relative; min-width: 0; min-height: 0; overflow: hidden; }
+.b-canvas-frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.b-canvas-sample { grid-column: 1; grid-row: 2; min-height: 0; }
+.b-canvas-sample .b-sample-page { height: 100%; }
+.b-canvas-sample .b-action-row { position: static; }
+/* 场景页签是真的（只换场景），在作用域里穿着样章的颜色。 */
+.b-canvas-sample .b-sample-head .b-segmented { font-size: var(--text-body); }
+
+/* 真动作（TB-03 的那一组，§3.14.1、STAGE §3.2）：在纸上，一条，不随任何东西滚动；窄了状态签先让位。
+   样章在它下面一个框里，两样分得开。 */
+.b-canvas-bar { grid-column: 1 / -1; grid-row: 1; display: flex; align-items: center; gap: var(--space-12); height: 60px; min-width: 0; }
+.b-canvas-bar-name, .b-canvas-bar-tags, .b-canvas-bar-acts { display: flex; align-items: center; gap: var(--space-4); min-width: 0; }
+.b-canvas-bar-name { flex: 0 1 auto; }
+/* 名字至少留四个字宽；窄的窗口里状态签让位（没保存还有亮的保存钮、主题架上的「未保存」和底栏那句）。 */
+.b-canvas-bar-name > h2 { flex: 0 1 auto; min-width: 0; max-width: 12em; margin: 0 var(--space-4) 0 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-size: var(--text-option); font-weight: var(--weight-strong); line-height: 1.2; }
+.b-canvas-bar-name > .b-field { flex: 0 1 240px; min-width: 120px; }
+.b-canvas-bar-tags { flex: 0 1 auto; flex-wrap: wrap; height: 24px; overflow: hidden; }
+@container canvas (max-width: 1000px) { .b-canvas-bar-tags { display: none; } }
+.b-canvas-bar-acts { flex: none; margin-left: auto; }
+.b-canvas-bar .ui-button { --spacing-callout: 36px; padding-inline: var(--space-12); }
+.b-canvas-bar .ui-button--icon { width: 36px; }
+.b-canvas-bar .b-tag { height: 24px; font-size: var(--text-legend); }
+
+/* 调色栏：五行（色点、名字、色值、箭头），点一行在旁边开色条；下面斜度和质感两行。 */
+.b-canvas-side { grid-column: 2; grid-row: 2; display: flex; flex-direction: column; min-height: 0; overflow-y: auto; scrollbar-width: none; }
+.b-canvas-side::-webkit-scrollbar { display: none; }
+.b-canvas-roles { display: flex; flex-direction: column; }
+.b-canvas-role { position: relative; box-shadow: inset 0 -1px 0 var(--rule); }
+.b-canvas-role > .b-popover { position: static; color: var(--ink); font-size: var(--text-body); }
+.b-canvas-role .b-popover-head { width: 100%; height: 52px; box-sizing: border-box; padding: 0 var(--space-8); }
+.b-canvas-role .b-popover[open] > .b-popover-head { background: color-mix(in srgb, var(--ink) 6%, transparent); }
+.b-canvas-role-head { display: flex; flex: 1; align-items: center; gap: var(--space-12); min-width: 0; }
+.b-canvas-role-head > .b-swatch-dot { flex: none; width: 20px; height: 20px; border-radius: 50%; box-shadow: inset 0 0 0 1px var(--rule); }
+.b-canvas-role-head > b { flex: 1; min-width: 0; font-weight: var(--weight-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.b-canvas-role-head > code { flex: none; color: var(--ink-2); font-family: var(--font-mono, ui-monospace, monospace); font-size: var(--text-legend); }
+.b-canvas-role-warn { display: inline-grid; place-items: center; color: var(--alert-text); }
+.b-canvas-side > .b-opt-group { margin: 0; }
+
+/* 主题架：样章和调色栏下面一排。 */
+.b-canvas-shelf { grid-column: 1 / -1; grid-row: 3; min-width: 0; padding-top: var(--space-8); }
+
+/* 取色的地方：平时看不见。TB-05 / TB-06（§3.14.10）：什么标记都不盖住件本身的颜色。
+   焦点或鼠标所在的那一件：沿它看得见的轮廓一圈细框（标题框字、扇片沿扇片、斜片跟着斜），离件 3、线 2，文字色线两边各一圈底色线，
+   不填色、不压字（.b-canvas-ring，形状由页面量出来，canvasRing.ts）。同色的其他件什么记号都不加。色名写在样章标题下的小字里。 */
+.b-canvas-spots { position: absolute; inset: 0; z-index: 3; pointer-events: none; }
+.b-canvas-spot { position: absolute; pointer-events: auto; }
+.b-canvas-anchor { position: absolute; inset: 0; }
+.b-canvas-anchor > .b-popover[data-across] { position: absolute; inset: 0; }
+/* 大块的底（页面、板、两条栏）：鼠标点哪儿都行，手柄停在角上一个小锚上。 */
+.b-canvas-area { position: absolute; inset: 0; cursor: crosshair; }
+/* F-08：板的外框是整个方块，斜的裁切只在里面的那块上：外框自己不接点击，斜边外面的白底才点得到。 */
+.b-canvas-spot[data-slab] { pointer-events: none; }
+.b-canvas-spot[data-slab] :is(.b-canvas-area, .b-popover-head, .b-popover-panel) { pointer-events: auto; }
+.b-canvas-spot[data-slab] .b-canvas-area { clip-path: polygon(var(--b-spot-shape)); }
+.b-canvas-spot .b-popover-head { position: absolute; inset: 0; width: auto; padding: 0; cursor: crosshair; background: none; }
+.b-canvas-spot .b-popover-head > svg { display: none; }
+.b-canvas-ring { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; fill: none; }
+.b-canvas-ring > path { vector-effect: non-scaling-stroke; stroke-linejoin: round; }
+.b-canvas-ring > path[data-line="out"] { stroke: var(--paper); stroke-width: 4; }
+.b-canvas-ring > path[data-line="in"] { stroke: var(--ink); stroke-width: 2; }
+/* 它是哪种颜色：只给读屏和取色的头一个名字，不画出来（看得见的在样章标题下）。 */
+.b-canvas-tag { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.b-canvas-strip { display: contents; }
+
+/* 对比度不过线：元素右上角一个警色小圆。 */
+.b-canvas-warn { position: absolute; display: grid; place-items: center; width: var(--space-24); height: var(--space-24); border-radius: 50%;
+  background: var(--alert); color: var(--on-alert); pointer-events: auto; cursor: help; }
+
+/* 斜度：板的右边一条把手给鼠标左右拖（手柄和键盘在调色栏的斜度一行上 ← →，TB-05）。 */
+.b-spot-edge { position: absolute; z-index: 1; padding: 0; border: 0; background: none; cursor: ew-resize; touch-action: none; pointer-events: auto;
+  clip-path: polygon(var(--b-spot-shape)); }
+.b-spot-edge[data-looking] { background: color-mix(in srgb, var(--acid) 60%, transparent); }
+/* 窗口自己的板：这一页的板是样章自己画的，窗口的板停在右边那条细边也不要（维护人 12-08：「右边蓝色的缝缝要修掉」）。 */
+/* R3-12：只在样章看得见时。工坊的工具藏起来也一直挂着，样章在别的工具底下也在，原来那条把语音剪辑、音圈、扳机、灯光的板也藏了。 */
+.ds-stage:has(.b-canvas:not([hidden] *)) .ds-stage-slab { visibility: hidden; }
+
+/* 矮的窗口（最小 960 × 640）：五行、主题架和样章的页签条都收矮一档，斜度和质感不出调色栏，样章留得下。 */
+@media (max-height: 720px) {
+  .b-canvas-bar { height: 52px; }
+  .b-canvas-role .b-popover-head { height: 40px; }
+  .b-canvas-sample .b-sample-head { height: 40px; }
+  .b-canvas-shelf .b-rack[data-shelf] .b-rack-item { width: 96px; }
+  .b-canvas-shelf .b-rack[data-shelf] .b-rack-swatch[data-mini] { width: 84px; height: 35px; }
+  .b-canvas-shelf .b-rack[data-shelf] > .b-rack-ends > .b-rack-item { width: 80px; height: 60px; }
+}
+/* Give the angle track the space left after the title and degree readout. */
+.b-canvas-side .b-opt[role="slider"] { grid-template-columns: max-content minmax(0, 1fr); }
+.b-canvas-side .b-opt-meter::before { background: var(--slab); }
+/* The picker is fitted to the whole canvas. A scrolling rail would clip it to
+   the width of one colour row, especially when the two-column picker opens. */
+.b-canvas-side:has(.b-popover[open]) { overflow: visible; }
+/* ST-16E E-09：斜度、质感和上面五行颜色是同一列：字一样大、左右对齐在同一条线上。 */
+.b-canvas-side .b-opt { padding-inline: var(--space-8); }
+.b-canvas-side :is(.b-opt-name, .b-opt-value) { font-size: var(--text-body); }
+.b-canvas-side .b-opt-name { font-weight: var(--weight-strong); }
+@media (max-height: 720px) { .b-canvas-side .b-opt { min-height: 40px; } }

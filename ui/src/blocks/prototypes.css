@@ -1,0 +1,68 @@
+/* ST-01 · STAGE 的四种页面原型（prototypes.ts；docs/ui-rules.md §页面原型）。尺寸由 prototypes.ts 算好写进变量，这里只排。 */
+
+/* ── 焦点回看：两栏各自滚的页里，焦点所在的一行离可视区上下边至少一行（design.md §3.11 设置列表的规矩，推到所有会滚的栏）。
+   引擎 focus() 用 scrollIntoView({ block: 'nearest' })，留的这一行靠 scroll-margin（pad/theme.css 给全页的是 16 / 56）。 ── */
+.b-list-detail[data-panes] > :is(.b-list-detail-list, .b-list-detail-detail) :where(*) { scroll-margin-block: var(--spacing-option); }
+
+/* ── 纸面阅读：清单是一列淡底，正文在纸上、行长到 --b-measure 为止；两栏各自滚到底栏。 ── */
+.b-list-detail[data-prototype="reading"] > .b-list-detail-list { background: color-mix(in srgb, var(--ink) 5%, var(--paper)); }
+.b-list-detail[data-prototype="reading"][data-panes] > :is(.b-list-detail-list, .b-list-detail-detail) { height: var(--b-pane, auto); box-sizing: border-box; }
+/* 正文一列，行长到 --b-measure；钉在底下的一条（播放器）在正文短的时候也贴着栏底。 */
+.b-list-detail[data-prototype="reading"] > .b-list-detail-detail { display: flex; flex-direction: column; gap: var(--space-8); }
+.b-list-detail[data-prototype="reading"] > .b-list-detail-detail > * { box-sizing: border-box; width: 100%; max-width: var(--b-measure, 680px); }
+.b-list-detail[data-prototype="reading"] > .b-list-detail-detail > .b-list-detail-foot { margin-top: auto; }
+
+/* ── 时间表：详情（板上）在前，清单（纸上）在后；工具条跟着清单。 ── */
+.b-list-detail[data-prototype="timetable"] { grid-template-columns: minmax(0, 1fr) var(--b-list, minmax(320px, 1fr)); }
+.b-list-detail[data-prototype="timetable"] > .b-list-detail-detail { grid-column: 1; }
+.b-list-detail[data-prototype="timetable"] > :is(.b-layout-bar, .b-list-detail-list) { grid-column: 2; }
+.b-list-detail[data-prototype="timetable"][data-stacked] { grid-template-columns: minmax(0, 1fr); }
+.b-list-detail[data-prototype="timetable"][data-stacked] > * { grid-column: 1; }
+
+/* ── 详情底下钉住的一条（正文下的播放器）：不跟着正文滚，垫的底就是所在的面。 ── */
+.b-list-detail-foot { position: sticky; bottom: calc(-1 * var(--space-8)); z-index: 3; display: grid; gap: var(--space-8);
+  padding-block: var(--space-12) var(--space-8); background: var(--paper); }
+/* 焦点走到的东西滚到它上面，不停在它背后（动作排自己量，actions.tsx）。 */
+.b-list-detail-detail:has(> .b-list-detail-foot) { scroll-padding-bottom: calc(var(--spacing-option) + var(--space-16)); }
+
+/* ── 整幅展示：标签站在板上，穿板的颜色。 ── */
+.b-overview[data-prototype="board"] .b-keylabels { --paper: var(--slab-base); --ink: var(--on-slab); --ink-2: var(--on-slab-2); color: var(--on-slab); }
+
+/* ── 编辑画布：题头和大读数在纸上，画布是直角的一块、穿板的颜色（data-surface="slab"），铺满舞台宽，高度吃掉剩下的
+   （--b-pane 量到底栏）；工具和动作排在纸上，画布下面。 ── */
+.b-editcanvas-panel { display: grid; grid-template-rows: auto minmax(var(--b-canvas-min, 160px), 1fr) auto; gap: var(--space-16); box-sizing: border-box;
+  width: calc(100% + 2 * var(--space-8)); min-width: 0; height: var(--b-pane, auto); margin-inline: calc(-1 * var(--space-8)); padding: var(--space-16) var(--space-8) 0; color: var(--ink);
+  /* F-04：下面展开得比剩下的高时，这一块自己滚，动作排贴在它的底边（底栏上面），不伸到底栏下面去。 */
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.b-editcanvas-head { display: flex; flex-wrap: wrap; align-items: flex-end; gap: var(--space-8) var(--space-24); min-width: 0; }
+.b-editcanvas-names { display: grid; gap: var(--space-4); min-width: 0; flex: 1 1 auto; }
+.b-editcanvas-title { margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; }
+.b-editcanvas-hint { margin: 0; font-size: var(--text-hint); line-height: 1.5; color: var(--ink-2); }
+.b-editcanvas-actions { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8); }
+.b-editcanvas { position: relative; display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr); min-width: 0; min-height: var(--b-canvas-min, 160px); background: var(--slab-base); }
+.b-editcanvas > * { min-width: 0; min-height: 0; }
+/* ST-12：画布旁边一栏参数（side），站在纸上，和画布一样高、自己滚；调数字时画面一直看得见。 */
+.b-editcanvas-split { display: grid; grid-template: minmax(0, 1fr) / minmax(0, 1fr) minmax(var(--b-canvas-side, 280px), 30%); gap: var(--space-24); min-width: 0; min-height: 0; }
+.b-editcanvas-side { display: grid; align-content: start; gap: var(--space-16); min-width: 0; min-height: 0; box-sizing: border-box; padding: var(--space-4) var(--space-8) var(--space-16);
+  overflow: hidden auto; overscroll-behavior: contain; scrollbar-width: thin; }
+.b-editcanvas-side :where(*) { scroll-margin-block: var(--spacing-option); }
+.b-editcanvas-foot { display: grid; gap: var(--space-8); min-width: 0; }
+.b-editcanvas-panel .b-slab-panel-reading { color: var(--ink); }
+
+/* ST-16E E-02：矮的窗口（最小 960 × 640）先收题头的留白，高度让给画布：说明和名字排成一行，段距减半。 */
+@media (max-height: 720px) {
+  .b-editcanvas-panel { gap: var(--space-8); padding-top: 0; }
+  .b-editcanvas-names { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--space-12); }
+}
+
+/* 大读数（时间、时长、试验值）：时刻那一档的字号，等宽数字（STAGE design.md §2「每页只有一个大读数」）。 */
+.b-slab-panel-reading[data-big] { font-size: var(--text-moment); letter-spacing: -0.04em; }
+
+/* ST-16E E-03：板上的大读数是主角：自己在最上面一行，开关在它右头；名字和说明在它下面。名字长短、斜度都不改这个次序。 */
+/* 大读数和开关一行，名字在下面一行；读数长得放不下（倒计时上千分钟）时，开关自己折到下一行，不压在读数上。 */
+.b-slab-panel-head:has(> .b-slab-panel-reading[data-big]) { gap: var(--space-8) var(--space-16); align-items: center; }
+.b-slab-panel-head:has(> .b-slab-panel-reading[data-big]) > .b-slab-panel-names { order: 1; flex: 1 0 100%; }
+.b-slab-panel-head > .b-slab-panel-reading[data-big] { flex: 1 0 auto; }
+
+/* ── 场景页收起选项：场景占满舞台，选项列不在。 ── */
+.b-scene[data-folded] { grid-template-columns: minmax(0, 1fr); }

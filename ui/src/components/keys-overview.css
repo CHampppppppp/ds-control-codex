@@ -1,0 +1,14 @@
+/* ST-06 · 键位总览：手柄下面的当前结果（一行出处 + 大读数）和标签后的差异记号。颜色只用板上的字色（整幅展示，站在板上）。 */
+.controller-caption { pointer-events: none; }
+.keys-result { display: grid; justify-items: center; gap: var(--space-4); padding-top: var(--space-8); color: var(--on-slab); text-align: center; }
+.keys-result small { max-width: 100%; overflow: hidden; color: var(--on-slab-2); font-size: var(--text-legend); line-height: 1.3; white-space: nowrap; text-overflow: ellipsis; }
+.keys-result strong { max-width: 100%; overflow: hidden; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.15; white-space: nowrap; text-overflow: ellipsis; }
+.keys-result strong[data-empty] { color: var(--on-slab-2); }
+/* ◆ 这个 App 自己的；⊘ 在这个 App 里停用。实心的菱形是形，不是颜色：看得出来也读得出来（aria-label）。 */
+.keys-diff { display: inline-grid; place-items: center; }
+.keys-diff[data-diff="own"] svg { fill: currentColor; }
+/* ◇N（全局）：另设了这个键的 App 数，空心的菱形加数字，比「· N 个 App」短，长动作名不被它挤掉。 */
+.keys-diff[data-diff="apps"] { display: inline-flex; gap: var(--space-4); color: var(--ink-2); font-size: var(--text-legend); font-variant-numeric: tabular-nums; }
+/* ST-16E E-12：下面一排是三组：按法、方案、看的工具。两组分段之间空开，不连成一条七选一。 */
+.b-overview-below > .b-segmented + .b-segmented { margin-left: var(--space-32); }
+.b-overview-below > .b-segmented + .ui-button { margin-left: var(--space-16); }

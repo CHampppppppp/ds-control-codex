@@ -1,0 +1,14 @@
+name: An idea · 有个想法
+description: Something DS Control should do. 希望 DS Control 能做的事。
+labels: [enhancement]
+body:
+  - type: textarea
+    id: need
+    attributes:
+      label: What are you trying to do · 你想做成什么事
+      description: Describe the moment you wanted it, not only the feature. 说说是在什么时候想要它的，不只是功能本身。
+    validations: { required: true }
+  - type: textarea
+    id: how
+    attributes:
+      label: How it might work · 你觉得可以怎么做

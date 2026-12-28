@@ -1,0 +1,35 @@
+/* PADUI：只引入 Tailwind 的 theme + utilities，不引入 preflight（不动现有样式）。
+   颜色就是 styles.css 现有的变量（规范 2.1），不加新颜色。 */
+@layer theme, utilities;
+@import "tailwindcss/theme.css" layer(theme);
+@import "tailwindcss/utilities.css" layer(utilities);
+/* TASTE-102: the scale and the theme colours (generated; source ui/src/theme/scale.json). */
+@import "../theme/scale.css";
+/* REFIT: the three lifts (shadows), the card colour and the one token radius. */
+@import "../theme/lift.css";
+/* R3-02: texture and 警-near-光 as variables per theme scope. */
+@import "../theme/scope.css";
+
+@theme inline {
+  --color-canvas: var(--canvas);
+  --color-chrome: var(--chrome);
+  --color-surface: var(--surface);
+  --color-raised: var(--raised);
+  --color-inset: var(--inset);
+  --color-border: var(--border);
+  --color-border-strong: var(--border-strong);
+  --color-text: var(--text);
+  --color-muted: var(--muted);
+  --color-quiet: var(--quiet);
+  --color-accent: var(--accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-accent-text: var(--accent-text);
+  --color-success: var(--success);
+  --color-warning: var(--warning);
+  --color-failure: var(--failure);
+}
+
+/* 焦点出来时：控件滚动时给贴顶的页签和底部提示条留出位置（2.4）。焦点的样子在 blocks.css（TASTE-203）。 */
+body.pad-visible * { scroll-margin: calc(var(--pad-sticky-top, 0px) + 16px) 0 56px; }
+/* 给底部 48px 的底栏让出位置（TASTE-207）。 */
+#root { padding-bottom: 48px; }

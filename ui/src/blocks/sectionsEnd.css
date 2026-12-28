@@ -1,0 +1,5 @@
+/* TASTE-403 · the mark at the right end of a section bar (`Sections` `end`, mock-window.html `.sub > .end`): a strip of
+   the page's own paper like the bar itself, its left edge cut by the theme's lean, so it reads over the slab too. */
+.b-sections-bar > .b-sections-end { --slice-h: 56px; display: flex; align-items: center; gap: var(--space-8); height: 56px; margin-left: auto;
+  padding: 0 var(--space-16) 0 var(--space-32); background: var(--paper); color: var(--ink-2);
+  clip-path: polygon(calc(var(--slice-h) * var(--cut-tl, 0)) 0, 100% 0, 100% 100%, calc(var(--slice-h) * var(--cut-bl, 0)) 100%); }

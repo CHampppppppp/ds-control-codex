@@ -1,0 +1,3 @@
+/* TASTE-304: while the controller stands on the slab, the section around it is see-through (the slab is the ground)
+   and does not clip it (the box is placed in the slab's frame, not the section's). */
+.ds-stage .controller-stage[data-on-slab] { background: transparent; overflow: visible; }

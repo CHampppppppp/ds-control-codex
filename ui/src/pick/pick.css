@@ -1,0 +1,79 @@
+/* XP-305, ONE-APP 3.4: the Agent's marks over other programs, one part to a window (parts.ts); what the Mac used to draw natively.
+   The islands are shells (design.md §3.17 客场): round by --round-hud, one slant in the bubble. The white and dark rings and the
+   strip's black stay in every theme: they lie on whatever program is in front (ownColors.ts, pickMarks). */
+@import "../pad/theme.css";
+@import "../components/input-icons/keys.css";
+html, body, #root { background: transparent; }
+#root { padding: 0; }
+.pick-sheet { position: absolute; inset: 0; overflow: hidden; font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", "PingFang SC", "Microsoft YaHei UI", sans-serif; font-size: var(--text-legend); color: var(--island-text); cursor: default; }
+.pick-glow { position: absolute; inset: 0; border-radius: inherit; pointer-events: none; transition: opacity 1.4s ease-in-out; }
+.pick-glow > i { position: absolute; inset: 0; border-radius: inherit; }
+.pick-glow > [data-beat] { opacity: 0; will-change: opacity; }
+
+.pick-dot { position: absolute; width: 8px; height: 8px; border-radius: 50%; border: 1.5px solid rgba(255, 255, 255, 0.92); background: var(--accent);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.45); transform: translate(-50%, -50%); }
+.pick-ring, .pick-candidate { position: absolute; box-sizing: content-box; border-radius: var(--round-hud); }
+.pick-ring { border: 2px solid #fff; box-shadow: 0 0 0 2px var(--accent), 0 0 0 4px rgba(10, 12, 20, 0.5); }
+.pick-ring > .pick-glow { inset: -4px; border-radius: var(--round-hud); }
+.pick-ring[data-beats="false"] > .pick-glow { inset: -2px; z-index: -1; --glow-down: 6px; }
+.pick-candidate { border: 2px dashed var(--accent); background: color-mix(in srgb, var(--accent) 12%, transparent); }
+.pick-arrow { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; filter: drop-shadow(0 0 2px rgba(0, 0, 0, 0.45)); }
+.pick-arrow > path { fill: none; stroke: var(--accent); stroke-opacity: 0.95; stroke-width: 3; stroke-linecap: round; stroke-linejoin: round; }
+.pick-arrow > path:first-child { stroke-dasharray: 8 6; }
+
+.pick-island { position: absolute; box-sizing: border-box; border: 1px solid color-mix(in srgb, var(--island-text) 20%, transparent); border-radius: var(--round-hud);
+  background: var(--island); box-shadow: 0 8px 24px rgba(0, 0, 0, 0.35); width: max-content; }
+.pick-island .padicon { color: var(--island-key); }
+.pick-quiet { color: var(--island-text-2); }
+.pick-bar { display: flex; align-items: center; gap: var(--space-12); height: 40px; padding: 0 var(--space-16); border-radius: 999px; white-space: nowrap; }
+.pick-hint { display: inline-flex; align-items: center; gap: var(--space-4); }
+.pick-named { display: inline-flex; align-items: center; gap: var(--space-4); height: 18px; padding-left: var(--space-12); border-left: 1px solid color-mix(in srgb, var(--island-text) 20%, transparent); }
+.pick-named > b { max-width: 320px; overflow: hidden; text-overflow: ellipsis; }
+
+.pick-bubble { --h: 18px; display: flex; flex-direction: column; min-width: 210px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.45);
+  padding: var(--space-12) var(--space-16) var(--space-12) var(--space-32); font-size: var(--text-hint); line-height: 1.28; }
+/* While it asks, the accent is its edge and its shadow. */
+.pick-bubble[data-beats] { border-color: transparent; box-shadow: none; }
+.pick-bubble > .pick-glow { inset: -1px; }
+.pick-mark, .pick-mark-glow > i::before { height: var(--h); background: var(--accent);
+  width: calc(4px + var(--h) * (var(--cut-tl, 0) + var(--cut-tr, 0)));
+  clip-path: polygon(calc(var(--h) * var(--cut-tl, 0)) 0, calc(100% - var(--h) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--h) * var(--cut-br, 0)) 100%, calc(var(--h) * var(--cut-bl, 0)) 100%); }
+.pick-mark, .pick-mark-glow { position: absolute; left: var(--space-16); top: var(--space-12); }
+.pick-mark-glow > i { position: absolute; left: 0; top: 0; }
+.pick-mark-glow > i::before { content: ""; display: block; background: var(--edge); }
+.pick-mark-glow > [data-beat] { opacity: 0; will-change: opacity; }
+.pick-bubble > b { flex: none; font-size: var(--text-group); }
+.pick-bubble > p, .pick-bubble > pre { margin-block: 0; }
+.pick-bubble > p { flex: 0 1 auto; min-height: 24px; overflow: hidden; white-space: pre-wrap; overflow-wrap: anywhere; }
+.pick-bubble > p + * { margin-top: var(--space-8); }
+.pick-bubble > b + * { margin-top: var(--space-4); }
+/* What will be typed is to be read whole before the yes: close lines, broken at any character, so that as much as possible fits. */
+.pick-bubble > pre { box-sizing: border-box; min-width: 240px; min-height: 40px; overflow: hidden; padding: var(--space-8) var(--space-12);
+  border: 1px solid color-mix(in srgb, var(--island-text) 20%, transparent); border-radius: var(--round-token); background: color-mix(in srgb, var(--island-text) 8%, transparent);
+  font-family: ui-monospace, Consolas, "PingFang SC", "Microsoft YaHei UI", monospace; font-size: var(--text-legend); line-height: 1.24; white-space: pre-wrap; word-break: break-all; }
+
+.pick-banner { box-shadow: 0 4px 20px rgba(0, 0, 0, 0.32); display: flex; align-items: center; gap: var(--space-8); height: 32px; padding: 0 var(--space-12); white-space: nowrap; }
+.pick-banner > b { max-width: 360px; overflow: hidden; text-overflow: ellipsis; }
+.pick-banner > i { flex: none; width: 8px; height: 8px; border-radius: 50%; background: #ffb833; }
+
+.pick-strip { position: absolute; box-sizing: border-box; border-radius: var(--round-hud); background: #000; color: #fff; box-shadow: 0 0 32px rgba(0, 0, 0, 0.45); font-size: var(--text-hint); line-height: 1.4; overflow-wrap: anywhere; }
+.pick-strip::after { content: ""; position: absolute; inset: 0; border: 1px solid color-mix(in srgb, var(--accent) 45%, transparent); border-radius: inherit; }
+/* The words hang from the bottom while it grows (PickStripPlace). */
+.pick-strip-clip { position: relative; overflow: hidden; border-radius: inherit; transition: height 0.2s cubic-bezier(0.2, 0.9, 0.25, 1); }
+.pick-strip[data-still] > .pick-strip-clip { transition: none; }
+.pick-strip-words { position: absolute; left: 0; right: 0; bottom: 0; display: flex; flex-direction: column; gap: var(--space-12); padding: var(--space-12) var(--space-16) var(--space-12); }
+.pick-why { font-weight: var(--weight-strong); }
+.pick-steps { display: flex; flex-direction: column; gap: var(--space-4); }
+.pick-step { display: flex; align-items: flex-start; gap: var(--space-8); }
+.pick-step[data-faded] { opacity: 0.6; }
+.pick-step > b { flex: none; width: 16px; text-align: center; }
+.pick-step-text { flex: 1; min-width: 0; opacity: 0.82; }
+.pick-step:last-child > .pick-step-text { opacity: 1; }
+.pick-step > i { flex: none; font-style: normal; font-variant-numeric: tabular-nums; opacity: 0.72; }
+.pick-stop { display: flex; align-items: center; gap: var(--space-4); font-size: var(--text-legend); }
+.pick-stop[data-ruled] { padding-top: var(--space-8); border-top: 1px solid rgba(255, 255, 255, 0.2); }
+.pick-stop > i { width: 10px; height: 10px; margin-right: var(--space-4); border-radius: 50%; background: var(--accent); }
+.pick-stop > span { opacity: 0.84; }
+.pick-stop .padicon { width: 28px; height: 28px; }
+.pick-warning { margin-top: calc(-1 * var(--space-8)); color: var(--accent); font-size: var(--text-legend); }

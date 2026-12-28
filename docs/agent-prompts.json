@@ -1,0 +1,137 @@
+{
+  "note": "The one copy of every prompt people paste to their Agent. The website (site/) and both READMEs take their text from here, word for word. The commands behind them are in agent-skill/ds-control/references/.",
+  "prompts": [
+    {
+      "id": "install",
+      "name": {
+        "zh": "安装 DS Control",
+        "en": "Install DS Control"
+      },
+      "text": {
+        "zh": "请在这台电脑上安装 DS Control，并完成设置，直到可以正常使用。它是一款免费的开源软件，可以用 PS5 手柄操作电脑。\n请先阅读这份说明，并按步骤执行：https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md\n我没有相关经验。能由你完成的步骤请直接执行；需要我操作时，每次只说明一步，等我完成后再继续。",
+        "en": "Install DS Control on this computer and set it up until it works. It is free, open-source software that lets me run my computer with a PS5 controller.\nRead this guide first and follow it: https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md\nI'm new to this. Do everything you can yourself. When you need me, tell me one step at a time and wait until I'm done."
+      }
+    },
+    {
+      "id": "wireless",
+      "name": {
+        "zh": "连接蓝牙",
+        "en": "Connect over Bluetooth"
+      },
+      "text": {
+        "zh": "请协助我用蓝牙将 PS5 手柄连接到这台电脑，每次只说明一步。连接后，用 DS Control 查看连接状态，并让手柄轻微震动一次，确认连接正常。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Help me connect my PS5 controller to this computer over Bluetooth, one step at a time. Once it's connected, check the link in DS Control, then give the controller a light tap so I can feel that it works.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "talk",
+      "name": {
+        "zh": "练习语音输入",
+        "en": "Talk to type"
+      },
+      "text": {
+        "zh": "请教我用手柄进行语音输入。先检查 DS Control 设置的语音键、麦克风与我的输入法是否匹配，不匹配时请帮我修正。然后打开一个空白文档，带我练习：按住触控板说一句话，松开，再依次按 L1、↓、R2 换行。练习结束后，告诉我如何用这种方式给你发送消息。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Teach me to type by talking into the controller. First check that DS Control's voice keys, the microphone and my dictation app match, and fix what doesn't. Then open a blank document and practise with me: hold the touchpad, say a sentence, let go, then L1, ↓, R2 for a new line. After that, show me how to send you a message this way.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "reach",
+      "name": {
+        "zh": "练习鼠标操作",
+        "en": "Use it as a mouse"
+      },
+      "text": {
+        "zh": "请带我用手柄练习鼠标操作。打开一个普通网页，每次只教一个动作，等我完成后再继续：左摇杆移动，✕ 点击，按住 ✕ 拖动，右摇杆滚动，最后双击 L1，直接选中一个链接。如果网页中无法选中，请检查 DS Control 的浏览器扩展是否已连接。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Walk me through using the controller as a mouse. Open an ordinary web page and teach me one move at a time, waiting for me each time: left stick to move, ✕ to click, hold ✕ to drag, right stick to scroll, and finally double-tap L1 to jump straight to a link. If I can't select anything on the page, check whether DS Control's browser extension is connected.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "dive",
+      "name": {
+        "zh": "观看 Agent 操作电脑",
+        "en": "Watch an Agent use the computer"
+      },
+      "text": {
+        "zh": "请用 DS Control 的 Free Dive 演示一次：打开系统自带的记事软件，新建一篇，写入“你好，手柄”。先确认当前权限为“要确认”，如果不是，请告诉我在哪里修改。每一步都先说明内容，等我在手柄上按 ✕ 后再执行。我会特意按一次 ○，遭到拒绝时请停下来询问我。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Show me DS Control's Free Dive: open the notes app that came with this computer, start a new note and write \"Hello, controller\". First make sure the level is set to ask me before each step; if it isn't, tell me where to change it. Say what each step is for and wait for my ✕ on the controller. I'll press ○ once on purpose: when I refuse, stop and ask me.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "aida",
+      "name": {
+        "zh": "调整手感与主题",
+        "en": "Make it yours"
+      },
+      "text": {
+        "zh": "请帮我调整 DS Control：扳机调硬，震动加强，主题换成夜航。请逐项进行，每次先让我在手柄上试用，确认后保留，不满意则撤回。最后告诉我，今后如何按 L1 + R1 呼出 AIDA，用一句话完成设置。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Tune DS Control for me: firmer triggers, stronger haptics, and the Night Flight theme. One at a time: let me try each on the controller, keep it only when I say so, and undo it if I don't like it. Then show me how to press L1 + R1 to call AIDA and change things myself by asking.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "loadout",
+      "name": {
+        "zh": "配置装备栏",
+        "en": "Set up a Loadout"
+      },
+      "text": {
+        "zh": "请帮我配置装备栏。先询问我最常用的网站、应用和操作，选出六项放入，并为每一项设置名称和图标。如果装备栏中已有内容，请先告诉我，不要直接替换。完成后教我使用：按住 L2 + R2，用摇杆指向一项，松开即可打开。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Set up a Loadout for me. Ask which sites and apps I open most and what I do most often, then put in six of them, each with a name and an icon. Tell me what is already there before you replace anything. Then teach me to use it: hold L2 + R2, point with the stick, let go to open.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "hop",
+      "name": {
+        "zh": "连接两台电脑",
+        "en": "Connect two computers"
+      },
+      "text": {
+        "zh": "我想用一只手柄操作两台电脑。请检查 DS Control 的 Hop（多机切换）还缺少哪些设置，再逐步说明每台电脑需要做什么。口令由我自行填写，不会发给你。连接后，教我按住 L1 再按 △，在两台电脑之间跳转。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "I want to use one controller with two computers. Check what DS Control's Hop still needs, then tell me step by step what to do on each computer. I'll type the passphrase myself; I won't send it to you. Once they're linked, teach me to hold L1 and tap △ to hop over and back.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "remind",
+      "name": {
+        "zh": "设置喝水提醒",
+        "en": "Set a water reminder"
+      },
+      "text": {
+        "zh": "请帮我设置喝水提醒：工作日 9 点到 18 点，每 45 分钟一次，仅在我使用手柄时提醒。如果已有喝水提醒，请修改原有的，不要重复添加。设置后先播放一次，再告诉我下次提醒的时间和关闭方法。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Set a water reminder for me: weekdays from 9:00 to 18:00, every 45 minutes, and only when I've been using the controller. If there already is one, change it instead of adding another. Play it once so I can hear it, then tell me when it rings next and how to turn it off.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "stretch",
+      "name": {
+        "zh": "设置久坐提醒",
+        "en": "Remind me to stand up"
+      },
+      "text": {
+        "zh": "请帮我设置久坐提醒：使用手柄期间，每 60 分钟提醒我起身活动一次。如果已有起身提醒，请修改原有的，不要重复添加。设置后先播放一次，再根据我的反馈调整音量。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Set a reminder to stand up: while I'm using the controller, tell me every 60 minutes to get up and move. If there already is one, change it instead of adding another. Play it once so I can hear it, and adjust the volume if I ask.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "memo",
+      "name": {
+        "zh": "整理一条随手记",
+        "en": "Tidy a Snap Memo"
+      },
+      "text": {
+        "zh": "请查看我最新的一条随手记，整理为一个标题和几条要点。先给我看，经我同意后再修改。如果还没有随手记，请教我录制一条：双击 R1 开始，再次双击 R1 结束，按 ✕ 保存。只需整理，不要提交 issue。\n（请使用 DS Control 的 dsctl 命令。如果找不到该命令，请阅读 https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md 第 1 节。）",
+        "en": "Look at my newest Snap Memo and turn it into a title and a few bullet points. Show me first and change it only when I say so. If there isn't one yet, teach me to record one: double-tap R1 to start, double-tap R1 to stop, ✕ to save. Only tidy it; don't raise an issue.\n(Use DS Control's dsctl command. If you can't find it, read section 1 of https://raw.githubusercontent.com/Lunar13737/ds-control/main/docs/agent-setup.md.)"
+      }
+    },
+    {
+      "id": "github",
+      "name": {
+        "zh": "连接 GitHub",
+        "en": "Connect GitHub"
+      },
+      "text": {
+        "zh": "请帮我连接 GitHub，让 DS Control 的随手记可以提议题（「issue」）。我可能从未用过 GitHub，也不熟悉命令行。\n\n1. 先用两三句话说明 GitHub 是什么、对我有什么用，并询问我是否继续。如果我不需要，就到此为止。\n2. 检查这台电脑是否已安装 GitHub CLI（gh）、是否已登录。已完成的步骤直接跳过。\n3. 如果我没有账号，请打开 https://github.com/signup 并引导我注册。邮箱、密码和验证码由我自己填写，不要向我索取。\n4. 如果没有安装 gh，请从 https://cli.github.com 安装官方版本。由你完成安装，不要让我输入命令。\n5. 如果尚未登录，请运行「gh auth login --hostname github.com --git-protocol https --web」，把一次性代码告诉我，由我在 https://github.com/login/device 填写。\n6. 运行「gh auth status」确认登录成功，再用一句话告诉我结果。\n\n每次只说一步，等我确认后再继续。未经我同意，不要替我提议题。如果你无法在我的电脑上运行命令，请先说明，再一步步指导我操作。",
+        "en": "Connect GitHub for me, so that my notes in DS Control can be filed as issues. I may never have used GitHub, and I do not know the command line.\n\n1. First tell me in two or three sentences what GitHub is and what it is good for, and ask whether I want to go on. If I say no, stop.\n2. Check whether this computer has GitHub CLI (gh) and whether it is signed in. Skip whatever is already done.\n3. If I have no account, open https://github.com/signup and walk me through it. I fill in the email, password and codes myself; do not ask me for them.\n4. If gh is missing, install the official one from https://cli.github.com. You install it; do not have me type commands.\n5. If it is not signed in, run gh auth login --hostname github.com --git-protocol https --web and tell me the one-time code. I will enter it at https://github.com/login/device.\n6. Run gh auth status to make sure it is signed in, then tell me in one sentence that it works.\n\nOne step at a time, and wait for me before the next. Do not file an issue for me unless I say so. If you cannot run commands on my computer, tell me first, then guide me through it click by click."
+      }
+    }
+  ]
+}

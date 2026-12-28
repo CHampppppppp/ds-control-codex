@@ -1,0 +1,26 @@
+/* REMIND-WHEEL · 时间滚轮（wheel.tsx）。两列数字，中间一行大字是现在的值，上下两个淡的是滚过去会到的；
+   中间一行上下各一条字色的细线（手机闹钟的那条选中带）。拿起来时正在滚的那一列，中间那格是光。高 72px 以内，算一行（§3.13 A.2）。 */
+/* 两边各留 32px：焦点片按主题的斜度切角，72px 高在 20° 时每个角吃进约 26px，数字和「分」不能压在斜边上。 */
+.b-wheel { display: inline-flex; align-items: center; gap: var(--space-8); padding: 0 var(--space-32); border: 0; border-radius: 0;
+  background: transparent; color: inherit; cursor: ns-resize; font: inherit; font-variant-numeric: tabular-nums; }
+.b-wheel:disabled { opacity: .5; cursor: not-allowed; }
+.b-wheel-col { position: relative; display: inline-flex; flex-direction: column; align-items: center; height: 72px; overflow: hidden; }
+/* 五个数（上两个、现在的、下两个），往上提一个小格，框里露出中间三个；右摇杆推多少，这一条就跟着走多少。 */
+.b-wheel-strip { position: relative; display: flex; flex-direction: column; align-items: center; margin-top: calc(-1 * var(--space-16)); }
+.b-wheel-strip > i { display: block; height: var(--space-16); font-style: normal; font-size: var(--text-legend); line-height: var(--space-16);
+  color: var(--ink-3); cursor: pointer; }
+.b-wheel-strip > b { display: block; height: 40px; padding: 0 var(--space-4); font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 40px; }
+/* 选中带画在列上、不跟数字走：数字从带里滚过去，带不动（手机闹钟那样）。 */
+.b-wheel-col::before { content: ''; position: absolute; left: 0; right: 0; top: var(--space-16); height: 40px; pointer-events: none;
+  box-shadow: inset 0 1px 0 var(--ink), inset 0 -1px 0 var(--ink); }
+.b-wheel[data-span] .b-wheel-col::before { right: var(--space-24); }
+.b-wheel-col[data-active]::before { background: var(--acid); box-shadow: none; }
+.b-wheel-col[data-active] .b-wheel-strip > b { color: var(--on-acid); }
+.b-wheel-sep { align-self: center; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 40px; }
+/* 一格：下一个数滑进选中带，越走越快，落进去的那一下就是音圈的那一下（land）；摇杆推到一半松开，数字弹回去（back）。 */
+.b-wheel-strip[data-glide] { --b-wheel-glide: var(--motion-focus); --b-wheel-ease: cubic-bezier(.22, 1, .36, 1);
+  transition: transform var(--b-wheel-glide) var(--b-wheel-ease); }
+.b-wheel-strip[data-glide="land"] { --b-wheel-glide: calc(var(--motion-focus) * .6); --b-wheel-ease: cubic-bezier(.55, 0, 1, .45); }
+/* 一段时长：时、分写在列的右下，不占行高。 */
+.b-wheel[data-span] .b-wheel-col { padding-right: var(--space-24); }
+.b-wheel-unit { position: absolute; right: 0; bottom: var(--space-16); font-size: var(--text-group); line-height: var(--space-16); color: var(--ink-2); }

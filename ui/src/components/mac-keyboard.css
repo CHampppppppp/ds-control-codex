@@ -1,0 +1,3 @@
+/* The Mac keyboard picker: one line of key caps (the rest of the picker's styles are in styles.css). */
+.mac-keyboard-keys { display: flex; gap: 4px; min-height: 37px; }
+.mac-keyboard-extended .mac-keyboard-keys { justify-content: start; }

@@ -1,0 +1,15 @@
+/* SHAPE-09 · 名字在顶栏（design.md §3.17，样章 mock-shape.html 的 .m1）。一行、正体：「DS CONTROL」DIN 窄体粗体大写，
+   DS 字色、CONTROL 板色；后面小一号的「WIRELESS」DIN Alternate、拉开字距、字二，和前面底线对齐。
+   左边让开红绿灯：它们的右头 + 16（原生给 --lights-end；全屏、浏览器里是 0，名字就从顶栏自己的边起）。
+   Windows 没有这两款，用它自带的 DIN：Bahnschrift。
+   DIN 窄体的大写字在行里偏高，往下挪 3px，和页签的字在一条中线上。
+   窄了先收 WIRELESS 再收名字：一行高、超出的折到第二行被裁掉；打头一根 0 宽的柱子撑住第一行，名字放不下时也折走。 */
+.tb-brand { padding-left: max(0px, calc(var(--lights-end, 0px) + var(--space-16) - var(--gutter, var(--space-24)))); }
+.tb-name { display: flex; flex-wrap: wrap; align-items: baseline; height: 26px; overflow: hidden; white-space: nowrap; line-height: 1; transform: translateY(3px);
+  color: var(--ink); text-transform: uppercase; cursor: default; user-select: none; }
+.tb-name > i { flex: none; align-self: flex-start; width: 0; height: 26px; }
+.tb-name > b { font: 700 25px/1 "DIN Condensed", "Bahnschrift Condensed", "Helvetica Neue", sans-serif; letter-spacing: .04em; }
+/* 板太浅、在白底上看不清的主题（酸雨）：板色的字描一圈 --shell-line（主题本来给白手柄描边的那条线，别的主题是透明）。
+   板和底太近的主题（自己调的、随机的）：--slab-ink 是板色提到看得清为止。 */
+.tb-name > b > em { font-style: normal; color: var(--slab-ink); -webkit-text-stroke: 1px var(--shell-line); }
+.tb-name > small { margin-left: var(--space-8); color: var(--ink-2); font: 400 var(--text-legend)/1 "DIN Alternate", "Bahnschrift", "Helvetica Neue", sans-serif; letter-spacing: .22em; }

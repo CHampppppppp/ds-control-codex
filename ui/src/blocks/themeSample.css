@@ -1,0 +1,118 @@
+/* R3-07 · 样张（design.md §3.13 D），TB-02 重画（§3.14 第 7 条：扇片、直画、硬影）。一张 900 × 594 的小页面，按给它的宽度整体缩放。
+   里面是真积木，只读作用域上的变量。这里写样张自己的构图（几块东西站在哪）和只在样张上画的东西：页码、指向线、扇片、直画的曲线、
+   按钮的硬影。扇片、直画、硬影只是样章的画法，真的装备栏、曲线编辑器、按钮积木不跟着变。 */
+
+/* ST-03 · 场景的框（themeScenes.tsx SceneFrame）：上面一条场景页签和警色的提醒数，中间是场景，下面一条底栏。
+   外面一圈是「窗外」的颜色（--outside），样章像一扇窗挂在上面；真动作在框外（工坊 › 主题的操作条）。 */
+.b-sample-fit { position: relative; margin: 0; min-width: 0; overflow: hidden; }
+.b-sample-frame { position: absolute; left: 0; top: 0; transform-origin: 0 0; }
+.b-sample { position: relative; display: flex; flex-direction: column; width: 100%; height: 100%; overflow: hidden;
+  background: var(--paper); color: var(--ink); box-shadow: 0 0 0 1px var(--rule), var(--cast-2); }
+.b-sample-fit .b-sample { box-shadow: 0 0 0 6px var(--outside), var(--cast-3); }
+.b-sample-head { position: relative; z-index: 2; display: flex; align-items: center; justify-content: space-between; gap: var(--space-16); flex: none; height: 52px;
+  padding: 0 var(--space-24); background: var(--paper); box-shadow: inset 0 -1px 0 var(--rule); }
+.b-sample-hud { display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--text-legend); }
+.b-sample-count { gap: var(--space-4); height: 24px; padding: 0 var(--space-8); font-weight: var(--weight-strong); font-variant-numeric: tabular-nums; }
+.b-sample-body { position: relative; flex: 1; min-height: 0; overflow: hidden; }
+.b-sample-foot { flex: none; }
+.b-sample-foot > .b-footer { position: static; }
+
+/* 页面区：板、板上的东西，和右边一列。 */
+.b-sample-page { position: relative; width: 100%; height: 100%; }
+.b-sample-slab { position: absolute; inset: 0; pointer-events: none; }
+.b-sample-numeral { position: absolute; bottom: -8px; color: var(--slab-tint); font-size: var(--text-moment); font-weight: 700; line-height: 1; font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em; pointer-events: none; }
+.b-sample-on-slab { position: absolute; inset: 0; background: none; pointer-events: none; color: var(--on-slab); }
+.b-sample-on-slab > * { position: absolute; }
+.b-sample-layers .b-segmented { color: var(--on-slab); }
+
+/* 键位：板上的白手柄（core/dualsenseFlat.png 的平涂图，和键位页开场的第一帧同一张），底下一个按键标签。 */
+.b-sample-pad { pointer-events: none; }
+.b-sample-callout { display: inline-flex; align-items: center; gap: var(--space-8); color: var(--on-slab); font-size: var(--text-body); font-weight: var(--weight-strong); }
+/* 提醒：板上是下一次的时刻（时刻那一档的字号）、它的名字和一行小字。 */
+.b-sample-reading { display: grid; gap: var(--space-4); color: var(--on-slab); }
+.b-sample-reading > strong { font-size: var(--text-moment); line-height: 1; font-weight: 700; font-variant-numeric: tabular-nums; letter-spacing: -0.02em; }
+.b-sample-reading > span { font-size: var(--text-heading); font-weight: var(--weight-strong); }
+.b-sample-reading > small { color: var(--on-slab-2); font-size: var(--text-legend); }
+.b-sample-notice .b-slice { gap: var(--space-8); height: 32px; font-size: var(--text-legend); font-weight: var(--weight-strong); }
+.b-sample-notice .b-slice > svg { width: 16px; height: 16px; }
+/* 设置：板上的摇杆死区图（一圈、十字、死区、光色的点）和它的读数。 */
+.b-sample-aim { display: flex; align-items: center; gap: var(--space-16); }
+.b-sample-aim > svg { width: 120px; height: 120px; overflow: visible; }
+.b-sample-aim > span { display: grid; gap: var(--space-4); color: var(--on-slab-2); font-size: var(--text-legend); }
+.b-sample-aim > span > b { color: var(--on-slab); font-size: var(--text-heading); }
+.b-sample-aim-ring { fill: color-mix(in srgb, var(--on-slab) 10%, transparent); stroke: var(--on-slab-2); stroke-width: 2; }
+.b-sample-aim-zone { fill: color-mix(in srgb, var(--on-slab) 22%, transparent); stroke: var(--on-slab); stroke-width: 1.5; stroke-dasharray: 4 3; }
+.b-sample-aim-cross { stroke: var(--on-slab-2); stroke-width: 1; }
+.b-sample-aim-dot { fill: var(--acid); stroke: var(--on-acid); stroke-width: 2; }
+
+/* 扇片：六片，缝两边平行。没选中的是板上字色的淡片，图标是板上的字色；选中的一片是光色、往外顶、一圈光上字色的描边、一块影子；
+   中心圆盘是轮的格（格的底、格上的字、格的线），只放选中格的图标。 */
+.b-sample-fan { position: absolute; }
+.b-sample-fan > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
+.b-sample-fan-off { fill: color-mix(in srgb, var(--on-slab) 16%, transparent); }
+.b-sample-fan-shade { fill: color-mix(in srgb, var(--ink) 30%, transparent); transform: translate(4px, 7px); }
+.b-sample-fan-on { fill: var(--acid); stroke: var(--on-acid); stroke-width: 3; stroke-linejoin: round; }
+.b-sample-fan-icon { position: absolute; display: grid; place-items: center; width: 48px; height: 48px; transform: translate(-50%, -50%); color: var(--on-slab); }
+.b-sample-fan-icon > svg { width: 25px; height: 25px; stroke-width: 1.75; }
+.b-sample-fan-icon[data-on] { color: var(--on-acid); }
+.b-sample-fan-icon[data-on] > svg { width: 28px; height: 28px; }
+.b-sample-fan-hub { position: absolute; left: 50%; top: 50%; display: grid; place-items: center; width: 92px; height: 92px; transform: translate(-50%, -50%); border-radius: 50%;
+  background: var(--slot-bg); color: var(--slot-fg); box-shadow: inset 0 0 0 2px var(--slot-line), var(--cast-1); }
+.b-sample-fan-hub > svg { width: 40px; height: 40px; stroke-width: 1.75; }
+
+/* 直画的曲线：不垫卡片。曲线下一片淡影，底下一条带刻度的基线，点上插一面光色的数值旗。 */
+.b-sample-curve { position: absolute; display: block; overflow: visible; }
+.b-sample-curve-area { fill: color-mix(in srgb, var(--on-slab) 16%, transparent); }
+.b-sample-curve-base, .b-sample-curve-drop { fill: none; stroke: var(--on-slab-2); stroke-width: 1.5; vector-effect: non-scaling-stroke; }
+.b-sample-curve-drop { stroke-dasharray: 3 4; }
+.b-sample-curve-line { fill: none; stroke: var(--on-slab); stroke-width: 3.5; stroke-linecap: round; vector-effect: non-scaling-stroke; }
+/* 纸上的一条（总览，approved-theme.png）：淡格子，板色的线，线下一片很淡的板色。 */
+.b-sample-curve[data-on="paper"] { position: relative; flex: none; }
+.b-sample-curve-grid { fill: none; stroke: var(--rule); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.b-sample-curve[data-on="paper"] .b-sample-curve-area { fill: color-mix(in srgb, var(--slab) 12%, transparent); }
+.b-sample-curve[data-on="paper"] :is(.b-sample-curve-base, .b-sample-curve-drop) { stroke: var(--ink-3); }
+.b-sample-curve[data-on="paper"] .b-sample-curve-line { stroke: var(--slab); }
+.b-sample-flag path, .b-sample-flag circle { fill: var(--acid); stroke: var(--on-acid); stroke-width: 2; stroke-linejoin: round; }
+.b-sample-flag text { fill: var(--on-acid); font-size: 15px; font-weight: 700; font-variant-numeric: tabular-nums; }
+
+/* 指向线：板上是指向线的颜色，过了板边换成字色；终点一个光色的点。 */
+.b-sample-wire { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.b-sample-wire-in { stroke: var(--wire); stroke-width: 2; filter: var(--tex-pointer-glow); }
+.b-sample-wire-out { stroke: var(--ink); stroke-width: 2; }
+.b-sample-wire-dot { fill: var(--acid); stroke: var(--ink); stroke-width: 2; }
+
+/* 右边一列：直的一列，离板的右边留白（左边由场景按板边算好）。标题下的小字是用法说明，或正在看的这一处穿哪种颜色。 */
+.b-sample-column { position: absolute; top: var(--space-24); right: var(--space-24); bottom: 0; display: flex; flex-direction: column; gap: var(--space-12); }
+.b-sample-rows .b-opt .padicon, .b-sample-rows .b-opt .keycap { margin-right: var(--space-8); vertical-align: middle; }
+.b-sample-title { display: flex; flex-direction: column; justify-content: center; height: 72px; }
+.b-sample-title h3 { margin: 0; font-size: var(--text-heading); line-height: 1.2; font-weight: 700; letter-spacing: -0.01em; white-space: nowrap; }
+.b-sample-title p { margin: 0; color: var(--ink-2); font-size: var(--text-legend); white-space: nowrap; }
+.b-sample-rows .b-opt-group { margin: 0; }
+.b-sample .b-action-row { position: static; }
+
+/* 硬影：主按钮是板色的斜片，底下错开一块字色的同形片，带箭头；次按钮只描边（字色的片上压一块底色的片）。
+   只在样张里：按钮积木自己不变。 */
+.b-sample-press .b-action-row { gap: var(--space-24); }
+.b-sample-press .ui-button { isolation: isolate; gap: var(--space-8); }
+.b-sample-press .ui-button > svg { width: 20px; height: 20px; }
+/* 样张是一幅画（inert），按钮拿不到焦点：贴着的那层软影换成硬影。 */
+.b-sample .b-sample-press .ui-button.ui-button { filter: none; }
+.b-sample-press .ui-button::after { content: ""; position: absolute; inset: 0; pointer-events: none;
+  clip-path: polygon(calc(var(--slice-h, 0px) * var(--cut-tl, 0)) 0, calc(100% - var(--slice-h, 0px) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--slice-h, 0px) * var(--cut-br, 0)) 100%, calc(var(--slice-h, 0px) * var(--cut-bl, 0)) 100%); }
+.b-sample-press .ui-button--default::after { z-index: -2; background: var(--ink); transform: translate(6px, 6px); }
+.b-sample-press .ui-button.ui-button--outline.ui-button--outline::before { background: var(--ink); }
+.b-sample-press .ui-button--outline::after { z-index: -1; inset: 2px; background: var(--paper); }
+
+/* 设置：输入框和它下面一行错误（警色的字）。 */
+.b-sample-field { display: flex; flex-direction: column; align-items: flex-start; gap: var(--space-4); }
+.b-sample-callout .padicon, .b-sample-callout .keycap { width: 20px; height: 20px; }
+
+/* Keep the overview as legible as the full-size controls beside it. */
+.b-sample-page[data-scene="overview"] .b-sample-title { flex: none; box-shadow: inset 0 -1px var(--rule); }
+.b-sample-page[data-scene="overview"] .b-sample-column { gap: var(--space-8); }
+.b-sample-page[data-scene="overview"] .b-sample-curve-area { fill: none; }
+.b-sample-page[data-scene="overview"] .b-sample-curve-drop,
+.b-sample-page[data-scene="overview"] .b-sample-curve-base { stroke: var(--rule); }
+.b-sample-page[data-scene="overview"] .b-sample-wire { opacity: .55; }

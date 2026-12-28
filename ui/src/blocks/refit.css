@@ -1,0 +1,165 @@
+/* REFIT · 界面的规矩（design.md §3.12「形、层、面」）。这份样式把规矩落到积木上；页面不用写一条自己的。
+   形：SHAPE-03 起照 §3.17「一刀」：斜的只有板、选中的页签、主动作和碰到板边的那一头；
+       卡片、卡片的题头、分段、分页、次按钮是直角的；圆角只给记号和写字的地方（SHAPE-04）、本来就圆的东西。
+   层：叠在上面的一层往下投影（theme/lift.css 的三档）。
+   面：每一块底自己带一套底色和字色（--paper / --ink …），放在它上面的积木不用知道自己在哪。
+   焦点（§3.17，SHAPE-05）：跟着对象的形。能按的整块换成光；能写的、实物和高过一行的，外面描一圈光，里面的字和底不动。 */
+
+/* ── 层 ── */
+/* 斜板在底上面一层。 */
+.b-slab { filter: var(--tex-slab-filter); }
+/* 页签选中的片、有底的按钮、焦点片：贴着的一层。主动作是一道字色的硬影，向右下 4px，不虚（§3.17 三层影子）。 */
+.b-tabbar .b-tab-plate { filter: var(--lift-1); }
+.ui-button:is(.ui-button--destructive, [aria-pressed="true"]:not(.b-chip)):not([data-pad-focus]),
+.b-icon[data-filled]:not([data-pad-focus]) { filter: var(--lift-1); }
+.ui-button--default:not([data-pad-focus], :disabled) { filter: drop-shadow(4px 4px 0 var(--ink)); }
+[data-pad-focus=""] { filter: var(--focus-outline) var(--lift-1); }
+/* 底栏盖在页面上面；抽屉、下拉、取色面板盖在最上面。 */
+.b-footer:not([data-inline]) { box-shadow: var(--cast-2); }
+.b-drawer-panel { filter: none; }
+/* On the wrapper, never on the <dialog>: a filtered dialog would hold the fixed bottom bar inside its own box (FIX-1207 #2). */
+.b-drawer-lift { filter: var(--lift-3); }
+.b-colorpad-panel { box-shadow: var(--cast-3); }
+
+/* ── 面：板上的区域带板的底色和字色 ── */
+[data-surface="slab"], .b-slab-panel, .b-context {
+  color: var(--on-slab);
+  --paper: var(--slab-base); --ink: var(--on-slab); --ink-2: var(--on-slab-2); --ink-3: color-mix(in srgb, var(--on-slab) 50%, var(--slab-base));
+  --rule: color-mix(in srgb, var(--on-slab) 20%, transparent); --card: color-mix(in srgb, var(--on-slab) 10%, var(--slab-base));
+  --canvas: var(--paper); --chrome: var(--paper); --surface: var(--card); --raised: var(--card); --inset: var(--card);
+  --border: var(--rule); --border-strong: var(--ink-3); --text: var(--ink); --muted: var(--ink-2); --quiet: var(--ink-3); }
+
+/* 板上的主动作（§3.13 G）：板上的字那个颜色的反白片，字是板的颜色。 */
+[data-surface="slab"] .ui-button--default:not([data-surface="sheet"] *) { --slab: var(--on-slab); color: var(--slab-base); }
+
+/* 抽屉里是底栏的颜色：卡片、输入框这些跟着它（drawer.css 只给了底、字、线）。 */
+.b-drawer-body { --card: color-mix(in srgb, var(--on-bar) 10%, var(--bar)); --canvas: var(--paper); --chrome: var(--paper); --surface: var(--card); --raised: var(--card);
+  --inset: var(--card); --border: var(--rule); --border-strong: var(--ink-3); --text: var(--ink); --muted: var(--ink-2); --quiet: var(--ink-3); }
+
+/* ── 形 · 卡片：直角的一块（§3.17 第六问）──
+   底是垫着的一层（::before）。太高的卡片（layout.tsx 量出来）不画整块底：只留一条直的题头，内容直接放在底上（data-form="open"）。 */
+.b-card { position: relative; isolation: isolate; gap: var(--space-12); padding: var(--space-16) var(--space-24);
+  border: 0; border-radius: 0; background: none; color: var(--ink); filter: var(--lift-1);
+  --paper: var(--card); --canvas: var(--card); --surface: color-mix(in srgb, var(--ink) 6%, var(--card)); --inset: var(--surface); --raised: var(--surface); }
+.b-card::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--card); pointer-events: none; }
+.b-card::before { box-shadow: var(--tex-card-rim); }
+.b-card-head h3 { font-size: var(--text-option); line-height: 1.2; }
+.b-card-foot { padding-top: var(--space-12); border-top: 0; box-shadow: inset 0 1px 0 var(--rule); }
+/* 最后一行自己有底线时，卡脚不再画一道。 */
+.b-card-body:has(> .b-rows:last-child > .b-row:last-child) + .b-card-foot { padding-top: 0; box-shadow: none; }
+/* 开着的：一条题头，内容在底上。 */
+.b-card[data-form="open"] { padding: 0; filter: none; --paper: inherit; --canvas: inherit; }
+.b-card[data-form="open"]::before { content: none; }
+.b-card[data-form="open"] > .b-card-head { position: relative; isolation: isolate; align-items: center; min-height: var(--spacing-callout);
+  padding: var(--space-4) var(--space-24); filter: var(--lift-1); }
+.b-card[data-form="open"] > .b-card-head::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--card); }
+.b-card[data-form="open"] > :is(.b-card-body, .b-card-foot) { padding-inline: var(--space-24); }
+.b-card[data-form="open"] > .b-card-foot { padding-bottom: var(--space-8); }
+/* 不是卡片：自己站在板上的东西（物理确认的试验区，data-stage）没有底、没有题头条。 */
+.b-card[data-form="bare"] { padding: 0; filter: none; --paper: inherit; --canvas: inherit; }
+.b-card[data-form="bare"]::before { content: none; }
+.b-card[data-form="bare"] > .b-card-foot { box-shadow: none; }
+.b-card-grid { gap: var(--space-16); }
+.b-settings-groups { column-gap: var(--space-24); }
+.b-settings-groups > * { margin-bottom: var(--space-24); }
+
+/* ── 形 · 内容记号：标签是圆角的（样子在 inputs.css）；它的焦点跟着它圆（blocks.css 的光是 border-radius: inherit）── */
+.b-chip-badge { border-radius: var(--round-token); }
+
+/* ── 焦点 · 描一圈（§3.17，SHAPE-05）──
+   slice.tsx 的 focusForm 标成 data-pad-focus="frame"：能写的（输入框、多行）、实物（开关、色块、画布）、高过 72 的。里面的字、底、子控件都不变色。
+   外面一圈光，光的外沿一条字色细线；圈和对象之间隔 2px 所在面的底色。box-shadow 跟着对象的圆角走，圈的圆角 = 对象的圆角 + 间距。
+   间距和细线取对象站着的那个面（--b-ring-gap / --b-ring-line，blocks.css），不取输入框自己那张片的。 */
+/* R3-02: the halo is the nearest theme scope's (theme/scope.css). */
+[data-pad-focus="frame"] { --b-ring: 0 0 0 2px var(--b-ring-gap), 0 0 0 5px var(--acid), 0 0 0 6px var(--b-ring-line);
+  filter: var(--tex-frame-filter); box-shadow: var(--b-ring); }
+[data-pad-focus="frame"]:is(input, textarea) { filter: none; }
+/* 写在一个画好的框里的（data-pad-frame，AIDA 的输入框和题头里的会话名）：不描圈（维护人 2026-12-23），闪着的光标就是焦点。 */
+[data-pad-frame] :is(input, textarea)[data-pad-focus="frame"][data-pad-focus] { box-shadow: none; }
+/* 铺在一幅画上、平时看不见的滑杆（data-pad-cover：语音波形、声音条）：拿到焦点才显出来。画自己裁边的（语音波形，"inside"）圈描在里侧。 */
+[data-pad-cover] { -webkit-appearance: none; appearance: none; background: transparent; opacity: 0; }
+[data-pad-cover]::-webkit-slider-thumb { opacity: 0; }
+[data-pad-cover]::-moz-range-thumb { opacity: 0; }
+[data-pad-cover][data-pad-focus="frame"] { z-index: 1; opacity: 1; filter: none; }
+[data-pad-cover="inside"][data-pad-focus="frame"] { box-shadow: inset 0 0 0 2px var(--b-ring-line), inset 0 0 0 5px var(--acid); }
+/* 站在光色底上的（录音中的声音条）：光色的焦点和底分不开，靠一条深线。 */
+[data-tone="acid"] :is([data-pad-focus=""], [data-pad-cover][data-pad-focus]) { box-shadow: 0 0 0 2px var(--on-acid); }
+/* The one texture rule that is not a variable: 辉光 replaces the element's own shadow, and only there — a variable would
+   have to replace it everywhere. It still follows the nearest scope: the :where() leaves out what sits in a non-glow scope
+   inside a glow one, unless a glow scope sits inside that again. Right for three levels (the window, a sample in it, an
+   area in the sample); a fourth would need another term. Adds no weight (:where), so the window looks as before. */
+[data-tex="glow"] [data-pad-focus="frame"]:not(:where([data-tex="glow"] [data-theme-scope]:not([data-tex="glow"]) *):not(:where([data-tex="glow"] [data-theme-scope]:not([data-tex="glow"]) [data-tex="glow"] *))) { box-shadow: var(--b-ring), 0 0 12px var(--acid); }
+[data-pad-focus="frame"]::before { content: none; }
+/* 站在板上的立体主角（data-pad-figure，slice.tsx 标成 data-pad-focus="figure"）：四周什么都不画，焦点在它自己身上（手上那个部位亮成光）。
+   维护人 12-08：「这个 3D 模型为什么要有一个方框呢？不要有这个方框。」上面几条只认 "frame" 和单行的片，"figure" 一条也不中。 */
+/* 卡片（SHAPE-03 起直角）：底是垫着的一层（::before），上面那条 content: none 不能拿走它；圈就是通用的那一圈。 */
+.b-card[data-pad-focus="frame"]:not([data-form="open"])::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--card); }
+/* 开关在换成光的一行里（底已经是光）：关着的线和钮是光上的字色；开着的底是光上的字色，钮是光（design.md §3.13 C）。
+   开关自己拿到焦点时是实物：外面描一圈（上面），自己的颜色不变。 */
+[data-pad-focus=""] .ui-switch { border-color: var(--on-acid); }
+[data-pad-focus=""] .ui-switch .ui-switch-thumb { background: var(--on-acid); }
+[data-pad-focus=""] .ui-switch[data-state="checked"] { background: var(--on-acid); }
+[data-pad-focus=""] .ui-switch[data-state="checked"] .ui-switch-thumb { background: var(--acid); }
+/* REMIND-WHEEL：拿起来的时间滚轮换成了光，正在滚的那格同样反过来：底是光上的字色，字是光。 */
+.b-wheel[data-pad-focus=""] .b-wheel-col[data-active]::before { background: var(--on-acid); }
+.b-wheel[data-pad-focus=""] .b-wheel-col[data-active] .b-wheel-strip > b { color: var(--acid) !important; }
+/* 圆的东西（控件自己标 data-pad-round：轮上的格子、图标格、表情）自己没有圆角时，光也是圆的。 */
+[data-pad-round][data-pad-focus=""]::before { border-radius: 50%; }
+/* 空着的圆格子平时有一圈线；焦点落上去时收起。 */
+[data-pad-round][data-empty][data-pad-focus] { box-shadow: none; }
+/* 下拉的箭头画在按钮旁边，不在它里面：焦点落上去时单独换成光上的字色。 */
+.ui-select-shell > .ui-select[data-pad-focus=""] + svg { color: var(--on-acid); }
+
+/* ── 页眉只有一行（design.md §3.5）：中间是页签，右头是手柄的状态；底下没有线，斜板一直顶到页眉 ── */
+.ds-app .top-bar { position: sticky; top: 0; z-index: 20; background: var(--paper); border-bottom: 0; }
+.ds-app .tb-main { gap: var(--space-16); height: 76px; padding: 0 var(--gutter, var(--space-24)); }
+.ds-app .tb-brand { flex: 1 1 0; min-width: 0; }
+.ds-app .tb-main > .b-tabbar { flex: none; background: none; }
+/* `--buttons-start`: how much of the window's right end its own buttons take (Windows; 0 on a Mac, whose lights are on the left). */
+.ds-app .tb-corner { flex: 1 1 0; justify-content: flex-end; margin-left: 0; padding-right: max(0px, calc(var(--buttons-start, 0px) + var(--space-8) - var(--gutter, var(--space-24)))); font-size: var(--text-legend); color: var(--ink-2); }
+/* 窄窗口：连接方式只留图标。 */
+@media (max-width: 1099px) { .ds-app .tb-corner .pad-item-name { display: none; } .ds-app .tb-corner { gap: var(--space-8); } }
+/* 页面区正好是窗口减去页眉和底栏：一页放得下时窗口不滚动（#root 已经给底栏留了 48）。 */
+.ds-app.ds-shell { min-height: calc(100vh - 48px); }
+.ds-app.ds-shell main { gap: 0; padding: 0; }
+.b-footer-said { color: var(--on-bar-2); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+
+/* ── 立体 · 不截断（design.md §3.10 第 9 条）：画布铺满页面区，模型转动、放大不被框切掉 ── */
+.ds-stage .controller-stage[data-on-slab], .ds-stage .controller-stage[data-on-slab] .controller-preview { overflow: visible; }
+.controller-scene-canvas { position: relative; }
+/* 镜头的手势提示不常驻（没人看的角落不放字）；视角动过以后才出现「重置视角」。 */
+.scene-hint { display: none; }
+.scene-current-colour i { border: 0; box-shadow: 0 0 0 1px color-mix(in srgb, currentColor 40%, transparent); }
+/* 画布在页面内容的下面：小分页、键位标签、手柄下面那一排都在它上面，点得到。 */
+.controller-scene-canvas > canvas { z-index: 0; }
+.pad-page .b-sections-bar, .pad-page .b-sectionbar, .b-keylabels, .b-overview-below, .scene-tools, .profile-board-head { z-index: 2; }
+.pad-page .b-sections-bar, .pad-page .b-sectionbar { position: relative; }
+
+/* ── 列表 + 详情（宏、方案）：列表和它的工具条在纸面，详情在斜板上；没有东西跨在板边上（design.md §3.12 面） ── */
+.b-list-detail > .b-layout-bar { grid-column: 1; flex-wrap: wrap; }
+.b-list-detail > .b-list-detail-detail { grid-row: 1 / span 2; grid-column: 2; }
+.b-list-detail { grid-template-rows: auto 1fr; }
+/* 清单和详情之间的空：板的斜边要多宽就多宽（layout.tsx 量出来，写在 --b-list-gap）。 */
+.b-list-detail[data-panes] { column-gap: var(--b-list-gap, var(--space-48)); }
+.b-list-detail > .b-list-detail-detail .b-card-grid { align-content: start; }
+@media (max-width: 760px) { .b-list-detail > .b-list-detail-detail { grid-row: auto; grid-column: 1; } }
+/* R3-03 (§3.13 A.5): too narrow for the detail beside the list under this lean: one column, the slab parked. */
+.b-list-detail[data-stacked] { grid-template-columns: minmax(0, 1fr); }
+.b-list-detail[data-stacked] > .b-list-detail-detail { grid-row: auto; grid-column: 1; }
+/* 板上的页不整页滚：两栏各自在栏里滚（高度是 layout.tsx 量的 --b-pane），留 8 的边给影子和焦点片。 */
+.b-list-detail[data-panes] > :is(.b-list-detail-list, .b-list-detail-detail) { max-height: var(--b-pane, none); overflow: hidden auto; overscroll-behavior: contain;
+  margin: calc(-1 * var(--space-8)); padding: var(--space-8); scrollbar-width: thin; scrollbar-color: color-mix(in srgb, var(--ink) 30%, transparent) transparent; }
+
+/* SHAPE-06 · 下拉展开的清单（inputs.css）：有焦点的一项是板色（不是光），直的，压在黑条上。 */
+.ui-dropdown-item[data-pad-focus]:not(:disabled) { background: var(--slab); filter: none; }
+.ui-dropdown-item[data-pad-focus], .ui-dropdown-item[data-pad-focus] * { color: var(--on-slab) !important; }
+.ui-dropdown-item[data-pad-focus]::before { content: none; }
+
+.b-drawer-body :is(.b-opt-value, .b-opt-go):not([data-pad-focus] *, [aria-current="true"] *) { color: var(--on-bar-2); }
+/* 抽屉里的卡片比黑条亮一成，组名用次要字才够 4.5:1。 */
+.b-drawer-body .b-opt-group-title { color: var(--ink-2); }
+
+/* A menu's choice (`Button choice`): the one in focus shows the key that takes it. */
+.ui-button[data-choice] { justify-content: space-between; width: 100%; height: 40px; }
+.b-choice-key { display: inline-flex; visibility: hidden; }
+[data-pad-focus] > .b-choice-key { visibility: visible; }

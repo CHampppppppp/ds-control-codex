@@ -1,0 +1,102 @@
+# TB-04: the Lucide symbols a wheel droplet can wear. One source for scripts/gen-wheel-symbols.mjs, which writes
+# ui/src/wheel/symbols.json (the paths, for the page and the floating wheel) and Sources/DSConfig/WheelSymbols.swift (the names).
+# `## <group>` starts a group (its name is wheel.symbol.group.<group>.name in the dictionary); then names, whitespace-separated.
+# `## emoji` maps the emoji an old configuration may hold to a symbol (`<emoji> <symbol>`); any other emoji becomes star.
+
+## common
+star heart zap flame rocket target lightbulb sparkles check x plus minus circle-check circle-x bookmark flag pin thumbs-up crown trophy gift smile
+## edit
+copy clipboard clipboard-paste clipboard-list scissors undo-2 redo-2 pencil pen-line eraser type bold italic underline highlighter quote list list-checks list-ordered list-indent-increase list-indent-decrease text-cursor-input replace whole-word spell-check languages
+## files
+file file-text file-plus file-search file-code file-image file-headphone file-play folder folder-open folder-plus folder-search archive package save download upload paperclip trash-2 hard-drive database inbox
+## windows
+app-window panel-left panel-right panel-top panel-bottom columns-2 rows-2 layout-grid layout-dashboard maximize minimize maximize-2 minimize-2 expand shrink picture-in-picture-2 square-split-horizontal monitor laptop tablet smartphone mouse-pointer-2 mouse keyboard command option
+## web
+globe link link-2 external-link compass search search-code refresh-cw rotate-ccw arrow-left-to-line house wifi cloud rss share share-2 qr-code
+## messages
+message-circle message-square messages-square mail mail-open send at-sign phone phone-call video bell bell-off megaphone users user user-plus contact
+## time
+calendar calendar-plus calendar-check clock alarm-clock timer hourglass history watch sun moon sunrise
+## media
+play pause square skip-forward skip-back fast-forward rewind repeat shuffle volume-2 volume-1 volume-x mic mic-off headphones music music-2 radio podcast camera image images film clapperboard tv cast airplay screen-share
+## dev
+code code-xml terminal square-terminal braces brackets bug git-branch git-commit-horizontal git-pull-request git-merge binary cpu server workflow webhook bot brain sparkle wand-sparkles
+## system
+settings settings-2 sliders-horizontal sliders-vertical wrench power lock lock-open key-round shield eye eye-off battery battery-charging bluetooth gamepad-2 joystick printer scan scan-line crop focus
+## arrows
+arrow-up arrow-down arrow-left arrow-right arrow-up-right arrow-down-left chevron-up chevron-down chevron-left chevron-right chevrons-up chevrons-down move corner-up-left corner-down-right log-in log-out
+## shapes
+square-dashed triangle hexagon diamond octagon pentagon shapes component box boxes layers grid-3x3 hash asterisk percent infinity
+## misc
+hand map map-pin navigation car plane train-front bike coffee pizza shopping-cart credit-card wallet briefcase graduation-cap book book-open library newspaper notebook sticky-note tag tags ticket umbrella leaf flower-2 tree-pine dog cat bird fish ghost skull palette paintbrush brush pipette ruler calculator chart-bar chart-line chart-pie trending-up activity gauge
+
+## emoji
+🚀 rocket
+⭐ star
+🔥 flame
+⚡ zap
+💡 lightbulb
+🎯 target
+✅ circle-check
+❌ circle-x
+📋 clipboard
+✂️ scissors
+📌 pin
+📎 paperclip
+📁 folder
+🗂️ folder-open
+🔍 search
+🔗 link
+💬 message-circle
+✉️ mail
+📞 phone
+🔔 bell
+📅 calendar
+⏰ alarm-clock
+📝 notebook
+✏️ pencil
+💻 laptop
+🖥️ monitor
+⌨️ keyboard
+🖱️ mouse
+🌐 globe
+🧭 compass
+🔒 lock
+⚙️ settings
+🎵 music
+🎧 headphones
+🎬 clapperboard
+📷 camera
+📸 camera
+🎮 gamepad-2
+🕹️ joystick
+🧩 component
+🏆 trophy
+😀 smile
+😎 smile
+🤔 brain
+👍 thumbs-up
+👏 sparkles
+🙏 heart
+❤️ heart
+🎉 gift
+🧹 eraser
+🗑️ trash-2
+♻️ refresh-cw
+🔄 refresh-cw
+⬆️ arrow-up
+⬇️ arrow-down
+⬅️ arrow-left
+➡️ arrow-right
+🎙️ mic
+🧰 briefcase
+👋 hand
+🖼️ image
+📄 file-text
+🏠 house
+🔊 volume-2
+🔇 volume-x
+▶️ play
+⏸️ pause
+⏭️ skip-forward
+⏮️ skip-back

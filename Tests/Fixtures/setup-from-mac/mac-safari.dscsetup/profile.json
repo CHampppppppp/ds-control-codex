@@ -1,0 +1,25 @@
+{
+  "apps" : {
+    "com.apple.Safari" : {
+      "base" : {
+        "l2" : "zoomOut",
+        "r2" : "zoomIn",
+        "square" : "user:screenshot-area"
+      },
+      "parameters" : {
+        "cursorSpeed" : 900
+      }
+    }
+  },
+  "macros" : {
+    "user:screenshot-area" : {
+      "keyCodes" : [
+        55,
+        56,
+        21
+      ],
+      "mode" : "tap"
+    }
+  },
+  "schemaVersion" : 1
+}

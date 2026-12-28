@@ -1,0 +1,52 @@
+# Releasing
+
+For the maintainer. A release is a tag `v<VERSION>` on `main`, a package for each system, and a release on GitHub.
+
+## With GitHub Actions
+
+- **The app**: push the tag. [package.yml](../.github/workflows/package.yml) makes both packages, writes `SHA256SUMS.txt` and
+  leaves a **draft** release. Read it, then press Publish.
+- **The website**: [site.yml](../.github/workflows/site.yml) puts it out after a merge to `main`. In Settings › Pages, Source is
+  “GitHub Actions”.
+
+## Before a Windows package: the microphone on real Windows
+
+Required whenever something changed since the last package in `Sources/DSAudio/USBIP*`, the voice part of
+`Sources/WindowsDesk` (`WindowsDesk.swift`, `WindowsUSBIP*`), the controller's sound over Hop, the voice key, or usbip-win2.
+`swift test` cannot see what Windows does with the microphone. On a Windows PC with usbip-win2 installed, in PowerShell:
+
+```powershell
+$env:DS_USBIP_LIVE=1; swift test --filter USBIPMicrophoneLiveTests; Remove-Item Env:DS_USBIP_LIVE
+```
+
+It takes about half a minute after the build and needs no controller. DS Control may keep running, but do not dictate meanwhile.
+It attaches a microphone of its own (“Path Test Mic”), records a made-up sound from it at volume 100, once in time and once 0.67 s
+late, and takes it away again. It must print twice that 96000 of 96000 samples are the controller's; “skipped” is not a pass.
+
+## By hand, when Actions does not run
+
+You need [`gh`](https://cli.github.com), signed in, and `npm ci` done once in `ui/`. Add `--dry-run` to either command to see
+what would go out.
+
+### The app
+
+1. Tag the commit: `git tag v<VERSION> && git push origin v<VERSION>`. Check that commit out on both computers.
+2. On a Mac: `bash scripts/package-app.sh`. The packages are in `dist/latest/`. It signs with the certificate in your
+   keychain. Use the same one every time, or macOS asks every user for the permissions again.
+3. On Windows: the microphone check above when it applies, `npm run build` in `ui/`, then `.\scripts\win\build-app.ps1 -Setup`. The package is in `.build\windows-app\`.
+4. Put the `.dmg` and the `-windows-x64.exe` in one folder and run `node scripts/publish-by-hand.mjs release <folder>`.
+   It checks the version and the tag, writes `SHA256SUMS.txt` and makes a draft release.
+5. Install both from the draft, then press Publish.
+
+### The website
+
+1. `node scripts/publish-by-hand.mjs site`. It replaces the branch `gh-pages` with the page made from the current commit.
+2. The first time: Settings › Pages › Source “Deploy from a branch”, branch `gh-pages`, folder `/ (root)`.
+
+The branch has a `.nojekyll` file, so GitHub [puts the files out without a build](https://github.blog/changelog/2024-07-08-pages-legacy-worker-sunset),
+which works without Actions.
+
+## The browser extension
+
+DSV is not in the Chrome Web Store. It ships inside both packages and is in this repository under
+[browser-extension/](../browser-extension/DS-CONTROL.md). People load it themselves with Developer mode on.

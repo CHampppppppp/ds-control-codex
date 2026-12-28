@@ -1,0 +1,126 @@
+{
+  "github.prompt.text": {
+    "max": 415,
+    "why": "整段提示词，用户原样粘贴给自己的 Agent，不是界面上读的一句话；网页和 README 用的也是这一段，一字不差。"
+  },
+  "github.gitlab.prompt.text": {
+    "max": 169,
+    "why": "整段提示词，同上，给自建 GitLab 的仓库用。"
+  },
+  "github.about.text": {
+    "max": 49,
+    "why": "给没听说过 GitHub 的人：它是什么、对他有什么用，只在他点了提议题又没接上时出现。少说一样就不知道为什么要接。"
+  },
+  "guide.prompt.text": {
+    "max": 242,
+    "why": "整段提示词，用户原样粘贴给自己的 Agent，不是界面上读的一句话；少一条，Agent 就可能让人敲命令或从别处下载。"
+  },
+  "cli.alarm.rule.hint": {
+    "max": 57,
+    "why": "四种提醒规则的完整写法，只在 dsctl alarm 的帮助里出现一次；拆开会让 Agent 少看到一种写法。"
+  },
+  "cli.action.forms.hint": {
+    "max": 52,
+    "why": "六种动作写法的一览，跟在绑定写错的报错后面；只列一半就猜不出正确写法。"
+  },
+  "cli.help.values.hint": {
+    "max": 52,
+    "why": "时间、百分比、开关、颜色和增减五种值的写法，dsctl help set 里唯一的一处。"
+  },
+  "cli.effects.use.hint": {
+    "max": 44,
+    "why": "扳机效果列表底下的三条下一步命令，命令名本身占了大半，再短就要删掉一条。"
+  },
+  "app.triggerAudition.intro.status": {
+    "max": 43,
+    "why": "ds-pad --trigger-audition 是开发用的终端工具；这行在开始前说清要先退出什么、它不碰桌面、灯光和软件保险，少一样都可能误操作。"
+  },
+  "app.triggerAudition.controls.status": {
+    "max": 44,
+    "why": "同一个终端工具的按键说明和「手感待人工确认」，只在终端打印一次。"
+  },
+  "app.main.buttonUnknown.error": {
+    "max": 41,
+    "why": "ds-pad 终端参数报错，列出全部可用按键名；按键名是参数本身，不能缩写。"
+  },
+  "app.hidStats.report.status": {
+    "max": 29,
+    "why": "写进诊断日志的一行统计，字段名和数字都要留着才能比对。"
+  },
+  "pick.log.opened.status": {
+    "max": 37,
+    "why": "选择器打开时写进诊断日志的一行计时，字段都要留着才能比对，不在页面上常驻。"
+  },
+  "trigger.calibrate.fit.status": {
+    "max": 19,
+    "why": "校准拟合结果的公式读数：截距、斜率、0–255 换算、离散和次数，删掉哪项都看不出这次校准好不好。"
+  },
+  "attribution.credit.controllerModel.status": {
+    "max": 25,
+    "why": "CC BY 4.0 要求写明作者、许可和改过什么；作者名是原文，「已拆分调色」就是改动说明，删了不合许可。"
+  },
+  "attribution.credit.vimium.status": {
+    "max": 25,
+    "why": "MIT 署名照 LICENSE 写全两位作者；「改版」说明我们改过它，作者名不能缩写。"
+  },
+  "attribution.credit.dualsenseAudio.status": {
+    "max": 19,
+    "why": "作者和所属组织照 LICENSE 原文写，用途只剩两个字，再短就没有用途。"
+  },
+  "attribution.credit.nielk1.status": {
+    "max": 18,
+    "why": "作者名照原文（含署名用的 Nielk1），用途已压到四个字。"
+  },
+  "cli.padKeyboard.keys.hint": {
+    "max": 43,
+    "why": "KBD-MORE：手柄在悬浮键盘上每个键做什么的完整一览，Agent 照着说给人听；加了 Options 中英以后少列一个就漏一个键，键名照原文（TASTE §3.8）。"
+  },
+  "memo.copyMarkdown.action": {
+    "max": 7,
+    "why": "design.md §3.16 第 9 条定的名字；Markdown 不译（译名表），说「复制原文」分不清是 Markdown 文件还是纯文字。它是图标钮的名字（悬停提示和读屏），不占按钮宽度。"
+  },
+  "app.installer.allow.title": {
+    "max": 14,
+    "why": "系统的提示盖在上面时，后面只看得见这个标题，要说全。"
+  },
+  "app.installer.damaged.text": {
+    "max": 26,
+    "why": "怎么办，加上“原来的版本没有动”。"
+  },
+  "app.installer.failed.text": {
+    "max": 35,
+    "why": "不知道原因时唯一的出路，要说出日志的名字和位置。"
+  },
+  "app.installer.filesHeld.text": {
+    "max": 31,
+    "why": "怎么办，加上“原来的版本没有动”，免得以为装坏了。"
+  },
+  "app.installer.folderTaken.text": {
+    "max": 42,
+    "why": "要说清没动他的文件，还要给出位置，否则不知道去哪里移。"
+  },
+  "app.installer.noDriver.text": {
+    "max": 40,
+    "why": "三件事：少了什么、别的能用、以后在哪里补装。"
+  },
+  "app.installer.open.action": {
+    "max": 8,
+    "why": "产品名不缩写；装好后的唯一动作。"
+  },
+  "app.installer.restart.text": {
+    "max": 32,
+    "why": "点了就立刻重启，必须先提醒保存；还要说不用自己去打开。"
+  },
+  "app.installer.restart.title": {
+    "max": 12,
+    "why": "装好了和还要重启，少一半都会误会。"
+  },
+  "app.installer.stillRunning.text": {
+    "max": 29,
+    "why": "怎么退出（托盘图标不好找），加上“原来的版本没有动”。"
+  },
+  "app.installer.noDriver.title": {
+    "max": 11,
+    "why": "装好了、差什么，两件都要一眼看到；窗口里分两行。"
+  }
+}

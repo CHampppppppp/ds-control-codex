@@ -1,0 +1,29 @@
+/* PF-01 (design.md §3.15): 键位 › 方案 — the list of profiles on the paper, the one the focus is on on the slab. */
+/* The list: each row an app's mark, its name and 「正在用」. */
+/* A long name is cut with … where the row ends (190 / 220 wide, and the lean takes more): whole on hover and on the board. */
+.profile-entry { display: flex; align-items: center; gap: var(--space-12); min-width: 0; max-width: 100%; }
+.profile-entry-name { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* Turned off (issue 32): the row steps back; its name and tag still say what it is. */
+.b-opt:not([aria-current]) .profile-entry[data-off] { opacity: .65; }
+.profile-app-icon { flex: none; width: 28px; height: 28px; object-fit: contain; }
+.profile-app-mark { display: inline-grid; flex: none; place-items: center; width: 28px; height: 28px; border-radius: var(--round-token);
+  background: color-mix(in srgb, currentColor 12%, transparent); color: inherit; font-size: var(--text-group); font-weight: var(--weight-strong); }
+
+/* The board: as tall as the slab's pane, the figure taking what the head leaves. */
+.profile-board { display: flex; flex-direction: column; min-width: 0; gap: var(--space-8); height: var(--b-pane, auto); min-height: 0; padding: var(--space-16) 0 var(--space-8); }
+.profile-board-head { position: relative; display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+.profile-board-name { margin: 0; overflow: hidden; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; text-overflow: ellipsis; white-space: nowrap; }
+.profile-board-actions { display: flex; flex: none; align-items: center; gap: var(--space-8); margin-left: auto; }
+.profile-board-lede { margin: 0; color: var(--on-slab-2); font-size: var(--text-hint); }
+.profile-board-empty { margin: 0; color: var(--on-slab-2); font-size: var(--text-option); font-weight: var(--weight-strong); text-align: center; }
+.profile-board .controller-figure { flex: 1 1 auto; }
+
+/* A callout: the key, then what it does and how it is pressed (the scale's 15), in two lines at most (§3.15.5). */
+.profile-board .controller-figure-callout { gap: var(--space-8); font-size: var(--text-hint); line-height: 1.25; }
+.profile-call-key { flex: none; }
+.profile-call-text { display: -webkit-box; min-width: 0; overflow: hidden; -webkit-box-orient: vertical; -webkit-line-clamp: 2; overflow-wrap: anywhere; }
+.profile-call-combo { color: var(--on-slab-2); }
+
+/* TASTE-403: which profile the keys page edits — 「方案 全局」 at the right end of the section bar (mock-window.html .end). */
+.profile-mark.ui-button { gap: var(--space-8); color: var(--ink-2); font-size: var(--text-legend); white-space: nowrap; }
+.profile-mark.ui-button b { color: var(--ink); font-size: var(--text-hint); font-weight: var(--weight-strong); }

@@ -1,0 +1,19 @@
+/* TASTE-206: key icons in hints. Line drawings in the surrounding text colour; the four face buttons are round,
+   the rest square (design.md §3.4: no rounded rectangles). */
+.keycap {
+  display: inline-flex; align-items: center; justify-content: center; box-sizing: border-box;
+  height: 1.6em; min-width: 1.6em; padding: 0 var(--space-4); vertical-align: -0.4em;
+  border: 1.5px solid currentColor;
+  font-size: var(--text-group); font-weight: 700; line-height: 1; white-space: nowrap;
+}
+.keycap[data-round] { padding: 0; border-radius: 50%; }
+.keycap svg { width: 1.2em; height: 1.2em; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.keycaps { display: inline-flex; gap: var(--space-4); vertical-align: -0.4em; }
+.keycaps .keycap { vertical-align: 0; }
+
+/* REFIT: a controller key from the preset icon set, in the text colour around it (a mask). The pictures carry their own
+   margin, so the box is larger than a lettered cap of the same line. */
+.padicon { display: inline-block; flex: none; width: 24px; height: 24px; vertical-align: -7px; background: currentColor;
+  mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
+.keycaps .padicon { vertical-align: 0; }
+.keycaps:has(.padicon) { gap: 0; vertical-align: -7px; }

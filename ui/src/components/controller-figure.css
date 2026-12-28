@@ -1,0 +1,24 @@
+/* PROFILE-VIEW §4.2–4.7, PF-01 (design.md §3.15.5): the controller with callouts beside it, placed by core/callouts.ts. */
+.controller-figure { display: flex; flex-direction: column; gap: var(--space-8); min-width: 0; min-height: 0; }
+.controller-figure-stage { position: relative; flex: 1 1 auto; min-height: 220px; }
+.controller-figure-drawing { position: absolute; top: 0; bottom: 0; transition: opacity var(--motion-focus) ease; }
+.controller-figure-drawing > .controller-scene-shell { position: absolute; inset: 0; }
+.controller-figure[data-faded] .controller-figure-drawing { opacity: 0.35; }
+
+/* A callout beside the picture: its middle at its `top`, its inner end at the column's edge (the line starts there);
+   one or two lines (PF-01: the words wrap, never shrink). A left callout's `left` is the slab's edge at its height. */
+.controller-figure-callout { display: flex; align-items: center; gap: var(--space-8); min-width: 0; min-height: 40px; }
+.controller-figure-stage > .controller-figure-callout { position: absolute; width: var(--figure-side); translate: 0 -50%; }
+.controller-figure-stage > .controller-figure-callout[data-side="left"] { left: 0; flex-direction: row-reverse; text-align: right; }
+.controller-figure-stage > .controller-figure-callout[data-side="right"] { right: 0; }
+/* Under the picture: the callouts that are not one key, and those a full column could not hold, in one row. */
+.controller-figure-under { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 var(--space-24); }
+.controller-figure-callout[data-pointed] { color: var(--accent); }
+
+/* The lines are drawn over everything and never take a click; in the ink of the surface they are on (the slab's). */
+.controller-figure-lines { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.controller-figure-lines { color: color-mix(in srgb, currentColor 70%, transparent); }
+.controller-figure-lines polyline { fill: none; stroke: currentColor; stroke-width: 1.5; }
+.controller-figure-lines circle { fill: currentColor; }
+.controller-figure-lines [data-on] polyline { stroke: var(--accent); stroke-width: 2; }
+.controller-figure-lines [data-on] circle { fill: var(--accent); }

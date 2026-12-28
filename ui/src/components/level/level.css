@@ -1,0 +1,8 @@
+/* TASTE-806: the level-and-timeline strip. Colours come from the theme pens (inline); sizes from the scale. */
+.level { display: grid; grid-template-columns: minmax(0, 1fr) 8.6em; align-items: center; gap: var(--space-16); min-height: var(--spacing-option); }
+.level svg { display: block; width: 100%; height: 44px; }
+.level-side { display: grid; justify-items: end; gap: var(--space-4); }
+.level-status { display: inline-flex; align-items: center; gap: var(--space-4); font-size: var(--text-group); font-weight: var(--weight-strong); }
+.level-dot { display: inline-block; width: 8px; height: 8px; border-radius: 50%; }
+.level-time { display: inline-flex; gap: var(--space-4); font-size: var(--text-option); font-variant-numeric: tabular-nums; }
+.level-time b { font-weight: var(--weight-strong); }

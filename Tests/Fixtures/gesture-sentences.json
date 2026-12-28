@@ -1,0 +1,95 @@
+{
+ "language": "zh-Hans",
+ "cases": [
+  {
+   "key": "tap:touchpadQ2",
+   "sentence": "触控板左上",
+   "label": "触控板左上"
+  },
+  {
+   "key": "double:cross",
+   "sentence": "双击 ✕",
+   "label": "双击 ✕"
+  },
+  {
+   "key": "hold:cross",
+   "sentence": "按住 ✕",
+   "label": "长按 ✕"
+  },
+  {
+   "key": "hold:options",
+   "sentence": "按住 Options",
+   "label": "长按 Options"
+  },
+  {
+   "key": "hold:lsDown+rsDown@1.0",
+   "sentence": "两个摇杆都向下推到底",
+   "label": "按住 左摇杆向下推到底+右摇杆向下推到底 1.0 秒"
+  },
+  {
+   "key": "hold:lsUp+rsUp@0.5",
+   "sentence": "两个摇杆都向上推到底",
+   "label": "按住 左摇杆向上推到底+右摇杆向上推到底 0.5 秒"
+  },
+  {
+   "key": "hold:lsDown+rsUp@1.2",
+   "sentence": "左摇杆向下推到底，右摇杆向上推到底",
+   "label": "按住 左摇杆向下推到底+右摇杆向上推到底 1.2 秒"
+  },
+  {
+   "key": "hold:cross+lsLeft@0.8",
+   "sentence": "按住 ✕ + 左摇杆向左推到底",
+   "label": "按住 ✕+左摇杆向左推到底 0.8 秒"
+  },
+  {
+   "key": "hold:r3+r2Full@2.0",
+   "sentence": "按住 R3 + R2 扣到底",
+   "label": "按住 R3+R2 扣到底 2.0 秒"
+  },
+  {
+   "key": "hold:lsDown",
+   "sentence": "左摇杆向下推到底",
+   "label": "长按 左摇杆向下推到底"
+  },
+  {
+   "key": "hold:cross+circle@0.3",
+   "sentence": "按住 ✕ + ○",
+   "label": "按住 ✕+○ 0.3 秒"
+  },
+  {
+   "key": "chord:cross+circle",
+   "sentence": "✕ + ○",
+   "label": "✕ + ○"
+  },
+  {
+   "key": "chord:l2Full+r2Full",
+   "sentence": "L2 扣到底 + R2 扣到底",
+   "label": "L2 扣到底 + R2 扣到底"
+  },
+  {
+   "key": "seq:l1>cross",
+   "sentence": "按住 L1，再按 ✕",
+   "label": "按住 L1，再按 ✕"
+  },
+  {
+   "key": "seq:l1+l2>up,up",
+   "sentence": "按住 L1+L2，再按 ↑ ↑",
+   "label": "按住 L1+L2，再按 ↑ ↑"
+  },
+  {
+   "key": "seq:l1+l2>up,leftStickDown",
+   "sentence": "按住 L1+L2，再按 ↑ 左摇杆↓",
+   "label": "按住 L1+L2，再按 ↑ 左摇杆↓"
+  },
+  {
+   "key": "seq:r1>touchpad,rightStickUp",
+   "sentence": "按住 R1，再按 整块触控板 右摇杆↑",
+   "label": "按住 R1，再按 整块触控板 右摇杆↑"
+  },
+  {
+   "key": "hold:triangle+square+lsRight+rsRight@3.0",
+   "sentence": "按住 △ + □ + 两个摇杆都向右推到底",
+   "label": "按住 △+□+左摇杆向右推到底+右摇杆向右推到底 3.0 秒"
+  }
+ ]
+}

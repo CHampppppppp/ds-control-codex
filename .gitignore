@@ -1,0 +1,12 @@
+.build/
+.swiftpm/
+*.xcodeproj
+xcuserdata/
+.DS_Store
+logs/
+dist/
+ui/node_modules/
+ui/dist/
+locales/*.lock
+.build-o/
+site/out/

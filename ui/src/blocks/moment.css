@@ -1,0 +1,95 @@
+/* TASTE-208 · 时刻. The whole window; everything centred; nothing else on it but the footer (which the pad layer puts
+   inside the open dialog, so the window keeps its 48 at the bottom for it). A warning is 警 with hazard stripes; the
+   physical confirmation inside it loses its card and takes the moment's colours. */
+.b-moment {
+  --b-moment-bg: var(--paper); --b-moment-fg: var(--ink); --b-moment-fg-2: var(--ink-2);
+  position: fixed; inset: 0; box-sizing: border-box; width: 100%; height: 100%; max-width: none; max-height: none;
+  margin: 0; padding: 0 0 48px; border: 0; overflow: auto;
+  display: grid; grid-template-rows: auto minmax(0, 1fr) auto auto; justify-items: stretch;
+  background: var(--b-moment-bg); color: var(--b-moment-fg); text-align: center;
+}
+.b-moment:not([open]):not([data-inline]) { display: none; }
+.b-moment::backdrop { background: var(--b-moment-bg); }
+.b-moment[data-tone="danger"] { --b-moment-bg: var(--alert); --b-moment-fg: var(--on-alert); --b-moment-fg-2: var(--on-alert); }
+/* TASTE-520: hints, notices and lines inside a warning read 警 as their paper and its text colour as their ink. */
+.b-moment[data-tone="danger"] .b-moment-body { --paper: var(--alert); --ink: var(--on-alert); --ink-2: var(--on-alert); --ink-3: color-mix(in srgb, var(--on-alert) 70%, var(--alert));
+  --rule: color-mix(in srgb, var(--on-alert) 30%, var(--alert)); }
+.b-moment[data-inline] { position: relative; inset: auto; min-height: 560px; padding-bottom: 0; }
+/* 维护人 12-08（光网）「随手记的底面也感觉不太对劲」：站在板、底栏、抽屉上的 inline 时刻不垫自己的底。它的底是 --paper，
+   在板上是 --slab-base：平涂时和板同色看不出，辉光、全息的板不是一块平的 slab-base，于是现出一块短了一截的暗块。
+   字直接在板上（板上的字色，§3.13 B「字直接压在板上只用于：标题、一两行说明」），区域多高都一样。 */
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) .b-moment[data-inline]:not(:is([data-surface="sheet"], [data-surface="paper"]) .b-moment) {
+  --b-moment-bg: transparent; background: none; }
+/* TASTE-521: an empty list inside a card — the same moment, as tall as it needs, the title one step down, in the
+   colours of what it sits on (a card's paper, the slab). */
+.b-moment[data-compact] { --b-moment-fg: currentColor; --b-moment-fg-2: currentColor; min-height: 0; overflow: visible; background: none; color: inherit; }
+.b-moment[data-compact] .b-moment-body { padding: var(--space-24) var(--space-16); gap: var(--space-8); }
+.b-moment[data-compact] .b-moment-title { font-size: var(--text-heading); letter-spacing: -0.02em; }
+.b-moment[data-compact] .b-moment-sentence { font-size: var(--text-hint); }
+@media (prefers-reduced-motion: no-preference) {
+  .b-moment[open] { animation: b-moment-wipe var(--motion-page) var(--motion-ease); }   /* TASTE-406: as long as its cue */
+}
+@keyframes b-moment-wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+
+.b-moment-hazard { display: block; width: 100%; height: 26px; color: var(--b-moment-fg); }
+.b-moment-hazard:first-child { grid-row: 1; }
+.b-moment-hazard:last-child { grid-row: 4; }
+
+.b-moment-body { grid-row: 2; align-self: center; justify-self: center; display: grid; justify-items: center; gap: var(--space-12);
+  max-width: min(720px, 100%); padding: var(--space-32) clamp(24px, 2.7vw, 48px); box-sizing: border-box; }
+.b-moment .b-moment-steps { color: var(--b-moment-fg); background: none; border: 0; padding: 0; display: inline-flex; align-items: center; gap: var(--space-12); font-size: var(--text-hint); font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums; letter-spacing: .08em; }
+.b-moment-bars { display: inline-flex; gap: var(--space-8); }
+.b-moment-bars i { display: block; width: 34px; height: 8px; background: color-mix(in srgb, var(--b-moment-fg) 24%, transparent); }
+.b-moment-bars i[data-on] { background: var(--b-moment-fg); }
+.b-moment .b-moment-title { margin: 0; font-size: var(--text-moment); line-height: 1.2; font-weight: var(--weight-strong); letter-spacing: -0.04em; }
+.b-moment .b-moment-sentence { margin: 0; max-width: 24em; font-size: var(--text-option); line-height: 1.6; text-wrap: balance; }
+.b-moment-picture { display: flex; align-items: center; justify-content: center; gap: var(--space-24); margin: var(--space-16) 0; }
+.b-moment-picture > svg { width: 96px; height: 96px; stroke-width: 1.5; }
+/* A key as the picture (TASTE-902): the title's size, so it reads from the chair. */
+.b-moment-picture .keycap, .b-moment-picture .keycaps { font-size: var(--text-moment); vertical-align: 0; }
+/* A keyboard key is a word (回车、Esc): the heading's size, or it outgrows the title. */
+.b-moment-picture .keycap:not([data-round]) { font-size: var(--text-heading); }
+/* Keys with what each does under it (the guide's last step). */
+.b-moment-picture figure { display: grid; justify-items: center; gap: var(--space-8); margin: 0; }
+.b-moment-picture figcaption { font-size: var(--text-legend); font-weight: var(--weight-strong); }
+.b-moment-note { grid-row: 3; margin: 0; padding: var(--space-12) var(--space-24); font-size: var(--text-legend); font-weight: var(--weight-strong); }
+
+/* ── The physical confirmation inside a moment: no card, the moment's colours, the dials the biggest thing. ── */
+.b-moment .b-card { position: static; margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: inherit; }   /* static: the fuse below hangs from the moment, not the card (B11) */
+.b-moment .b-card-head { display: grid; grid-template-columns: minmax(0, 1fr); justify-items: center; gap: var(--space-12); padding: 0; border: 0; }   /* one full-width column: the gesture centred (B11) */
+.b-moment .b-card-head h3 { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.b-moment .b-card-body { display: grid; justify-items: center; gap: var(--space-16); padding: 0; }
+.b-moment .b-card-foot { justify-content: center; padding: var(--space-12) 0 0; border: 0; background: none; }
+.b-moment .b-hint, .b-moment .b-notice { color: inherit; background: none; border: 0; }
+.b-moment .b-confirm-sticks { gap: var(--space-48); margin: var(--space-16) 0 var(--space-8); }
+.b-moment .b-confirm-dial > svg { width: 148px; height: 148px; }
+.b-moment .b-confirm-dial > figcaption { color: inherit; font-size: var(--text-legend); font-weight: var(--weight-strong); }
+.b-moment .b-confirm-rim { fill: var(--b-moment-fg); stroke: none; }
+.b-moment .b-confirm-reach { stroke: var(--b-moment-bg); opacity: .4; }
+.b-moment .b-confirm-target { fill: color-mix(in srgb, var(--b-moment-bg) 45%, var(--b-moment-fg)); stroke: var(--b-moment-bg); }
+.b-moment .b-confirm-arrow { stroke: var(--b-moment-bg); }
+.b-moment .b-confirm-dot { fill: var(--b-moment-bg); }
+.b-moment .b-confirm-dial[data-in] .b-confirm-dot { fill: var(--ink); }
+.b-moment .b-confirm-triggers { width: min(360px, 100%); }
+.b-moment .b-confirm-trigger { color: inherit; font-size: var(--text-legend); }
+.b-moment .b-confirm-track, .b-moment .b-confirm-progress, .b-moment .b-confirm-countdown-track { border: 0; border-radius: 0;
+  background: color-mix(in srgb, var(--b-moment-fg) 24%, transparent); }
+.b-moment .b-confirm-band { background: color-mix(in srgb, var(--b-moment-fg) 50%, transparent); }
+.b-moment .b-confirm-fill, .b-moment .b-confirm-trigger[data-in] .b-confirm-fill { border-right-color: var(--b-moment-fg); }
+.b-moment .b-confirm-progress { width: min(360px, 100%); }
+.b-moment .b-confirm-progress > span { background: var(--b-moment-fg); }
+/* The gesture, said once, as the one action: a block in the moment's ink. */
+.b-moment .b-card-head .b-hint { display: inline-flex; align-items: center; height: 40px; padding: 0 var(--space-24);
+  background: var(--b-moment-fg); color: var(--b-moment-bg); font-size: var(--text-hint); font-weight: var(--weight-strong); }
+
+/* The time left is a fuse: a line under the top stripe that burns down; the seconds in words at its right end. */
+.b-moment .b-confirm-countdown { position: absolute; top: 26px; left: 0; right: 0; display: block; color: inherit; font-size: var(--text-legend); }
+.b-moment .b-confirm-countdown > span:first-child { position: absolute; top: var(--space-12); right: clamp(24px, 2.7vw, 48px); font-weight: var(--weight-strong); }
+.b-moment .b-confirm-countdown-track { display: block; height: 6px; background: none; }
+.b-moment .b-confirm-countdown-track > span,
+.b-moment .b-confirm-countdown[data-low] .b-confirm-countdown-track > span { background: var(--b-moment-fg); }
+.b-moment .b-confirm-countdown[data-low] { color: inherit; }
+.b-moment:not([data-tone="danger"]) .b-confirm-countdown { top: 0; }
+/* 取消: the one control, in the moment's ink so it reads on 警. */
+.b-moment .b-card-foot button { color: var(--b-moment-fg); font-weight: var(--weight-strong); }

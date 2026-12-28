@@ -1,0 +1,149 @@
+{
+  "chord-key-before-modifier" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=0 flags=1048576 repeat=0 text=[97]",
+    "key type=11 code=0 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "chord-primary-a-s-d-f" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=0 flags=1048576 repeat=0 text=[97]",
+    "key type=10 code=1 flags=1048576 repeat=0 text=[115]",
+    "key type=10 code=2 flags=1048576 repeat=0 text=[100]",
+    "key type=10 code=3 flags=1048576 repeat=0 text=[102]",
+    "key type=11 code=3 flags=1048576 repeat=0 text=[]",
+    "key type=11 code=2 flags=1048576 repeat=0 text=[]",
+    "key type=11 code=1 flags=1048576 repeat=0 text=[]",
+    "key type=11 code=0 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "chord-primary-shift-digit4" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=56 flags=1179648 repeat=0 text=[]",
+    "key type=10 code=21 flags=1179648 repeat=0 text=[52]",
+    "key type=11 code=21 flags=1179648 repeat=0 text=[]",
+    "key type=12 code=56 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "confirm-return" : [
+    "key type=10 code=36 flags=0 repeat=0 text=[13]",
+    "key type=11 code=36 flags=0 repeat=0 text=[]"
+  ],
+  "hold-fn-then-flush" : [
+    "key type=12 code=63 flags=8388608 repeat=0 text=[]",
+    "key type=12 code=63 flags=0 repeat=0 text=[]"
+  ],
+  "hold-modifier" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "hold-modifier-with-tap-inside" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=0 flags=0 repeat=0 text=[97]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "hold-ordinary-key" : [
+    "key type=10 code=0 flags=0 repeat=0 text=[97]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]"
+  ],
+  "pointer-double-click" : [
+    "mouse type=1 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=2 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=1 button=0 clicks=2 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=2 button=0 clicks=2 dx=0 dy=0 at=631.53515625,660.1953125"
+  ],
+  "pointer-drag" : [
+    "mouse type=1 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=6 button=0 clicks=1 dx=5 dy=6 at=636.53515625,666.1953125",
+    "mouse type=2 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125"
+  ],
+  "pointer-left-click" : [
+    "mouse type=1 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=2 button=0 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125"
+  ],
+  "pointer-middle-click" : [
+    "mouse type=25 button=2 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=26 button=2 clicks=0 dx=0 dy=0 at=631.53515625,660.1953125"
+  ],
+  "pointer-move" : [
+    "mouse type=5 button=0 clicks=0 dx=3 dy=-5 at=634.93515625,655.5953125"
+  ],
+  "pointer-right-click" : [
+    "mouse type=3 button=1 clicks=1 dx=0 dy=0 at=631.53515625,660.1953125",
+    "mouse type=4 button=1 clicks=0 dx=0 dy=0 at=631.53515625,660.1953125"
+  ],
+  "pointer-scroll" : [
+    "scroll continuous=1 point1=12 point2=-3 line1=1 line2=-1 phase=0 momentum=0"
+  ],
+  "shortcut-interrupt" : [
+    "key type=12 code=59 flags=262144 repeat=0 text=[]",
+    "key type=10 code=8 flags=262144 repeat=0 text=[99]",
+    "key type=11 code=8 flags=262144 repeat=0 text=[]",
+    "key type=12 code=59 flags=0 repeat=0 text=[]"
+  ],
+  "shortcut-paste" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=9 flags=1048576 repeat=0 text=[118]",
+    "key type=11 code=9 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "shortcut-redo" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=56 flags=1179648 repeat=0 text=[]",
+    "key type=10 code=6 flags=1179648 repeat=0 text=[122]",
+    "key type=11 code=6 flags=1179648 repeat=0 text=[]",
+    "key type=12 code=56 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "switch-begin-cancel" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=48 flags=1048576 repeat=0 text=[9]",
+    "key type=11 code=48 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=53 flags=1048576 repeat=0 text=[27]",
+    "key type=11 code=53 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "switch-begin-left-right-confirm" : [
+    "key type=12 code=55 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=48 flags=1048576 repeat=0 text=[9]",
+    "key type=11 code=48 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=48 flags=1179648 repeat=0 text=[9]",
+    "key type=11 code=48 flags=1048576 repeat=0 text=[]",
+    "key type=10 code=48 flags=1048576 repeat=0 text=[9]",
+    "key type=11 code=48 flags=1048576 repeat=0 text=[]",
+    "key type=12 code=55 flags=0 repeat=0 text=[]"
+  ],
+  "symbol-at" : [
+    "key type=10 code=0 flags=0 repeat=0 text=[32, 64]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]"
+  ],
+  "symbol-slash" : [
+    "key type=10 code=0 flags=0 repeat=0 text=[32, 47]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]"
+  ],
+  "tap-primary-tab" : [
+    "key type=10 code=48 flags=1048576 repeat=0 text=[9]",
+    "key type=11 code=48 flags=0 repeat=0 text=[]"
+  ],
+  "tap-return" : [
+    "key type=10 code=36 flags=0 repeat=0 text=[13]",
+    "key type=11 code=36 flags=0 repeat=0 text=[]"
+  ],
+  "tap-shift-return" : [
+    "key type=10 code=36 flags=131072 repeat=0 text=[13]",
+    "key type=11 code=36 flags=0 repeat=0 text=[]"
+  ],
+  "text-45-units-with-pairs" : [
+    "key type=10 code=0 flags=0 repeat=0 text=[97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97, 97]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]",
+    "key type=10 code=0 flags=0 repeat=0 text=[55357, 56832, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98, 98]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]",
+    "key type=10 code=0 flags=0 repeat=0 text=[98, 98, 98, 98, 98, 98]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]"
+  ],
+  "text-short" : [
+    "key type=10 code=0 flags=0 repeat=0 text=[104, 101, 108, 108, 111]",
+    "key type=11 code=0 flags=0 repeat=0 text=[]"
+  ]
+}

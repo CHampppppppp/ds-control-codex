@@ -1,0 +1,45 @@
+/* REC-LEVEL: the level / waveform / timeline block (soundStrip.tsx). FIX-1208: Voice Memos — a red line is "now",
+   the strip has no ground of its own and shows the surface it sits on. */
+.b-sound { display: flex; align-items: center; gap: var(--space-12); min-width: 0; }
+.b-sound-wave { position: relative; flex: 1 1 auto; min-width: 0; height: 44px; }
+.b-sound[data-size="line"]:not([data-live]) .b-sound-wave { cursor: ew-resize; touch-action: none; }
+.b-sound-wave canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.b-sound-seek { position: absolute; inset: 0; width: 100%; height: 100%; margin: 0; cursor: ew-resize; }
+.b-sound-clock { flex: none; min-width: 5ch; color: var(--ink-2); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* live: the head row (dot, heading, clock), then the running bars under their ruler. */
+.b-sound[data-live] { display: grid; gap: var(--space-4); }
+.b-sound[data-live] .b-sound-wave { height: 64px; }
+.b-sound-head { display: flex; align-items: center; gap: var(--space-8); min-width: 0; }
+.b-sound-dot { flex: none; width: 10px; height: 10px; border-radius: 50%; background: var(--alert); }
+.b-sound-heading { min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; font-weight: var(--weight-strong); }
+.b-sound-head .b-sound-clock { margin-left: auto; font-size: var(--text-option); font-weight: var(--weight-strong); color: inherit; }
+
+/* tone acid: on a piece of 光 (随手记's panel while it records); the dot keeps 警. */
+.b-sound[data-tone="acid"] { padding: var(--space-12) var(--space-16) var(--space-8); background: var(--acid); color: var(--on-acid); }
+
+/* track: the block fills its editor's box; the editor lays its own layers over it. */
+.b-sound[data-size="track"] { position: absolute; inset: 0; display: block; }
+.b-sound[data-size="track"] .b-sound-wave { position: absolute; inset: 0; height: auto; overflow: visible; }
+.b-sound-playhead { position: absolute; top: 0; bottom: 0; z-index: 3; width: 2px; transform: translateX(-50%); background: var(--alert); pointer-events: none; }
+.b-sound-playhead::before, .b-sound-playhead::after { content: ''; position: absolute; left: -3.5px; width: 9px; height: 9px; border-radius: 50%; background: var(--alert); }
+.b-sound-playhead::before { top: -2px; }
+.b-sound-playhead::after { bottom: -2px; }
+
+.b-sound-ruler { position: relative; height: 30px; background: var(--inset); border-bottom: 1px solid var(--border); cursor: pointer; overflow: hidden; }
+.b-sound-ruler > span { position: absolute; top: 0; padding: var(--space-4) 0 0 var(--space-4); height: 30px; border-left: 1px solid var(--border); font-size: var(--text-group); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+
+/* F-27：末端的刻度靠左写，字不出音轨。 */
+.b-sound-ruler > span[data-end] { padding: var(--space-4) var(--space-4) 0 0; border-left: 0; border-right: 1px solid var(--border); transform: translateX(-100%); }
+
+/* MP-01 (design.md §3.16.1) · kept: the live card stays once the recording is over, as it was (data-live="kept" takes the
+   live rules above); a play button stands where the dot was. The seek box is for the keys and the controller only: the
+   pointer seeks by where the bars are drawn (soundStrip.tsx). */
+.b-sound[data-live="kept"] .b-sound-seek { pointer-events: none; }
+.b-sound[data-live="kept"] .b-sound-wave { cursor: ew-resize; }
+/* In a row of its page's own controls (the notes tab's player): the clock stands beside the bars, not above them. */
+.b-sound[data-beside] { display: flex; }
+.b-sound[data-beside]:not([data-tone]) .b-sound-wave { height: 76px; }
+/* On a piece of 光 its button and clock wear 光's words whatever surface lies under the card (the workshop's slab). */
+.b-sound[data-tone="acid"] :is(.b-sound-play, .b-sound-clock) { color: var(--on-acid); }
+.b-sound-play { flex: none; margin: calc(-1 * var(--space-8)) 0; }

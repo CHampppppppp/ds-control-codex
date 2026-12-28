@@ -1,0 +1,82 @@
+{
+  "github.prompt.text": {
+    "max": 567,
+    "why": "A whole prompt the user pastes to their Agent, not a line read in the interface; the web page and the README use the same words."
+  },
+  "github.gitlab.prompt.text": {
+    "max": 233,
+    "why": "A whole prompt, as above, for a repository on GitLab."
+  },
+  "github.about.text": {
+    "max": 70,
+    "why": "For someone who has never heard of GitHub: what it is and what it does for them; shown only when they file an issue without it."
+  },
+  "guide.prompt.text": {
+    "max": 406,
+    "why": "The whole prompt the user pastes to their own Agent, not a line read in the interface; without any one rule the Agent may ask for commands or download elsewhere."
+  },
+  "cli.alarm.rule.hint": {
+    "max": 57,
+    "why": "四种提醒规则的完整写法（和中文那条一样），命令的写法不能缩；拆开会让 Agent 少看到一种。"
+  },
+  "cli.action.forms.hint": {
+    "max": 44,
+    "why": "六种动作写法的一览（和中文那条一样），跟在绑定写错的报错后面；少列一种就猜不出正确写法。"
+  },
+  "cli.pick.actNext.web.hint": {
+    "max": 44,
+    "why": "网页元素能做的五种操作和滚动的完整命令；中文那条只写 id 或 scroll，英文这条是 Agent 照着打的命令，选项不能省。"
+  },
+  "cli.memo.tidy.effort.hint": {
+    "max": 43,
+    "why": "Agent 照着打的命令，dsctl 的测试按整句检查（CLIMemoTidyTests）；命令本身不能缩。"
+  },
+  "cli.memo.tidy.model.hint": {
+    "max": 41,
+    "why": "整理失败时给 Agent 的固定说法，dsctl 的测试按整句检查（CLIMemoTidyTests）。"
+  },
+  "app.triggerAudition.intro.status": {
+    "max": 46,
+    "why": "Same as the Chinese reason: ds-pad --trigger-audition is a developer terminal tool; this line says what to quit first and that it leaves the desktop, lights and safety alone. English now carries all of it (LOCALE-TIDY)."
+  },
+  "app.triggerAudition.controls.status": {
+    "max": 64,
+    "why": "Same as the Chinese reason: the terminal tool's key list plus the manual-check note, printed once. English now matches the Chinese (LOCALE-TIDY)."
+  },
+  "cli.padKeyboard.keys.hint": {
+    "max": 56,
+    "why": "KBD-SHIFT / KBD-MORE：手柄在悬浮键盘上每个键做什么的完整一览（和中文那条一样），Agent 照着说给人听；加了 Create 表情页、Options 中英以后少列一个就漏一个键。"
+  },
+  "app.installer.damaged.text": {
+    "max": 47,
+    "why": "What to do, and that nothing was changed."
+  },
+  "app.installer.failed.text": {
+    "max": 48,
+    "why": "The only way on when the cause is unknown: names the log and its place."
+  },
+  "app.installer.filesHeld.text": {
+    "max": 51,
+    "why": "What to do, and that nothing was changed."
+  },
+  "app.installer.folderTaken.text": {
+    "max": 54,
+    "why": "Says their files were left alone, and where the folder is."
+  },
+  "app.installer.noDriver.text": {
+    "max": 73,
+    "why": "What is missing, that the rest works, and where to add it later."
+  },
+  "app.installer.restart.text": {
+    "max": 50,
+    "why": "The button restarts at once, so it says to save first, and that DS Control opens by itself."
+  },
+  "app.installer.restart.title": {
+    "max": 19,
+    "why": "Installed, and one restart to go: half of it would mislead."
+  },
+  "app.installer.stillRunning.text": {
+    "max": 54,
+    "why": "How to quit it, and that nothing was changed."
+  }
+}

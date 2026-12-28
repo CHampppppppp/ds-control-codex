@@ -1,0 +1,114 @@
+/* TASTE-201: the showcase page. Only variables from ui/src/theme/scale.css and the theme on the root. */
+/* styles.css pins html, body and #root to the window on the dark canvas; the showcase is a long page on 底. */
+html, body, #root { height: auto; min-height: 100%; overflow: visible; background: var(--paper); color: var(--ink); color-scheme: light; }
+:root[data-tone="dark"], :root[data-tone="dark"] body { color-scheme: dark; }
+#root { padding-bottom: var(--space-48); }
+
+.sc-bar { position: sticky; top: 0; z-index: 10; display: flex; align-items: center; gap: var(--space-16); padding: var(--space-12) var(--space-24);
+  background: var(--canvas); color: var(--text); font-size: var(--text-hint); }
+
+.sc-page { display: grid; gap: var(--space-32); padding: var(--space-32) var(--space-24); }
+.sc-page h1 { margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); }
+
+.sc-palette { display: flex; flex-wrap: wrap; }
+.sc-palette span { display: grid; place-items: center; min-width: 120px; height: var(--spacing-option); padding: 0 var(--space-16); font-size: var(--text-option); }
+
+.sc-entry { display: grid; gap: var(--space-12); }
+.sc-entry h2 { display: flex; align-items: baseline; gap: var(--space-12); margin: 0; font-size: var(--text-option); font-weight: var(--weight-strong); }
+.sc-entry h2 small { color: var(--ink-2); font-size: var(--text-group); font-weight: var(--weight-regular); }
+
+.sc-states { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: var(--space-16); }
+.sc-cell { display: grid; align-content: start; gap: var(--space-8); min-width: 0; margin: 0; }
+.sc-cell figcaption { color: var(--ink-2); font-size: var(--text-group); }
+.sc-cell > div { min-width: 0; }
+
+/* Blocks not yet redrawn for TASTE sit on the old dark surface they were made for. */
+.sc-entry[data-legacy] .sc-states { padding: var(--space-16); background: var(--canvas); color: var(--text); }
+.sc-entry[data-legacy] .sc-cell figcaption { color: var(--quiet); }
+.sc-frame { height: 160px; overflow: hidden; }
+
+/* TASTE-202: the slab on a page frame of the mock's size. */
+.sc-slab { display: grid; gap: var(--space-12); }
+.sc-fit { position: relative; overflow: hidden; }
+.sc-slab-page { position: relative; transform-origin: 0 0; outline: 1px solid var(--rule); }
+.sc-slab-marks { position: absolute; inset: 0; overflow: visible; pointer-events: none; }
+.sc-slab-marks line { stroke: var(--ink); stroke-width: 1; stroke-dasharray: 4 4; }
+.sc-slab-marks .sc-slab-pivot { stroke: var(--acid); }
+
+/* TASTE-203: slices and the focus on plain pieces. */
+.sc-slices { display: grid; gap: var(--space-12); }
+.sc-footers { display: grid; gap: var(--space-12); }
+.sc-moments { display: grid; gap: var(--space-24); }
+.sc-stage-on-slab { position: absolute; top: 96px; left: 730px; width: 400px; }
+.sc-stage-curve { display: block; width: 100%; height: 140px; fill: none; stroke: var(--on-slab); stroke-width: 3; }
+.sc-stage-centred { position: absolute; top: 72px; left: 0; right: 0; }
+.sc-stage-scene { border: 1px dashed var(--rule); }
+.sc-context-rows { position: absolute; top: 96px; left: 48px; width: 560px; }
+.sc-context-rows { position: absolute; inset: 0; padding: 96px 0 0 48px; }
+.sc-slice-row { display: flex; gap: var(--space-8); }
+.sc-slice-row .b-slice { height: 100%; font-size: var(--text-option); }
+.sc-focus-row { height: var(--spacing-option); }
+.sc-piece { height: 100%; padding: 0 var(--space-24); border: 0; background: transparent; color: var(--ink); font: inherit; font-size: var(--text-option); cursor: pointer; }
+
+/* TASTE-806: the level-and-timeline strip. */
+.sc-levels { display: grid; gap: var(--space-24); }
+.sc-level-group { display: grid; grid-template-columns: repeat(auto-fill, minmax(420px, 1fr)); gap: var(--space-16) var(--space-24); }
+.sc-level-group h3 { grid-column: 1 / -1; margin: 0; font-size: var(--text-hint); font-weight: var(--weight-strong); }
+.sc-level-bar { display: grid; gap: var(--space-12); padding: var(--space-16) var(--space-24); background: var(--bar); color: var(--on-bar); }
+.sc-level-bar figcaption { color: var(--on-bar-2); font-size: var(--text-group); }
+/* TASTE-210：键位标签陈列里代替手柄的方框。 */
+.sc-labels-figure { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.sc-labels-figure rect { fill: none; stroke: var(--on-slab); stroke-width: 2; stroke-dasharray: 6 6; }
+/* FILTER: 滤镜台 — the controller in the middle of the slab. */
+.sc-filter-stage { position: absolute; top: 60px; left: 50%; width: 640px; height: 400px; transform: translateX(-50%); }
+.sc-filter-stage > .controller-scene-shell { position: absolute; inset: 0; }
+.sc-popover-row { display: flex; justify-content: space-between; gap: var(--space-32); align-items: flex-end; min-height: 240px; padding: var(--space-16); }
+/* R3-04 · 片：板上、底栏的颜色上、底上各一组；抽屉另开。 */
+.sc-sheet-on-slab { position: absolute; top: 48px; left: 820px; width: 340px; }
+.sc-sheet-stack { display: grid; gap: var(--space-16); }
+.sc-sheet-row { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+.sc-sheet-row h3 { margin: 0 0 var(--space-12); font-size: var(--text-option); }
+.sc-sheet-bar { padding: var(--space-16) var(--space-24) var(--space-24); background: var(--bar); color: var(--on-bar); }
+.sc-sheet-ground { padding: var(--space-16) var(--space-24) var(--space-24); }
+.sc-sheet-curve { display: block; width: 100%; height: 120px; }
+.sc-sheet-curve polygon { fill: color-mix(in srgb, var(--slab) 35%, transparent); }
+.sc-sheet-curve polyline { fill: none; stroke: var(--ink); stroke-width: 2.5; vector-effect: non-scaling-stroke; }
+/* R3-06 · 控件的颜色：底、板、底栏三种面上各一列。 */
+.sc-ctl { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.sc-ctl-col { display: grid; gap: var(--space-16); align-content: start; padding: var(--space-16) var(--space-24) var(--space-24); }
+.sc-ctl-col h3 { margin: 0; font-size: var(--text-option); }
+.sc-ctl-col[data-surface="slab"] { background: var(--slab-base); }
+.sc-ctl-col[data-surface="bar"] { background: var(--bar); color: var(--on-bar);
+  --paper: var(--bar); --ink: var(--on-bar); --ink-2: var(--on-bar-2); --rule: color-mix(in srgb, var(--on-bar) 18%, var(--bar)); }
+.sc-ctl-line { display: flex; gap: var(--space-24); align-items: center; }
+.sc-ctl-focus { display: inline-flex; padding: var(--space-8) var(--space-16); }
+.sc-ctl-chart { display: block; width: 100%; height: 80px; }
+/* R3-05 · 动作排：两块会滚的区域，底上和板上。 */
+.sc-actions { display: grid; grid-template-columns: 1fr 1fr; gap: var(--space-24); }
+.sc-actions-box { height: 320px; overflow: auto; padding: 0 var(--space-16); }
+.sc-actions-box[data-surface="slab"] { background: var(--slab-base); }
+
+/* R3-02: theme scopes (scopeDemo.tsx). A 晴空 window with a 光网 area and an 酸雨 area in it; each paints its own 底. */
+.sc-scope-demo { display: grid; gap: var(--space-16); }
+.sc-scope-window { position: relative; overflow: hidden; padding: var(--space-24); outline: 1px solid var(--rule); }
+.sc-scope-grid { position: relative; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: var(--space-24); align-items: start; }
+.sc-scope-area { position: relative; overflow: hidden; padding: var(--space-24); }
+.sc-scope-controls { position: relative; display: grid; gap: var(--space-12); align-content: start; min-width: 0; }
+.sc-scope-controls h3 { margin: 0; font-size: var(--text-option); }
+
+/* R3-07 样张 */
+.sc-sample-demo { display: grid; gap: var(--space-16); }
+.sc-sample-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(600px, 600px)); gap: var(--space-32) var(--space-24); }
+.sc-sample-cell { display: grid; gap: var(--space-8); }
+
+/* ST-01 · 页面原型（prototypesDemo.tsx）。页面区像 App 的一样：内容最宽 1440、两边各 16（shell.css 的 .pad-page）。 */
+.sc-proto { display: grid; gap: var(--space-8); margin: 0; }
+.sc-proto figcaption { font-size: var(--text-legend); color: var(--ink-2); }
+.sc-proto-page { overflow: hidden; }
+.sc-proto-content { position: relative; box-sizing: border-box; width: 100%; max-width: 1440px; margin-inline: auto; padding-inline: var(--space-16); }
+.sc-proto-figure { position: absolute; left: 50%; top: 40%; width: 240px; height: 160px; translate: -50% -50%; border: 2px solid var(--on-slab); }
+.sc-proto-canvas { min-height: 100%; }
+.sc-proto-bare { position: fixed; inset: 0; z-index: 2147483000; display: grid; grid-template-rows: 76px minmax(0, 1fr) 48px; background: var(--paper); }
+.sc-proto-bar { background: var(--paper); border-bottom: 1px solid var(--rule); }
+.sc-proto-bar[data-bottom] { background: var(--bar); border: 0; }
+.sc-proto-area { position: relative; min-height: 0; overflow: hidden; }

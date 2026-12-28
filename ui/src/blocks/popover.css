@@ -1,0 +1,59 @@
+/* R3-09 · 浮层：形按内容定，不窄于 320px，页面不给宽度（design.md §3.13 E）。 */
+/* 浮层是一张片（§3.13 B，sheet.css）：不管题头站在板上还是底上，里面都是页面自己的底和字（data-surface="sheet"）。 */
+
+.b-popover { position: relative; color: var(--ink-2); font-size: var(--text-legend); }
+.b-popover-head { display: flex; width: fit-content; align-items: center; gap: var(--space-8); padding: var(--space-8); list-style: none; cursor: pointer; }
+.b-popover-head::-webkit-details-marker { display: none; }
+.b-popover-head:hover { color: var(--ink); }
+.b-popover-head > svg { flex: none; transition: transform var(--motion-fast, 120ms) var(--ease-out, ease-out); }
+/* 题头写着一个长的值时折行，不出界；箭头不被挤小。 */
+.b-popover-head { max-width: 100%; overflow-wrap: anywhere; }
+.b-popover[open] > .b-popover-head > svg { transform: rotate(180deg); }
+/* 往上弹开，不把页面撑出窗口。盖在页面上的一层：--cast-3 的影子，直角。 */
+.b-popover-panel { position: absolute; z-index: 30; bottom: calc(100% + var(--space-8)); left: 50%; transform: translate(calc(-50% + var(--b-pop-shift, 0px)), var(--b-pop-drop, 0px));
+  animation: b-pop-in var(--motion-page) var(--motion-ease) both;
+  box-sizing: border-box; width: max-content; min-width: min(320px, var(--b-pop-room, 320px)); max-width: min(480px, calc(100vw - 2 * var(--space-16)));
+  padding: var(--space-8) var(--space-16); border-radius: 0; background: var(--paper); box-shadow: var(--cast-3); }
+/* 「Rows」是一个宽度容器（container-type），按内容量宽的盒子量它时它是 0 宽：浮层里的 Rows 不当容器，宽度跟着内容走。
+   这就是手柄外观被压成一条 32px 竖条的原因。 */
+.b-popover-panel .b-rows { container-type: normal; }
+
+/* 升起来：从下沿往上露出来（只动 clip-path 和透明度，不动位置，量位置时不受影响）。时长和抽屉一样，音圈也用抽屉的。 */
+@keyframes b-pop-in { from { clip-path: inset(100% -64px -64px -64px); opacity: 0; } to { clip-path: inset(-64px); opacity: 1; } }
+/* 横着的片：一排选项，一行高，横着走，放不下就横向滚，不折行。盖在题头所在的那一排上（下沿对齐那一排，
+   不低于页面区的下沿），居中在那一排上（题头自己不定位，片按那一排量）。
+   形和卡片一样是直角的一块（§3.17 第六问），浮着的一层影子。 */
+.b-popover[data-across] { position: static; }
+.b-popover[data-across] > .b-popover-panel {
+  bottom: calc(100% + var(--space-4)); isolation: isolate; display: flex; align-items: center; gap: var(--space-16);
+  max-width: calc(100vw - 2 * var(--space-16)); padding: var(--space-12) var(--space-16); overflow-x: auto; overscroll-behavior-x: contain;
+  white-space: nowrap; scrollbar-width: none; background: var(--paper); box-shadow: var(--cast-3); }
+.b-popover[data-across] > .b-popover-panel > * { flex: none; }
+/* 两组之间一道竖的分隔线（片里的线色）。 */
+.b-popover[data-across] > .b-popover-panel > * + *, .b-popover-row > * + * { position: relative; }
+.b-popover-row > * { flex: none; }
+.b-popover[data-across]:not([data-rows]) > .b-popover-panel > * + *::before, .b-popover-row > * + *::before { content: ""; position: absolute; left: calc(-1 * var(--space-8)); top: 8px; bottom: 8px; width: 1px; background: var(--rule); }
+/* 横片里的一组「字 + 控件」（Inline）和色块一样站：控件在上，名字在下，一样高。 */
+.b-popover[data-across] > .b-popover-panel > .b-inline, .b-popover-row > .b-inline { flex-direction: column-reverse; justify-content: center; gap: var(--space-4); height: 64px; padding: 0 var(--space-8);
+  color: var(--ink-2); font-size: var(--text-legend); line-height: 14px; }
+/* 几排（§3.13 E 的外观：主题一排、机身颜色一排）：一排在另一排上面，各一行高，各自横着滚；排和排之间一道横线。 */
+.b-popover[data-rows] > .b-popover-panel { flex-direction: column; align-items: stretch; gap: var(--space-8); overflow-x: visible; }
+.b-popover-row { display: flex; align-items: center; gap: var(--space-16); min-width: 0; max-width: 100%; overflow-x: auto; overscroll-behavior-x: contain; scrollbar-width: none; }
+.b-popover-row::-webkit-scrollbar { display: none; }
+.b-popover-row + .b-popover-row { padding-top: var(--space-8); box-shadow: inset 0 1px 0 var(--rule); }
+/* FIX-1207：横片开在它的题头旁边（上面；题头在窗口上半时在下面），不落到那一排上。 */
+.b-popover[data-across][data-beside] { position: relative; }
+.b-popover[data-beside][data-below] > .b-popover-panel { bottom: auto; top: calc(100% + var(--space-4)); }
+/* 开在窄的侧栏里（within）：左右的空收小，还放不下就折行，不切掉最后一个。 */
+.b-popover[data-across][data-within] > .b-popover-panel { padding-inline: var(--space-8); }
+.b-popover[data-across][data-within] > .b-popover-panel > .b-swatches { flex: 0 1 auto; flex-wrap: wrap; }
+
+/* 客场小窗的题头（AIDA）：左上角一块板色，右边沿按主题的斜度切；浮层挂在它下面靠左，圆角。 */
+.b-popover[data-hang] { position: static; }
+.b-popover[data-hang] > .b-popover-head { --b-hang-h: 44px; box-sizing: border-box; max-width: 78%; height: var(--b-hang-h); padding: 0 var(--space-32) 0 var(--space-16); background: var(--slab); color: var(--on-slab); font-weight: var(--weight-strong);
+  clip-path: polygon(0 0, 100% 0, calc(100% - var(--b-hang-h) * max(var(--lean-r, 0), -1 * var(--lean-r, 0))) 100%, 0 100%); }
+/* 正在写名字：框就是题头自己，字的大小、颜色、位置都不变；光标是唯一的焦点，用字的颜色。 */
+.b-popover[data-hang] > .b-popover-head[data-pad-frame] { width: 78%; cursor: text; }
+.b-popover-head[data-pad-frame] > .b-field { flex: 1; min-width: 0; }
+.b-popover-head[data-pad-frame] > .b-field > .ui-input:is(:enabled, [data-editing]) { width: 100%; padding: 0; border-color: transparent; color: inherit; font-size: inherit; caret-color: currentColor; }
+.b-popover[data-hang] > .b-popover-panel { top: calc(100% + var(--space-8)); bottom: auto; left: var(--space-8); transform: none; width: 270px; min-width: 0; max-height: 300px; padding: var(--space-4); overflow: auto; border-radius: var(--round-hud); }

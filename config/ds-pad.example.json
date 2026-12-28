@@ -1,0 +1,134 @@
+{
+  "schemaVersion": 1,
+  "slashText": " /",
+  "atText": " @",
+  "base": {
+    "cross": "mouse_left",
+    "circle": "mouse_right",
+    "square": "shift_return",
+    "triangle": "backspace",
+    "create": "shift_tab",
+    "options": "tab",
+    "optionsHold": "escape",
+    "l1": "cmd_grave",
+    "r1": "cmd_tab",
+    "l3": "mouse_middle",
+    "touchpad": "space",
+    "touchpadHold": "dictation",
+    "up": "arrow_up",
+    "down": "arrow_down",
+    "left": "arrow_left",
+    "right": "arrow_right"
+  },
+  "macro": {
+    "cross": "paste",
+    "circle": "cut",
+    "square": "copy",
+    "triangle": "handoff",
+    "create": "selectAll",
+    "options": "save",
+    "l3": "none",
+    "up": "interrupt",
+    "down": "none",
+    "left": "undo",
+    "right": "redo",
+    "r1": "slash",
+    "r2": "at",
+    "r3": "reset",
+    "rightStickUp": "zoomIn",
+    "rightStickDown": "zoomOut"
+  },
+  "macros": {
+    "cmd_grave": {
+      "keyCodes": [
+        55,
+        50
+      ]
+    },
+    "paste": {
+      "keyCodes": [
+        55,
+        9
+      ]
+    },
+    "copy": {
+      "keyCodes": [
+        55,
+        8
+      ]
+    },
+    "cut": {
+      "keyCodes": [
+        55,
+        7
+      ]
+    },
+    "undo": {
+      "keyCodes": [
+        55,
+        6
+      ]
+    },
+    "selectAll": {
+      "keyCodes": [
+        55,
+        0
+      ]
+    },
+    "redo": {
+      "keyCodes": [
+        55,
+        56,
+        6
+      ]
+    },
+    "save": {
+      "keyCodes": [
+        55,
+        1
+      ]
+    },
+    "interrupt": {
+      "keyCodes": [
+        59,
+        8
+      ]
+    },
+    "zoomIn": {
+      "keyCodes": [
+        55,
+        24
+      ]
+    },
+    "zoomOut": {
+      "keyCodes": [
+        55,
+        27
+      ]
+    },
+    "reset": {
+      "keyCodes": [
+        55,
+        29
+      ]
+    }
+  },
+  "parameters": {
+    "optionsHoldThreshold": 0.4,
+    "touchpadHoldThreshold": 0.3,
+    "cursorSpeed": 1600,
+    "scrollSpeed": 1400,
+    "invertScroll": false,
+    "cursorDeadzone": 0.1,
+    "scrollDeadzone": 0.12,
+    "slowReduction": 0.8,
+    "fastIncrease": 1.5,
+    "zoomDeadzone": 0.35,
+    "zoomInterval": 0.2,
+    "repeatDelay": 0.4,
+    "repeatInterval": 0.05,
+    "touchpadSensitivity": 0.35,
+    "touchpadDeadzone": 1,
+    "touchpadAcceleration": 0
+  }
+}

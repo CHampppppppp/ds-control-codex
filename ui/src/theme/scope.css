@@ -1,0 +1,74 @@
+/* R3-02 · 主题作用域（design.md §3.13 D）。一个元素可以带着一整套主题：applyTheme(theme, element) 把派生色写到它身上，
+   并标上 data-theme-scope、data-tex、data-tone、data-alert。窗口的根也是一个作用域。
+
+   质感和「警靠近光」只走变量，不走「祖先上有某个属性」的选择器：变量从最近的作用域继承下来，所以外面的质感漏不进里面。
+   这里把每个作用域上的标记翻成变量；积木的样式只读变量。
+
+   两种变量：
+   - 质感的值（--tex-*）：在作用域上算好。里面只引用 --acid、--slab、--slot-line、--lift-*、--focus-outline，
+     这几样没有哪个面（卡片、抽屉、警告）会改，所以在作用域上算和在元素上算是同一个值。
+   - 开关（--in-near / --out-near）：值是 initial 或一个空格（「空格开关」）。
+     `var(--in-near, A)` 只在警靠近光时得 A，别处什么也不是；两头都要就写 `var(--in-near, A) var(--out-near, B)`。
+     A、B 在元素自己身上取值，所以抽屉、警告这种改了 --ink 的面里也对。
+     只在一处用的值（「这时才有，别时没有」）走开关；单独一个 var() 什么也不是时，这条声明等于没写值（unset）。 */
+
+/* 平涂，也是没有作用域标记时的默认。 */
+:root, [data-theme-scope] {
+  --tex-scan: none;                        /* 全息板上的扫描线 */
+  --tex-scan-face: none;                   /* 同一套扫描线，给板上垫的底（动作排）铺的那一层 */
+  --tex-line-w: 0;                         /* 板边线宽 */
+  --tex-line-a: 1;                         /* 板边线的不透明度 */
+  --tex-slab-filter: var(--lift-2);        /* 板：平涂投影，辉光发光 */
+  --tex-focus-filter: var(--focus-outline);/* 输入框焦点外面那一层的描边和光晕 */
+  --tex-frame-filter: none;                /* 高过一行的焦点（只描一圈）的光晕 */
+  --tex-card-rim: none;                    /* 全息卡片顶上一道亮边 */
+  --tex-pointer-glow: none;                /* 指向线的光晕 */
+  --tex-arc-glow: none;                    /* 轮上选中弧的光晕 */
+  --tex-glass: 0;                          /* 1：板是玻璃（全息、辉光），水滴改用实心的混色 */
+  --tex-droplet-halo: none;                /* 水滴的光晕 */
+  --in-near: ;
+  --out-near: initial;
+  --in-glow: ;                             /* 开关：辉光时才有（同 --in-near 的写法） */
+  --out-glow: initial;
+  --in-dark: ;                             /* 开关：暗色主题时才有 */
+  --out-dark: initial;
+}
+[data-theme-scope][data-tex="holo"] {
+  --tex-scan: inline;
+  /* 和 blocks.css 的 .b-slab-scan 一样：每 4px 一条 1px 的板色，20%。 */
+  --tex-scan-face: repeating-linear-gradient(color-mix(in srgb, var(--slab) 20%, transparent) 0 1px, transparent 1px 4px);
+  --tex-line-w: 1;
+  --tex-line-a: .8;
+  --tex-slab-filter: none;
+  --tex-focus-filter: var(--focus-outline) drop-shadow(0 0 10px color-mix(in srgb, var(--acid) 45%, transparent));
+  --tex-frame-filter: var(--tex-focus-filter);
+  --tex-card-rim: inset 0 1px 0 color-mix(in srgb, var(--slab) 60%, transparent);
+  --tex-glass: 1;
+  --tex-droplet-halo: drop-shadow(0 0 2px var(--slot-line)) drop-shadow(0 0 6px var(--slot-line));
+}
+[data-theme-scope][data-tex="glow"] {
+  --tex-line-w: 2;
+  --tex-slab-filter: drop-shadow(0 0 6px var(--slab)) drop-shadow(0 0 22px color-mix(in srgb, var(--slab) 70%, transparent));
+  --tex-focus-filter: var(--focus-outline) drop-shadow(0 0 6px var(--acid)) drop-shadow(0 0 20px color-mix(in srgb, var(--acid) 65%, transparent));
+  --tex-frame-filter: var(--tex-focus-filter);
+  --tex-pointer-glow: drop-shadow(0 0 5px var(--acid)) drop-shadow(0 0 14px var(--acid));
+  --tex-arc-glow: drop-shadow(0 0 6px var(--acid));
+  --tex-glass: 1;
+  --tex-droplet-halo: drop-shadow(0 0 2px var(--slot-line)) drop-shadow(0 0 6px var(--slot-line));
+}
+[data-theme-scope][data-alert="near"] { --in-near: initial; --out-near: ; }
+[data-theme-scope][data-tex="glow"] { --in-glow: initial; --out-glow: ; }
+[data-theme-scope][data-tone="dark"] { --in-dark: initial; --out-dark: ; }
+
+/* 窗口里的作用域自己铺底、自己的字色（窗口的根由 styles.css 的 html, body 铺）。 */
+[data-theme-scope]:not(:root) { background: var(--canvas); color: var(--text); }
+
+/* 浏览器自己画的表单控件跟着作用域的明暗走。 */
+[data-theme-scope][data-tone="light"] { color-scheme: light; }
+[data-theme-scope][data-tone="dark"] { color-scheme: dark; }
+
+/* ST-16F F-18 / F-23 · 警示色写成字和图标时，按它站的面取够对比的那一档（model.ts alertInk / alertSlab / alertBar）；
+   做底的地方（红按钮、计数）仍是 --alert 配 --on-alert。变量往下继承，所以板上的一张片里又回到纸上的那一档。 */
+:root, [data-theme-scope], [data-surface="sheet"], [data-surface="paper"] { --alert-text: var(--alert-ink); }
+[data-surface="slab"] { --alert-text: var(--alert-slab); }
+[data-surface="bar"], [data-surface="drawer"], .b-drawer-panel { --alert-text: var(--alert-bar); }

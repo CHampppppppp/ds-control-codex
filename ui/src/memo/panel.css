@@ -1,0 +1,62 @@
+/* Design MEMO-RICH R8: the note panel. Its window's 底 shows through and stands round the page (PanelPage.swift `NotePage`).
+   TASTE-802: the colours follow the theme native code hands over (receiveNativeTheme), not the app's old dark window.
+   The shared blocks still read the old names (--text, --muted, --inset…), so this page points them at the theme's
+   colours; sizes and spacing are on the scale. */
+/* `:root` twice: these win over styles.css whichever file the build links first (in aida.html it is this one, and the
+   window had a solid ground). */
+:root:root, :root:root :is(body, #root) { height: 100%; min-height: 0; overflow: hidden; background: transparent; }
+:root:root body { user-select: text; font-size: var(--text-legend); }
+:root:root {
+  color-scheme: dark;
+  --canvas: var(--paper); --chrome: var(--paper); --surface: var(--paper);
+  --raised: color-mix(in srgb, var(--ink) 8%, transparent);
+  --inset: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  --border: var(--rule); --border-strong: color-mix(in srgb, var(--ink) 26%, transparent);
+  --text: var(--ink); --muted: var(--ink-2); --quiet: var(--ink-3);
+  --accent: var(--slab); --accent-hover: var(--slab); --accent-text: var(--ink);
+  --accent-soft: color-mix(in srgb, var(--slab) 16%, transparent); --on-strong: var(--on-slab);
+  --failure: var(--alert); --failure-soft: color-mix(in srgb, var(--alert) 15%, transparent);
+}
+:root:root[data-tone="light"] { color-scheme: light; }
+.memo-panel { height: 100%; color: var(--text); display: flex; flex-direction: column; }
+/* Only the form has the footer of keys, whose room is kept under the page (pad/theme.css). The point at the sides: on a screen with
+   1.75 pixels in a point the page is a part of a point narrower than it reckons, and the box lost its right line. */
+:root:root #root:not(:has(.memo-panel--form)) { padding-bottom: 0; }
+.memo-panel:not(.memo-panel--form) { box-sizing: border-box; border-inline: 1px solid transparent; }
+.memo-panel .memo-editor:not([data-plain]) { flex: 1 1 auto; min-height: 0; grid-template-rows: auto minmax(0, 1fr) auto; }
+/* REC-LEVEL: the live strip above the text while 录音 runs. FIX-1208: a card in 光 (the block's tone), the page's top. */
+.memo-panel-level { flex: none; margin-bottom: var(--space-12); }
+.memo-panel .memo-editor:not([data-plain]) > .b-sheet { display: grid; min-height: 0; }
+.memo-panel .memo-editor:not([data-plain]) :is(.memo-editor-source, .memo-editor-preview) { height: 100%; max-height: none; resize: none; font-size: var(--text-option); line-height: 1.6; }
+.memo-panel .ui-button--secondary:hover:not(:disabled) { background: var(--raised); }
+
+/* PADUI 8.1：整理表单整张在网页里。MP-01（design.md §3.16）：一列五样，正文那张纸占掉剩下的全部高度，其余四样定高；
+   声音卡贴着面板的上沿和两边，其余左右留 16。手柄提示条在它下面，自己占位。 */
+.memo-panel-hint { flex: none; margin-top: var(--space-12); overflow-wrap: anywhere; }
+.memo-panel--form > .memo-panel-hint { margin: 0 var(--space-16) var(--space-8); }
+.memo-panel--form { overflow: hidden; }
+.memo-panel-form { box-sizing: border-box; display: flex; flex-direction: column; gap: var(--space-8); flex: 1 1 auto; min-height: 0; padding-bottom: var(--space-12); }
+.memo-panel-form > * { flex: none; margin: 0 var(--space-16); }
+.memo-panel-form > .memo-panel-sound { margin: 0; }
+/* The issue's page: what is happening in the title's place and size. */
+.memo-panel-heading { margin: 0 var(--space-16); font-size: var(--text-option); font-weight: var(--weight-strong); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+/* The title's focus is the slice of 光, cut at the lean: the text stands a step in from it, level with the rest. */
+.memo-panel-form > .memo-panel-title { margin: 0 var(--space-8); }
+.memo-panel-form .memo-panel-title > .ui-input { padding-left: var(--space-8); padding-right: var(--space-8); }
+.memo-panel-form p { margin: 0; }
+.memo-panel-form > .memo-editor { flex: 1 1 auto; min-height: 0; }
+/* The actions: one line, never wrapping; the 去向 tag gives way (cut short with …) before the bin and 保存 do. */
+.memo-panel-form > .b-inline:last-of-type { flex: none; flex-wrap: nowrap; }
+/* 结果页：一句话在中间那块（占掉剩下的高度），动作在右。 */
+.memo-panel-said { flex: 1 1 auto; min-height: 0; overflow-y: auto; display: grid; gap: var(--space-8); align-content: start; }
+.memo-panel-said > .b-notice { color: var(--ink); font-size: var(--text-option); overflow-wrap: anywhere; }
+.memo-panel-said > .b-notice[data-tone="error"] { color: var(--alert-text); }
+/* The link reads as part of the sentence: no button box around it. */
+.memo-panel-said .memo-issue-link { display: inline; height: auto; min-height: 0; padding: 0; font-size: inherit; white-space: normal; text-align: left; }
+.memo-panel-form[data-result] > .b-inline:last-of-type { justify-content: flex-end; }
+/* The smallest panel (320 × 360): tighter between the parts, so the sound card keeps its size and the text its 120. */
+@media (max-height: 420px) {
+  .memo-panel-form { gap: var(--space-4); padding-bottom: 0; }
+  /* The actions' row as high as the tag and the bin (the pager step), so the text keeps its 120. */
+  .memo-panel-form > .b-inline:last-of-type { --spacing-callout: var(--spacing-pager); }
+}

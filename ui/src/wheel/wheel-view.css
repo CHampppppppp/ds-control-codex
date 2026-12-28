@@ -1,0 +1,43 @@
+/* 装备栏页。REFIT: the page is the mock's (docs/design-mock.html 「装备栏」): the wheel on the slab at the left, the
+   rows of 「这一格」 and 「这个轮」 on the paper at the right. Rows, drawers and controls are the blocks'; only the wheel itself,
+   the droplet's icon button and the symbol grid are drawn here. Colours from the theme, sizes from the scale. */
+
+/* The wheel: on the slab, so it wears the slab's colours. Circles are for wheel cells and key icons (design.md §3.4). */
+.wheel-ring { position: absolute; color: var(--on-slab); }
+.wheel-ring > svg { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.wheel-ring-line { fill: none; stroke: color-mix(in srgb, var(--on-slab) 36%, transparent); stroke-width: 2; }
+.wheel-ring-arc { fill: none; stroke: var(--acid); stroke-width: 10; transition: transform var(--motion-page) var(--motion-ease); }
+.wheel-ring-arc { filter: var(--tex-arc-glow); }
+.wheel-slot { position: absolute; display: grid; place-items: center; width: var(--cell); height: var(--cell); margin: calc(var(--cell) / -2) 0 0 calc(var(--cell) / -2);
+  border: 0; border-radius: 50%; background: var(--slot-bg); color: var(--slot-fg); box-shadow: inset 0 0 0 2px var(--slot-line); font-size: calc(var(--cell) * 0.42); line-height: 1; cursor: pointer;
+  filter: var(--lift-1); transition: transform var(--motion-focus) var(--motion-ease); }
+.wheel-slot img { width: 56%; height: 56%; object-fit: contain; }
+.wheel-slot[data-empty] { background: none; box-shadow: inset 0 0 0 2px color-mix(in srgb, var(--on-slab) 45%, transparent); color: var(--on-slab); filter: none; }
+/* The chosen cell is the focus of this page: 光, a size up. The shared focus slice is a slanted strip; a cell is round. */
+.wheel-slot[aria-pressed="true"] { background: var(--acid); color: var(--on-acid); box-shadow: none; transform: scale(1.12); }
+/* Its focus is the round one (`data-pad-round`, blocks/refit.css): a disc of 光, which is also what the chosen cell is. */
+.wheel-hub { position: absolute; left: 50%; top: 50%; display: grid; gap: var(--space-4); justify-items: center; width: 40%; padding: 0; border: 0; background: none; color: inherit; text-align: center; transform: translate(-50%, -50%); }
+button.wheel-hub { cursor: pointer; }
+/* A name longer than the hub is wide takes a second line before it is cut (a narrow window, a long wheel name). */
+.wheel-hub b { display: -webkit-box; max-width: 100%; overflow: hidden; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.2; overflow-wrap: anywhere; text-wrap: balance; -webkit-box-orient: vertical; -webkit-line-clamp: 2; }
+.wheel-hub span { color: var(--on-slab-2); font-size: var(--text-hint); line-height: 1.4; }
+/* A cell in the hand, and the place it would land on. */
+.wheel-slot[data-movable] { cursor: grab; touch-action: none; }
+.wheel-slot[data-lifted] { z-index: 2; cursor: grabbing; transition: none; pointer-events: auto; }
+.wheel-slot[data-over] { box-shadow: 0 0 0 4px var(--acid); }
+[data-degrade~="reduced"] .wheel-ring-arc, [data-degrade~="reduced"] .wheel-slot { transition: none; }
+@media (prefers-reduced-motion: reduce) { .wheel-ring-arc, .wheel-slot { transition: none; } }
+
+/* The droplet's icon: a round cell like the wheel's. */
+.wheel-icon { display: grid; place-items: center; width: 64px; height: 64px; border: 1px solid var(--rule); border-radius: 50%; background: var(--slot-bg); color: var(--slot-fg); font-size: var(--text-heading); line-height: 1; cursor: pointer; }
+.wheel-icon:hover, .wheel-icon[aria-expanded="true"] { border-color: var(--ink-2); }
+/* A round thing takes a round focus: 光 fills the cell itself (the shared slice is a slanted strip). */
+.wheel-icon img { width: 40px; height: 40px; object-fit: contain; }
+.symbol-picker { display: grid; gap: var(--space-8); }
+.symbol-grid { display: grid; gap: var(--space-4); max-height: 300px; overflow-y: auto; padding: var(--space-4) var(--space-12) var(--space-12); border: 1px solid var(--rule); background: var(--paper); color: var(--ink); overscroll-behavior: contain; }
+.symbol-grid h4 { position: sticky; top: 0; z-index: 1; margin: 0; padding: var(--space-8) 0 var(--space-4); background: var(--paper); color: var(--ink-2); font-size: var(--text-group); font-weight: var(--weight-regular); }
+.symbol-grid-cells { display: grid; grid-template-columns: repeat(auto-fill, 40px); gap: var(--space-4); }
+.symbol-grid button { display: grid; place-items: center; width: 40px; height: 40px; border: 1px solid transparent; border-radius: 50%; background: transparent; color: inherit; cursor: pointer; }
+.symbol-grid button:hover { background: color-mix(in srgb, currentColor 6%, transparent); }
+.symbol-grid button[aria-selected="true"] { background: color-mix(in srgb, currentColor 14%, transparent); }
+.symbol-grid-none { margin: 0; padding: var(--space-12) 0; color: var(--ink-2); font-size: var(--text-hint); }

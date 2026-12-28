@@ -1,0 +1,9 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 36 36" width="36" height="36">
+<!-- TASTE-903 C 菜单栏模板图：黑与透明，系统染色。触摸板挖空用 clipPath（大方块减反向绕的触摸板；CoreSVG 不认 clip-rule），上沿开口、不留发丝线；
+     不用 mask：CoreSVG 把 mask 按 36px 栅格化，放大后会糊。 -->
+<g transform="translate(18 15.5) scale(0.062) translate(-280 -197)">
+  <clipPath id="pad"><path d="M0 0H560V400H0Z M185 40V72.5L205 150c2.5 10 10 15 20 15H335c10 0 17.5-5 20-15L375 72.5V40Z"/></clipPath>
+  <path clip-path="url(#pad)" fill="#000" d="M150 66C200 54 360 54 410 66c45 4 68 30 80 68 22 70 38 138 22 182-10 26-50 28-68 0-20-36-40-76-72-84H188c-32 8-52 48-72 84-18 28-58 26-68 0-16-44 0-112 22-182 12-38 35-64 80-68Z"/>
+</g>
+<polygon points="13 28 25 28 24.1 32 12.1 32" fill="#000"/>
+</svg>

@@ -1,0 +1,46 @@
+/* R3-06 · 控件的颜色（design.md §3.13 C）。开关、滑杆、文字选区和光标，全部取主题的派生色；不出现系统强调色。
+   图表的颜色在 theme/pens.ts（线是字色，面积是板色，要人看的点是光）。 */
+
+/* ── 开关 ── 关：一圈字色的线，字色的钮。开：光色的底，光上字色的钮。线一直在，光和底很近的主题也看得出开没开。
+   在焦点片上（底已经是光）反过来：开着的底是光上的字色，钮是光。 */
+.ui-switch { position: relative; display: inline-flex; flex: 0 0 auto; align-items: center; box-sizing: border-box; width: 36px; height: 20px; padding: 0 var(--space-4);
+  border: 1.5px solid var(--ink); border-radius: 999px; background: transparent; cursor: pointer;
+  transition: background-color 170ms var(--ease-out), border-color 170ms var(--ease-out); }
+.ui-switch-thumb { display: block; width: 13px; height: 13px; border-radius: 50%; background: var(--ink); transition: transform 170ms var(--ease-out); }
+.ui-switch[data-state="checked"] { background: var(--acid); }
+.ui-switch[data-state="checked"] .ui-switch-thumb { transform: translateX(12px); background: var(--on-acid); }
+.ui-switch:disabled { cursor: not-allowed; opacity: .45; }
+/* 在焦点片上的样子写在 refit.css（焦点只写在那里）。 */
+
+/* ── 滑杆 ── 轨是分隔线的颜色，填上的一段是板色，钮是一块字色的斜片（主题的斜度）。
+   在板、底栏、抽屉上，填上的一段是那块面的字色：板色在板上看不见，有的主题（混凝土）板色和底栏几乎一样。
+   轨和填上的一段是 Slider 自己画的两层（.b-slider-rail::before 和 .b-slider-fill，宽度是 --b-fill），原生的轨透明。 */
+.b-slider-rail { --b-slider-fill: var(--slab); position: relative; display: flex; flex: 1; min-width: 0; align-items: center; }
+[data-surface="slab"] .b-slider-rail, [data-surface="bar"] .b-slider-rail, [data-surface="drawer"] .b-slider-rail { --b-slider-fill: var(--ink); }
+[data-surface="sheet"] .b-slider-rail { --b-slider-fill: var(--slab); }
+.b-slider-rail::before { content: ""; position: absolute; inset-inline: 0; top: calc(50% - 2px); height: 4px; background: var(--rule); pointer-events: none; }
+.b-slider-fill { position: absolute; left: 0; top: calc(50% - 2px); width: var(--b-fill, 0%); height: 4px; background: var(--b-slider-fill); pointer-events: none; }
+.b-slider-rail > input[type="range"] { --b-thumb-h: 20px; --b-thumb-run: calc(var(--b-thumb-h) * max(var(--cut-tl, 0), var(--cut-bl, 0), var(--cut-tr, 0), var(--cut-br, 0)));
+  position: relative; flex: 1; min-width: 0; height: var(--b-thumb-h); margin: 0; -webkit-appearance: none; appearance: none; background: transparent; cursor: pointer; }
+.b-slider-rail > input[type="range"]::-webkit-slider-runnable-track { height: 4px; border: 0; background: transparent; }
+.b-slider-rail > input[type="range"]::-moz-range-track { height: 4px; border: 0; background: transparent; }
+.b-slider-rail > input[type="range"]::-webkit-slider-thumb { -webkit-appearance: none; appearance: none; box-sizing: border-box; width: calc(10px + var(--b-thumb-run)); height: var(--b-thumb-h);
+  margin-top: calc(-1 * var(--space-8)); border: 0; border-radius: 0; background: var(--ink);
+  clip-path: polygon(calc(var(--b-thumb-h) * var(--cut-tl, 0)) 0, calc(100% - var(--b-thumb-h) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--b-thumb-h) * var(--cut-br, 0)) 100%, calc(var(--b-thumb-h) * var(--cut-bl, 0)) 100%); }
+.b-slider-rail > input[type="range"]::-moz-range-thumb { box-sizing: border-box; width: calc(10px + var(--b-thumb-run)); height: var(--b-thumb-h); border: 0; border-radius: 0; background: var(--ink);
+  clip-path: polygon(calc(var(--b-thumb-h) * var(--cut-tl, 0)) 0, calc(100% - var(--b-thumb-h) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--b-thumb-h) * var(--cut-br, 0)) 100%, calc(var(--b-thumb-h) * var(--cut-bl, 0)) 100%); }
+.b-slider-rail > input[type="range"]:disabled { cursor: not-allowed; }
+.b-slider-rail:has(> input:disabled) { opacity: .45; }
+
+/* ── 文字选区和光标 ── 选区是光色的底、光上的字。光标是光色；光在浅底上太浅时（亮色主题）光标用字色：
+   原生的光标画不出「一圈字色」，宁可读得清。 */
+::selection { background: var(--acid); color: var(--on-acid); }
+:root { caret-color: var(--ink); }
+:is(input, textarea, [contenteditable]) { caret-color: var(--in-dark, var(--acid)) var(--out-dark, var(--ink)); } /* 暗色作用域里是光（R3-02 的开关） */
+
+/* ── 在板上，「选中」「互动」的填色（--accent）是板上的字色：板色在板上看不见。 ── */
+[data-surface="slab"] { --accent: var(--ink); --accent-hover: var(--ink); --accent-soft: color-mix(in srgb, var(--ink) 18%, transparent); }
+/* 板上的片（R3-12：工坊的编辑区）回到底上的那一套。 */
+[data-surface="sheet"] { --accent: var(--slab); --accent-hover: var(--slab); --accent-soft: color-mix(in srgb, var(--slab) 18%, transparent); }

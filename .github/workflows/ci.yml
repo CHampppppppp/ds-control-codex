@@ -1,0 +1,162 @@
+name: CI
+
+# What guards a pull request. Everything runs side by side and only when the change touches it, so an answer should
+# come in about ten minutes; a job that passes fifteen is a bug in the CI. Packages are made by package.yml, not here.
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      optimized:
+        description: Build the Swift tests with the optimizer on, to compare the times
+        type: boolean
+        default: false
+
+permissions:
+  contents: read
+
+# A new push to the same pull request stops the run before it.
+concurrency:
+  group: ci-${{ github.event.pull_request.number || github.sha }}
+  cancel-in-progress: true
+
+jobs:
+  changes:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    outputs:
+      ui: ${{ steps.look.outputs.ui }}
+      swift: ${{ steps.look.outputs.swift }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          fetch-depth: 2 # a pull request is checked out as its merge commit: HEAD^1 is the branch it goes to
+      - id: look
+        env:
+          EVENT: ${{ github.event_name }}
+        run: |
+          ui=true; swift=true
+          if [ "$EVENT" != workflow_dispatch ] && files="$(git diff --name-only HEAD^1 HEAD)"; then
+            has() { if grep -qE "$1" <<< "$files"; then echo true; else echo false; fi; }
+            ui="$(has '^(ui|locales|browser-extension|assets|scripts|docs|contracts|Tests/Fixtures|\.github/workflows)/|^Sources/')"
+            swift="$(has '^(Sources|Tests|Drivers|Vendor|locales|assets|agent-skill|browser-extension|config|contracts|samples|scripts|ui/src|ui/public|\.github/workflows)/|^Package\.|^VERSION$|^docs/config-reference\.md$')"
+          fi
+          { echo "ui=$ui"; echo "swift=$swift"; } | tee -a "$GITHUB_OUTPUT"
+
+  text:
+    name: Copy length and private words
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+      - run: node scripts/check-locale-length.mjs
+      - run: node scripts/readme-prompts.mjs --check
+      - run: node scripts/check-public.mjs
+
+  ui:
+    name: Interface (${{ matrix.part }}/4)
+    needs: changes
+    if: needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    strategy:
+      fail-fast: false
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - run: npm ci --no-audit --no-fund
+        working-directory: ui
+      - if: matrix.part == 1
+        run: npm run typecheck
+        working-directory: ui
+      # These machines are several times slower than the ones the tests' own limit was set on.
+      - run: npm test -- --shard=${{ matrix.part }}/4 --test-timeout 120000
+        working-directory: ui
+
+  look:
+    name: Layout and colours
+    needs: changes
+    if: needs.changes.outputs.ui == 'true'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      ANGLE: swiftshader # no graphics card here
+      DS_CONTROL_MODEL_CACHE: ${{ github.workspace }}/.model-cache
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+          cache: npm
+          cache-dependency-path: ui/package-lock.json
+      - uses: actions/cache@v6
+        with:
+          path: .model-cache
+          key: model-${{ hashFiles('ui/vite.config.ts') }}
+      - run: npm ci --no-audit --no-fund
+        working-directory: ui
+      # One window. Every window and lean takes about nine times as long without a graphics card: that one is run on a
+      # developer's machine before a release (CLAUDE.md, Checks).
+      - run: CHROME="$(command -v google-chrome)" npm run checks -- --quick --lanes 4
+        working-directory: ui
+
+  macos:
+    name: App on macOS
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    runs-on: xcode-27
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+      - run: swift --version
+      # Prints how long the build and the tests took. Which is faster here, with -O or without, is not measured yet.
+      - run: node scripts/swift-test-fast.mjs ${{ inputs.optimized && '-O' || '' }}
+
+  windows:
+    name: App on Windows
+    needs: changes
+    if: needs.changes.outputs.swift == 'true'
+    runs-on: windows-2025
+    timeout-minutes: 30
+    steps:
+      - run: git config --global core.symlinks true
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: ui/.nvmrc
+      - uses: compnerd/gha-setup-swift@9ff1ee4c44888c5817fc14d1b257ac8cabb4935f # v0.5.1
+        with:
+          # The version in scripts/win/bootstrap.ps1.
+          swift-version: swift-6.4.3-release
+          swift-build: 6.4.3-RELEASE
+      - run: ./scripts/win/webview2.ps1
+        shell: powershell
+      # Prints how long the build and the tests took. Which is faster here, with -O or without, is not measured yet.
+      - run: node scripts/swift-test-fast.mjs ${{ inputs.optimized && '-O' || '' }}
+
+  # The one check the branch protection asks for: a job that was not needed counts as passed.
+  ok:
+    name: CI
+    if: always()
+    needs: [changes, text, ui, look, macos, windows]
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - env:
+          RESULTS: ${{ join(needs.*.result, ' ') }}
+        run: |
+          echo "$RESULTS"
+          case " $RESULTS " in *failure*|*cancelled*) exit 1 ;; esac

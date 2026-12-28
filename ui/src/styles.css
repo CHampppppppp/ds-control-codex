@@ -1,0 +1,677 @@
+/* =============================================================================
+   DS Control · transplanted upstream visual foundation
+
+   Colour roles, applied consistently:
+     accent   selection and interactive intent — nothing else
+     success  transient confirmation only, never a resting state
+     warning  something needs the user to act
+     failure  a failure, or a destructive control
+   A healthy steady state is neutral text. Colour is reserved for things that
+   are true right now and that the user can do something about.
+   ========================================================================== */
+
+:root {
+  color-scheme: light;
+  font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", sans-serif;
+  font-synthesis: none;
+
+  /* R3-06 (design.md §3.13 C): no colour of its own any more. A fill that means "chosen" is 板; words and lines that
+     meant "interactive" are the text colour where they stand (currentColor resolves where it is used). */
+  --accent: var(--slab);
+  --accent-hover: var(--slab);
+  --accent-text: currentColor;
+  --accent-soft: color-mix(in srgb, var(--slab) 18%, transparent);
+  --on-strong: var(--on-slab);
+
+  /* RULES-DEBT: state colours are the theme's roles — done is 亮色, a warning or a failure is 警示. */
+  --success: var(--acid);
+  --warning: var(--alert);
+  --warning-soft: color-mix(in srgb, var(--alert) 15%, transparent);
+  --failure: var(--alert);
+  --failure-soft: color-mix(in srgb, var(--alert) 15%, transparent);
+
+  --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+
+  --bar-height: 52px;
+  --rail-width: 212px;
+  --editor-width: 372px;
+}
+
+/* The old shell's colour names, made from the theme's paper family (see below); also re-made inside the edit drawer and a
+   warning moment, which set their own paper and ink (blocks/drawer.css, blocks/moment.css), and in every theme scope (R3-02). */
+:root, [data-theme-scope], .b-drawer-body, .b-moment[data-tone="danger"] .b-moment-body {
+  --canvas: var(--paper);
+  --chrome: var(--paper);
+  --surface: color-mix(in srgb, var(--ink) 3%, var(--paper));
+  --raised: color-mix(in srgb, var(--ink) 7%, var(--paper));
+  --inset: color-mix(in srgb, var(--ink) 5%, var(--paper));
+
+  --border: var(--rule);
+  --border-strong: color-mix(in srgb, var(--ink) 35%, var(--paper));
+
+  /* Text, loudest to quietest. */
+  --text: var(--ink);
+  --muted: var(--ink-2);
+  --quiet: var(--ink-3);
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  overflow: hidden;
+  background: var(--canvas);
+  color: var(--text);
+}
+
+body {
+  -webkit-font-smoothing: antialiased;
+  font-size: 13px;
+  line-height: 1.45;
+  user-select: none;
+}
+
+button,
+input,
+select,
+textarea {
+  color: inherit;
+  font: inherit;
+}
+
+button {
+  border: 0;
+  background: transparent;
+  cursor: pointer;
+}
+
+button:disabled {
+  cursor: not-allowed;
+}
+
+input::placeholder,
+textarea::placeholder {
+  color: var(--quiet);
+  opacity: 1;
+}
+
+/* TASTE-203: the browser's focus outline is off everywhere. Focus has one look, the slice of 光 that blocks.css draws on
+   [data-pad-focus] (controller and mouse alike); no other rule styles :focus. */
+:focus,
+:focus-visible {
+  outline: none;
+}
+
+h1,
+h2,
+h3,
+p,
+figure {
+  margin: 0;
+}
+
+/* Type scale. Nothing load-bearing is smaller than 11px, and 11px is reserved
+   for labels and metadata rather than prose. */
+h1 {
+  font-size: var(--text-option);
+  font-weight: 660;
+  letter-spacing: -0.016em;
+}
+
+h2 {
+  font-size: var(--text-hint);
+  font-weight: 640;
+  letter-spacing: -0.006em;
+}
+
+h3 {
+  font-size: 12px;
+  font-weight: 630;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}
+
+/* -----------------------------------------------------------------------------
+   Controller workspace
+
+   The stage keeps the room the deleted status rail was using. Composer sits
+   directly under it because dictating and sending is the daily loop.
+   -------------------------------------------------------------------------- */
+
+.controller-workspace {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) var(--editor-width);
+  grid-template-rows: minmax(0, 1fr) auto;
+  width: 100%;
+  height: 100%;
+  min-width: 0;
+  min-height: 0;
+}
+
+.controller-workspace > * {
+  min-width: 0;
+  min-height: 0;
+}
+
+.controller-stage {
+  position: relative;
+  grid-column: 1;
+  grid-row: 1;
+  overflow: hidden;
+  background: transparent;
+}
+
+.controller-scene-shell,
+.controller-scene-canvas {
+  width: 100%;
+  height: 100%;
+}
+
+.controller-scene-shell {
+  position: relative;
+}
+
+.controller-scene-canvas canvas {
+  display: block;
+  width: 100%;
+  height: 100%;
+  touch-action: none;
+}
+
+.controller-semantic-controls {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+/* 每个部位一个看不见的按钮，摆在部位画出来的位置（规范 3.3）；鼠标照旧点模型本身。 */
+.controller-semantic-controls button {
+  position: absolute;
+  width: 0;
+  height: 0;
+  padding: 0;
+  border: 0;
+  opacity: 0;
+  background: transparent;
+  pointer-events: none;
+}
+
+.scene-tools {
+  position: absolute;
+  z-index: 4;
+  top: 14px;
+  right: 16px;
+  display: flex;
+  align-items: center;
+}
+
+.scene-hint {
+  color: var(--quiet);
+  font-size: var(--text-group);
+}
+
+.scene-loading,
+.scene-error {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-content: center;
+  justify-items: center;
+  gap: var(--space-12);
+  color: var(--muted);
+  font-size: 12px;
+}
+
+.scene-loading-silhouette {
+  display: block;
+  width: 150px;
+  height: 74px;
+  border: 1px solid var(--border);
+  border-radius: 50%;
+  background: var(--surface);
+  animation: soft-pulse 1.4s ease-in-out infinite;
+}
+
+@keyframes soft-pulse {
+  50% {
+    opacity: 0.45;
+  }
+}
+
+/* Confirms which part the pointer or the selection is on. Without it the stage
+   gave no feedback that the part you clicked is the part the editor opened. */
+.stage-caption {
+  position: absolute;
+  z-index: 4;
+  bottom: 16px;
+  left: 50%;
+  display: flex;
+  max-width: min(560px, calc(100% - 40px));
+  align-items: baseline;
+  gap: var(--space-8);
+  border: 1px solid var(--border);
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--paper) 88%, transparent);
+  padding: var(--space-8) 16px;
+  backdrop-filter: blur(14px);
+  transform: translateX(-50%);
+}
+
+.stage-caption[data-empty="true"] {
+  border-color: transparent;
+  background: transparent;
+  color: var(--quiet);
+  font-size: 12px;
+  backdrop-filter: none;
+}
+
+.stage-caption[data-preview="true"] {
+  border-color: var(--border-strong);
+}
+
+.stage-caption strong {
+  flex: 0 0 auto;
+  font-size: 12px;
+  font-weight: 640;
+}
+
+/* -----------------------------------------------------------------------------
+   Binding editor
+
+   Reads as a sentence: "When you <gesture> <control> in <layer>, Codex Controller
+   will <action>." Delivery and safety are folded away because they are correct
+   by default and rarely changed.
+   -------------------------------------------------------------------------- */
+
+.binding-editor {
+  grid-column: 2;
+  grid-row: 1 / span 2;
+  display: grid;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border-left: 1px solid var(--border);
+  background: var(--chrome);
+}
+
+.binding-editor-header {
+  display: flex;
+  min-height: 52px;
+  align-items: center;
+  justify-content: space-between;
+  gap: var(--space-8);
+  border-bottom: 1px solid var(--border);
+  padding: 12px var(--space-16);
+}
+
+.binding-editor-header h2 {
+  min-width: 0;
+  overflow: hidden;
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+/* Capped so the panel reads identically at 372px in the workspace and at the
+   wider column in the mappings view. Widening a form only adds empty space
+   between a label and its control. */
+.binding-editor-body {
+  display: grid;
+  gap: var(--space-24);
+  max-width: 460px;
+  padding: var(--space-16) var(--space-16) 24px;
+}
+
+.field {
+  display: grid;
+  gap: var(--space-4);
+  min-width: 0;
+}
+
+.field-note {
+  border-left: 2px solid var(--border-strong);
+  padding-left: var(--space-8);
+  color: var(--quiet);
+  font-size: var(--text-group);
+  line-height: 1.5;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+.mapping-browser {
+  display: grid;
+  grid-template-rows: auto auto minmax(0, 1fr) auto;
+  min-width: 0;
+  min-height: 0;
+  border-right: 1px solid var(--border);
+  background: var(--chrome);
+}
+
+/* -----------------------------------------------------------------------------
+   Primitives
+   -------------------------------------------------------------------------- */
+
+/* TASTE-214 · 小零件（design.md §3.4）。Flat, at least 42px high, no round corners. A filled button paints its fill
+   behind it (`::before`, blocks.css), the same layer the focus uses: focus takes the fill's place, and a glow is never
+   cut off. SHAPE-03 (§3.17): only the primary is cut (by the shared corners × its own height); the rest are straight. Text follows the colour around it, so a button reads
+   on 底, on the slab and on the old dark cards. There is no hover look: the mouse puts the focus mark on (TASTE-203). */
+.ui-button {
+  --slice-h: var(--spacing-callout);
+  position: relative;
+  isolation: isolate;
+  display: inline-flex;
+  flex: 0 0 auto;
+  align-items: center;
+  justify-content: center;
+  gap: var(--space-8);
+  min-width: 0;
+  height: var(--spacing-callout);
+  border: 0;
+  border-radius: 0;
+  padding: 0 var(--space-16);
+  background: transparent;
+  color: inherit;
+  font-size: var(--text-hint);
+  font-weight: var(--weight-regular);
+  line-height: 1;
+  text-decoration: none;
+  white-space: nowrap;
+  transition: color var(--motion-focus) linear;
+}
+
+.ui-button:disabled {
+  cursor: not-allowed;
+  opacity: 0.45;
+}
+
+.ui-button--lg {
+  --slice-h: var(--spacing-option);
+  height: var(--spacing-option);
+  padding-inline: var(--space-32);
+  font-size: var(--text-option);
+}
+
+.ui-button--icon {
+  width: var(--spacing-callout);
+  padding: 0;
+}
+
+/* 主：一块斜的板色片，带字色的硬影。危险：一块直角的警色片。次：一圈字色的描边。安静：只有字。 */
+.ui-button--default,
+.ui-button--destructive {
+  font-weight: var(--weight-strong);
+}
+
+.ui-button--default { color: var(--on-plate); }
+.ui-button--destructive { color: var(--on-alert); }
+.ui-button--ghost { color: var(--ink-2); }
+.ui-button[aria-pressed="true"]:not(.b-chip) { color: var(--on-plate); font-weight: var(--weight-strong); }
+
+/* The fills are slices behind the button, in blocks.css (only blocks.css styles the focus mark). */
+
+.ui-button--default:disabled,
+.ui-button--destructive:disabled {
+  /* Keep the text readable; the dimmer fill, the cursor and the disabled state carry it. */
+  opacity: 1;
+  filter: saturate(0.42);
+}
+
+/* The text and number boxes and the dropdown: blocks/inputs.css (TASTE-211). */
+
+/* The switch: blocks/controls.css (R3-06). */
+
+.ui-tooltip-content {
+  z-index: 60;
+  max-width: 280px;
+  border: 1px solid var(--border-strong);
+  border-radius: 0;
+  background: var(--raised);
+  padding: var(--space-8) var(--space-8);
+  color: var(--text);
+  font-size: var(--text-group);
+  line-height: 1.4;
+  box-shadow: var(--cast-2);
+  transform-origin: var(--radix-tooltip-content-transform-origin);
+  animation: tooltip-in 140ms var(--ease-out);
+}
+
+.ui-tooltip-content svg {
+  display: inline-block;
+  vertical-align: -1px;
+  margin-right: var(--space-4);
+}
+
+@keyframes tooltip-in {
+  from {
+    opacity: 0;
+    transform: scale(0.98) translateY(2px);
+  }
+}
+
+::-webkit-scrollbar {
+  width: 11px;
+  height: 11px;
+}
+
+::-webkit-scrollbar-thumb {
+  border: 3px solid transparent;
+  border-radius: 999px;
+  background: color-mix(in srgb, var(--ink) 28%, transparent);
+  background-clip: padding-box;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: color-mix(in srgb, var(--ink) 42%, transparent);
+  background-clip: padding-box;
+}
+
+/* -----------------------------------------------------------------------------
+   Adaptation
+
+   The window minimum is 1024x640, so these handle real window sizes rather
+   than phone widths.
+   -------------------------------------------------------------------------- */
+
+@media (max-width: 1320px) {
+  :root {
+    --editor-width: 336px;
+  }
+
+}
+
+/* The rail narrows but keeps its labels. Four sections whose icons are not
+   individually obvious are worth ~40px more than the stage is. */
+@media (max-width: 1160px) {
+  :root {
+    --rail-width: 172px;
+  }
+
+}
+
+/* At the 1024px window minimum the stage still needs room, so the editor and
+   the command bar give some back rather than letting the model shrink. */
+@media (max-width: 1080px) {
+  :root {
+    --rail-width: 164px;
+    --editor-width: 312px;
+  }
+
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    scroll-behavior: auto !important;
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
+/* Native single-window document: all configuration and actions remain reachable. */
+html { height: auto; min-height: 100%; overflow: auto; }
+/* PADUI：body、#root 不设 overflow，页签才能贴顶（position: sticky 要求中间没有别的滚动层）。 */
+body, #root { height: auto; min-height: 100%; overflow: visible; }
+/* TASTE-507: the stage (the page area the slab fills) takes the rest of the window's height, so a short page or a short
+   layer still has the whole slab (design.md §3.10: the page height is the window less the top and bottom bars). */
+.ds-app { display: flex; flex-direction: column; min-height: 100vh; }
+.ds-app main { display: flex; flex: 1 0 auto; flex-direction: column; gap: var(--space-16); padding: var(--space-16); }
+.ds-app main > .ds-stage { flex: 1 0 auto; }
+.ds-app .controller-workspace { display: grid; grid-template-columns: minmax(0, 1fr) 360px; grid-template-rows: auto; height: auto; min-height: 420px; }
+.ds-app .controller-stage { position: relative; min-height: 420px; overflow: hidden; }
+.controller-preview { position: relative; height: 420px; }
+.ds-app .binding-editor { position: relative; grid-column: auto; grid-row: auto; width: auto; max-height: none; overflow: visible; }
+.ds-app .binding-editor-body { overflow: visible; }
+.ds-app .stage-caption { position: absolute; bottom: 12px; left: 16px; max-width: calc(100% - 32px); transform: none; display: grid; pointer-events: none; }
+.panel { background: var(--surface); border: 1px solid var(--border); border-radius: 0; padding: 16px; min-width: 0; }
+.panel h2 { margin: 0 0 12px; font-size: var(--text-option); }
+.panel h3 { font-size: var(--text-hint); }
+.layer-columns, .settings-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: var(--space-16); }
+
+.binding-editor .layer-columns { grid-template-columns: minmax(0, 1fr); }
+
+/* 规范第 1 节：顶上六个页签紧贴顶栏，滚动时一直贴在顶上。 */
+.pad-page { display: grid; gap: var(--space-16); align-content: start; min-width: 0; }
+/* TASTE-401 · 页签一排贴在页面最上面（滚动时也在），铺满窗口宽；它自己是一条底色（样稿的顶栏底色）。 */
+.ds-app main > .b-tabbar { position: sticky; top: 0; z-index: 20; height: 74px; margin: calc(-1 * var(--space-16)) calc(-1 * var(--space-16)) 0; padding: 0 var(--space-16); }
+/* TASTE-401 · 翻页：页面区是一个舞台，斜板在最底下铺满它（Slab 自己滑，500ms）；新的一页从翻去的方向滑进来，和页签的斜片同一个节奏
+   （翻页 300ms，同一条缓动），三样一起起步。 */
+.ds-stage { position: relative; isolation: isolate; display: grid; min-width: 0; }
+.ds-stage-slab { position: absolute; z-index: -1; inset: 0; overflow: hidden; pointer-events: none; }
+.pad-page[data-enter] { animation: ds-page-in var(--motion-page) var(--motion-ease) both; }
+.pad-page[data-enter="back"] { animation-name: ds-page-back; }
+@keyframes ds-page-in { from { opacity: 0; transform: translateX(var(--space-32)); } }
+@keyframes ds-page-back { from { opacity: 0; transform: translateX(calc(-1 * var(--space-32))); } }
+/* TASTE-106 的降级钩子：
+   1. 减弱动态效果：页面滑入、页签斜片滑动直接到位（斜板自己读同一个系统设置，也直接到位）。 */
+[data-degrade~="reduced"] .pad-page[data-enter], [data-degrade~="reduced"] .b-tab-plate { animation: none; transition: none; }
+@media (prefers-reduced-motion: reduce) { .pad-page[data-enter] { animation: none; } }
+/* 2. 低电量：常驻的动画（呼吸、脉冲这类循环）只播一遍就停，一次性的过渡照旧。 */
+[data-degrade~="lowPower"] *, [data-degrade~="lowPower"] *::before, [data-degrade~="lowPower"] *::after { animation-iteration-count: 1 !important; }
+:root { --pad-sticky-top: 64px; }
+/* 第二版页签条：居中、大字，两头 L1 / R1 键帽，当前页签一块底色（翻页时滑过去）。 */
+.pad-section-note { margin: 0 0 12px; color: var(--muted); font-size: 13px; text-align: center; }
+.operation-messages:empty { display: none; }
+
+
+.mac-keyboard-scroll { overflow-x: auto; padding-bottom: 8px; }
+.mac-keyboard-layout { display: grid; grid-template-columns: minmax(560px, 1fr) 150px 180px; gap: 12px; min-width: 914px; }
+.mac-keyboard-section { display: grid; align-content: start; gap: var(--space-4); }
+
+.mac-keycap { position: relative; display: inline-flex; flex: 1 1 0; min-width: 0; min-height: 37px; align-items: center; justify-content: center; padding: 4px; white-space: nowrap; }
+.mac-keycap-check { position: absolute; top: 1px; right: 3px; font-size: var(--text-group); }
+.mac-keycap[aria-pressed="true"] { font-weight: var(--weight-strong); }
+.mac-keycap-fixed, button.mac-keycap:disabled { cursor: default; }
+.mac-keycap-empty { visibility: hidden; }
+.mac-keyboard-extended { display: grid; gap: var(--space-4); margin-top: var(--space-12); overflow-x: auto; }
+.mac-keyboard-extended > span { color: var(--muted); font-size: 12px; }
+
+.mac-keyboard-extended .mac-keycap { flex: 0 0 auto; min-width: 56px; padding: var(--space-4) var(--space-8); }
+.mac-keyboard-hint, .mac-keyboard-note { margin: 0; color: var(--muted); font-size: var(--text-legend); }
+.mac-keyboard-actions { display: flex; justify-content: flex-end; margin-top: 12px; }
+
+.input-symbol { display: inline-flex; align-items: center; gap: var(--space-4); min-width: 0; vertical-align: middle; }
+.input-symbol-icon { width: 20px; height: 20px; flex: 0 0 20px; background: currentColor; mask: center / contain no-repeat; -webkit-mask: center / contain no-repeat; }
+.input-symbol-large .input-symbol-icon { width: 24px; height: 24px; flex-basis: 24px; }
+.input-symbol > span { overflow-wrap: anywhere; }
+.input-chord { display: inline-flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); min-width: 0; }
+
+.action-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; min-width: 0; color: var(--muted); font-size: 12px; line-height: 1.6; overflow-wrap: anywhere; }
+.action-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.binding-editor .action-summary { margin-top: var(--space-4); }
+
+.fixed-input-hint { display: block; margin: 4px 0; color: var(--muted); font-size: 12px; }
+.ds-app .stage-caption { max-height: calc(100% - 24px); overflow: auto; }
+@media (max-width: 700px) {
+  .mapping-field { grid-template-columns: minmax(0, 1fr); }
+  .input-chord { row-gap: var(--space-4); }
+}
+.field-note { color: var(--muted); }
+[role="alert"] { color: var(--alert-text); }
+@media (max-width: 980px) {
+  .ds-app .controller-workspace { grid-template-columns: minmax(0, 1fr) 310px; }
+}
+@media (max-width: 720px) {
+  .ds-app .controller-workspace, .settings-grid, .layer-columns, .mapping-panels { grid-template-columns: 1fr; }
+  
+  .ds-app .controller-stage { min-height: 320px; }
+}
+
+/* Shell colour and motion-follow controls for the 3D controller. */
+.scene-current-colour { display: inline-flex; align-items: center; gap: var(--space-4); }
+.scene-current-colour i { width: 10px; height: 10px; border-radius: 50%; border: 1px solid color-mix(in srgb, var(--ink) 25%, transparent); }
+
+/* Two-Mac handoff settings. */
+.handoff-own { color: var(--muted); font-size: 12px; user-select: text; }
+
+/* Design MEMO-RICH R1, R6: the shared GitHub-style note editor; buttons keep the usual size so the pad can hit them. */
+.memo-editor { display: grid; gap: 8px; min-width: 0; }
+.memo-editor-bar { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: var(--space-4); min-height: 42px; } /* 预览时工具排不在，高度不变 */
+.memo-editor-tabs, .memo-editor-tools { display: flex; flex-wrap: wrap; align-items: center; gap: 4px; }
+.memo-editor-source { display: block; width: 100%; box-sizing: border-box; resize: vertical; border: 1px solid var(--border-strong); border-radius: 0;
+  background: var(--b-sheet-fill, var(--inset)); border-color: var(--b-sheet-edge, var(--border-strong)); color: var(--text); padding: var(--space-8) 12px; font-family: inherit; font-size: 13px; line-height: 1.6; }
+.memo-editor-source[hidden] { display: none; }
+/* MP-01 (design.md §3.16.3) · plain: one sheet to write on, filling the height it is given; the paperclip in its lower right. */
+.memo-editor[data-plain] { grid-template-rows: minmax(0, 1fr) auto; gap: 0; min-height: 0; }
+.memo-editor-paper { display: flex; flex-direction: column; min-height: 0; background: var(--card); }
+.memo-editor[data-plain] .memo-editor-source { flex: none; min-height: 0; overflow-y: auto; resize: none; border: 0; background: none;
+  padding: var(--space-12) var(--space-12) 0; font-size: var(--text-hint); line-height: 1.6; }
+/* The writing box is whole lines high (MarkdownEditor.tsx `wholeLines`); the foot stays on the sheet's lower edge. */
+.memo-editor-foot { flex: none; margin-top: auto; display: flex; align-items: center; gap: var(--space-8); min-width: 0; padding: 0 var(--space-4) var(--space-4) var(--space-12); }
+.memo-editor-foot > :not(.memo-editor-attach) { flex: 1 1 auto; min-width: 0; }
+.memo-editor-attach { flex: none; margin-left: auto; }
+.memo-editor-preview { border: 1px solid var(--b-sheet-edge, var(--border-strong)); border-radius: 0; background: var(--b-sheet-fill, var(--inset)); padding: var(--space-8) 12px; font-size: 13px; line-height: 1.6; overflow-wrap: anywhere; max-height: 60vh; overflow: auto; }
+.memo-editor-preview h1, .memo-editor-preview h2, .memo-editor-preview h3 { margin: var(--space-8) 0; font-size: var(--text-hint); }
+.memo-editor-preview ul, .memo-editor-preview ol { margin: 0; padding-left: var(--space-16); }
+.memo-editor-preview code { background: var(--raised); border-radius: 0; padding: 0 4px; }
+.memo-preview-image { display: block; max-width: 100%; max-height: 420px; margin: var(--space-4) 0; border-radius: 0; border: 1px solid var(--border); }
+.memo-preview-link { color: var(--accent-text); }
+
+.trigger-palette { display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-4); }
+/* Design VOICE §9: the notes tab. */
+.memos { display: grid; grid-template-columns: minmax(220px, 300px) 1fr; gap: 16px; align-items: start; }
+
+.memos .memo-tags { display: flex; flex-wrap: wrap; gap: var(--space-4); align-items: center; }
+
+@media (max-width: 720px) { .memos { grid-template-columns: 1fr; } }
+
+/* Every delete control uses the trash icon, in the failure red; the recycle-bin filter is not a delete. */
+svg[class*="lucide-trash"] { color: var(--alert-text); }
+
+.memo-issue-link { color: var(--accent-text); text-decoration: underline; }
+.memo-progress { width: 100%; height: 6px; accent-color: var(--accent); }
+.memo-partial { max-height: 12em; overflow: auto; white-space: pre-wrap; color: var(--muted); margin: 0; }
+
+/* PADUI 规范 3.10：宏列表一行 = 名字 + 摘要，焦点进来才展开；去框，用底色分区。 */
+
+/* PADUI 规范 1.1：「更多」「这是什么？」一行，✕ 展开、○ 收起。 */
+.pad-more { margin-top: 4px; }
+.pad-more-head { display: flex; align-items: center; gap: var(--space-4); padding: var(--space-4) 0; color: var(--muted); font-size: 13px; background: none; border: 0; cursor: pointer; }
+.pad-more-head:hover { color: var(--text); }
+.pad-more-head svg { transition: transform 120ms ease; }
+.pad-more[data-open="true"] > .pad-more-head svg { transform: rotate(90deg); }
+
+/* UNIFY · 宏页：卡片网格（照提醒页）。收起的卡按最小宽度铺满；展开的卡占整行，不再是一条条细长的行。 */
+
+
+/* The theme's tone (theme/apply.ts `data-tone`) decides the form controls the browser draws itself. */
+:root[data-tone="dark"] { color-scheme: dark; }

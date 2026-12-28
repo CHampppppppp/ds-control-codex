@@ -1,0 +1,55 @@
+/* 第 4 轮样稿：在现有界面上减负。只改外观和摆放，不改 App 的文件。
+   html[data-look="a"] = 轻减；html[data-look="b"] = 更少（包含轻减的全部）。没有 data-look = 现在的样子。 */
+
+/* ---------- A 轻减 ---------- */
+
+/* 1. 页签放到顶栏下面，并且一直贴在顶上；不用往下翻才找得到。 */
+html[data-look] .ds-app main > .config-tabs {
+  order: -1;
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  margin: -18px -18px 0;
+  padding: 0 18px;
+  background: var(--canvas);
+}
+
+/* 2. 3D 手柄和 Profile 只在「键位」页出现；其他页一进来就是它自己的内容。 */
+html[data-look] .ds-app main:has(> .config-tabs [role="tab"][aria-selected="true"]:not(:first-child)) > :is(.controller-workspace, .profile-panel) {
+  display: none;
+}
+
+/* 4. 说明文字最多一行，多的收起来。 */
+html[data-look] .field-note {
+  display: -webkit-box;
+  -webkit-line-clamp: 1;
+  -webkit-box-orient: vertical;
+  overflow: hidden;
+}
+
+/* ---------- B 更少 ---------- */
+
+/* 6. 说明文字默认不显示；焦点（或鼠标）进到这一组时才出来。 */
+html[data-look="b"] :is(.panel, .scene-card, .binding-editor):not(:focus-within, :hover) .field-note { display: none; }
+
+/* 7. 按键列表：每个键只占一行，展开的细节只在焦点（或鼠标）停在这一行时出来；改动在右边的编辑栏里做。 */
+html[data-look="b"] .scene-cards { gap: 0; padding-top: 4px; }
+html[data-look="b"] .scene-card { border: 0; border-bottom: 1px solid var(--border); border-radius: 0; background: none; }
+html[data-look="b"] .scene-card:not(:focus-within, :hover) .scene-card-body { display: none; }
+/* 收起时「全局」那一栏只留一行摘要（例如「组合键短按 · 左 Command + V」），选项都藏起来。 */
+html[data-look="b"] .scene-card:not(:focus-within, :hover) :is(.scene-row-title, .scene-action-picker > :not(.scene-action-summary), .mapping-action-editor > :not(.scene-action-picker)) { display: none; }
+html[data-look="b"] .scene-card:not(:focus-within, :hover) .scene-global-row { padding-top: 0; padding-bottom: 12px; background: none; border: 0; }
+html[data-look="b"] .scene-card-identity small { display: none; }
+html[data-look="b"] .scene-card-body { border-top: 0; background: none; }
+html[data-look="b"] .scene-card:not(:focus-within, :hover) .scene-card-add { visibility: hidden; }
+
+/* 9. 页面最底下的「致谢 / 地址」默认收起。 */
+html[data-look="b"] .ds-app main > .attribution { display: none; }
+
+/* ---------- 样稿自己的切换条 ---------- */
+.look-switch { display: inline-flex; gap: 2px; margin-left: 12px; padding: 2px; border-radius: 8px; background: var(--raised); }
+.look-switch button { padding: 2px 10px; border: 0; border-radius: 6px; background: none; color: var(--muted); font: inherit; font-size: 12px; cursor: pointer; }
+.look-switch button[aria-pressed="true"] { background: var(--text); color: var(--canvas); }
+
+/* 外层 #root 设了 overflow，会让页签贴顶失效；样稿里放开。 */
+html[data-look] :is(body, #root) { overflow: visible; }

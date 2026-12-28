@@ -1,0 +1,61 @@
+/* TSK-TOPBAR: the top bar. One quiet 60px row.
+   Colours follow the roles at the top of styles.css: a healthy state is neutral, warning asks for action. */
+
+.ds-app .top-bar { position: relative; background: var(--chrome); border-bottom: 1px solid var(--border); }
+.tb-main { display: flex; align-items: center; gap: 8px; height: 60px; padding: 0 12px; }
+.tb-brand { display: flex; align-items: baseline; gap: 8px; white-space: nowrap; }
+.tb-brand strong { font-size: var(--text-hint); letter-spacing: .01em; }
+.tb-brand small { color: var(--quiet); font-size: var(--text-group); font-variant-numeric: tabular-nums; }
+.tb-spacer { flex: 1; }
+
+.pad-item { display: inline-flex; align-items: center; gap: var(--space-8); white-space: nowrap; }
+.pad-item > svg { flex: none; color: var(--muted); }
+.pad-item[data-tone="off"], .pad-item[data-tone="off"] > svg { color: var(--quiet); }
+.pad-item[data-tone="warn"], .pad-item[data-tone="warn"] > svg { color: var(--alert-text); }
+
+/* Battery: >20% neutral, ≤20% warning, ≤10% failure and breathing, a bolt while charging. */
+.battery-chip { display: inline-flex; align-items: center; gap: var(--space-4); white-space: nowrap; font-weight: 600; font-variant-numeric: tabular-nums; }
+.battery-chip small { font-size: 12px; font-weight: 500; }
+.battery-icon { flex: none; width: 30px; height: 16px; }
+.battery-shell { fill: none; stroke: currentColor; stroke-width: 1.6; opacity: .75; }
+.battery-cap { fill: currentColor; opacity: .75; }
+.battery-level { fill: currentColor; }
+.battery-bolt { fill: var(--surface); stroke: currentColor; stroke-width: 1.1; stroke-linejoin: round; }
+.battery-chip[data-tone="low"] { color: var(--alert-text); }
+.battery-chip[data-tone="critical"] { color: var(--alert-text); }
+.battery-chip[data-tone="critical"] :is(.battery-level, .battery-shell) { animation: tb-breathe 1.6s ease-in-out infinite; }
+.battery-chip[data-tone="charging"] .battery-level { transform-box: fill-box; transform-origin: left; animation: tb-fill 2.4s ease-in-out infinite; }
+@keyframes tb-breathe { 50% { opacity: .35; } }
+@keyframes tb-fill { 0% { transform: scaleX(.55); } 70%, 100% { transform: scaleX(1); } }
+
+/* F-02: what the bar gives up when it does not fit (TopBar.tsx `useTightBar`). The words stay for assistive technology. */
+.tb-main[data-tight] :is(.tb-words, .pad-item-name), .tb-main[data-tight]:not([data-tight="1"]) .tb-refresh-words, .tb-main[data-tight="5"] .tb-level {
+  position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.ds-app .tb-main:is([data-tight="3"], [data-tight="4"], [data-tight="5"]) { gap: 0; }
+.ds-app .tb-main:is([data-tight="3"], [data-tight="4"], [data-tight="5"]) .tb-corner { gap: var(--space-4); }
+.ds-app .tb-main:is([data-tight="4"], [data-tight="5"]) .b-tabbar-tabs > button { padding: 0 var(--space-8); }
+
+/* Configuration: reload and 恢复默认. The draft and 应用 live on the footer (TASTE-207). */
+
+/* TASTE-402: the corner — how it is connected, the battery, the notice count, refresh. Nothing else lives under the bar:
+   what needs the player is in the notice center (notices/NoticeCenter.tsx). */
+.tb-corner { display: flex; align-items: center; gap: var(--space-16); margin-left: var(--space-8); white-space: nowrap; }
+.tb-corner .tb-tool { width: 36px; }
+/* UNIFY: the shared icon button's name tip opens downwards here (the bar is at the top of the window). */
+.top-bar .tb-corner .tb-tool[data-tip]::after { top: calc(100% + 6px); bottom: auto; }
+/* B9: the desktop lock always stands here. Open it is quiet; locked (the controller moves nothing) it is a deeper
+   orange than 黄 warning, and one press unlocks it. */
+.tb-corner .tb-lock { color: var(--quiet); }
+.tb-corner .tb-lock[aria-disabled] { cursor: default; }
+.tb-corner .tb-lock[data-locked] { color: color-mix(in oklch, var(--warning), var(--failure) 45%); }
+.tb-corner .tb-lock[data-locked] > svg { stroke-width: 2.6; }
+.tb-count { display: inline-flex; align-items: center; gap: var(--space-4); height: var(--spacing-pager); padding: 0 var(--space-8);
+  border: 0; background: none; color: var(--ink-2); font: inherit; font-size: var(--text-legend); font-weight: var(--weight-strong);
+  font-variant-numeric: tabular-nums; cursor: pointer; }
+/* 警 is for the count and the full-screen warning only (design.md §3.9). */
+.tb-count[data-count] { background: var(--alert); color: var(--on-alert); }
+.tb-count[aria-pressed="true"] { outline: 2px solid var(--focus-line); outline-offset: 2px; }
+
+@media (prefers-reduced-motion: reduce) {
+  .top-bar :is(.battery-level, .battery-shell) { animation: none; }
+}

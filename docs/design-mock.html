@@ -1,0 +1,599 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>DS Control Wireless · TASTE 样稿 3</title>
+<style>
+/* TASTE 样稿 3：一套设计，四个参数（形、斜度、质感、色板）。数值以 design.md §3 为准。
+   键盘：Q / E 翻页，方向键走焦点和改值，回车进入，Esc 返回，T 换主题。
+   所有颜色都从 底 / 字 / 板 / 光 / 警 五个值算出来（见脚本 apply）。 */
+:root {
+  --font: -apple-system, BlinkMacSystemFont, "PingFang SC", "SF Pro Text", sans-serif;
+  --digit: "DIN Condensed", "DIN Alternate", "Helvetica Neue", var(--font);
+  --ease: cubic-bezier(0.22, 1, 0.36, 1);
+}
+* { box-sizing: border-box; }
+html, body { height: 100%; margin: 0; overflow: hidden; }
+body { background: var(--outside, #dfe5ef); font: 400 15px/24px var(--font); -webkit-font-smoothing: antialiased; transition: background .3s; }
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; padding: 0; }
+h1, h2, h3, p, figure { margin: 0; }
+:focus { outline: none; }
+
+.rig { position: absolute; left: 50%; top: 50%; width: 1180px; height: 912px; margin: -456px 0 0 -590px; transform-origin: center; }
+.window { position: relative; width: 1180px; height: 808px; overflow: hidden; border-radius: 12px; background: var(--paper); color: var(--ink);
+  --ink-2: color-mix(in srgb, var(--ink) 64%, var(--paper)); --ink-3: color-mix(in srgb, var(--ink) 40%, var(--paper)); --rule: color-mix(in srgb, var(--ink) 13%, transparent);
+  --on-slab-2: color-mix(in srgb, var(--on-slab) 78%, transparent); --on-bar-2: color-mix(in srgb, var(--on-bar) 66%, transparent); }
+
+/* 板：全 App 只有一块，翻页时滑到新位置 */
+.slab { position: absolute; left: 0; top: 76px; width: 1180px; height: 684px; overflow: visible; color: var(--slab); }
+#slab-fill { fill: var(--slab-fill); }
+#slab-scan { fill: url(#scan); opacity: .2; display: none; }
+#slab-line { fill: none; stroke: var(--slab); stroke-width: 0; }
+
+/* 切角：所有小片共用一个形状，由 --tl --tr --br --bl 四个系数决定；各自报上自己的高 --h */
+.plate b, .f[data-focus]::before, .sub button[aria-selected="true"], .layers button[aria-selected="true"], .legend .draft, .hud .alert, .moment .how, .steps i {
+  clip-path: polygon(calc(var(--h) * var(--tl)) 0, calc(100% - var(--h) * var(--tr)) 0, calc(100% - var(--h) * var(--br)) 100%, calc(var(--h) * var(--bl)) 100%); }
+
+/* 按键图标 */
+.g { display: inline-grid; place-items: center; flex: none; min-width: 26px; height: 26px; padding: 0 7px; border-radius: 999px; box-shadow: inset 0 0 0 1.5px currentColor; font: 700 11px/1 var(--font); letter-spacing: .02em; }
+.g.s { padding: 0; width: 26px; }
+.g svg { width: 12px; height: 12px; }
+.g.sm { min-width: 22px; height: 22px; font-size: 10px; padding: 0 6px; }
+.g.sm.s { width: 22px; padding: 0; }
+
+/* 顶：横向翻页 */
+.top { position: relative; z-index: 2; display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; height: 76px; padding: 0 32px; border-bottom: 2px solid var(--ink); background: var(--paper); }
+.brand { font: 700 15px/1 var(--digit); letter-spacing: .14em; }
+.tabs { position: relative; display: flex; align-items: center; gap: 2px; height: 74px; }
+.tabs > .g { margin: 0 14px; color: var(--ink-2); }
+.tabs button.t { position: relative; z-index: 1; height: 44px; padding: 0 20px; font: 600 17px/1 var(--font); color: var(--ink-2); transition: color .2s var(--ease); white-space: nowrap; }
+.tabs button.t:hover { color: var(--ink); }
+.tabs button.t[aria-selected="true"] { color: var(--on-plate); }
+.plate { position: absolute; top: 15px; height: 44px; --h: 44px; transition: left .32s var(--ease), width .32s var(--ease); }
+.plate b { position: absolute; inset: 0; background: var(--slab); }
+.hud { justify-self: end; display: flex; align-items: center; gap: 14px; font: 600 13px/1 var(--font); }
+.hud .batt { display: inline-flex; align-items: center; gap: 6px; font: 700 17px/1 var(--digit); padding-top: 2px; }
+.hud .batt i { position: relative; width: 24px; height: 12px; margin-top: -2px; border-radius: 3px; box-shadow: inset 0 0 0 1.5px currentColor; }
+.hud .batt i::before { content: ""; position: absolute; inset: 3px auto 3px 3px; width: 13px; background: currentColor; }
+.hud .alert { --h: 22px; display: inline-grid; place-items: center; width: 34px; height: 22px; background: var(--alert); color: var(--on-alert); font: 700 15px/1 var(--digit); padding-top: 2px; }
+
+/* 页 */
+.page { position: absolute; inset: 76px 0 48px 0; display: none; }
+.page[data-on] { display: block; animation: slide .32s var(--ease); }
+.page[data-on][data-dir="-1"] { animation-name: slide-back; }
+@keyframes slide { from { opacity: 0; transform: translateX(36px); } }
+@keyframes slide-back { from { opacity: 0; transform: translateX(-36px); } }
+.numeral { position: absolute; top: 534px; color: var(--slab-tint); font: 700 190px/150px var(--digit); letter-spacing: -0.02em; pointer-events: none; user-select: none; }
+/* 小页签带着自己的一块底：板滑到它身后时，是板被切掉一个缺口，字的颜色不用跟着变 */
+.sub { position: absolute; z-index: 1; left: 0; right: 0; top: 0; height: 56px; display: flex; justify-content: space-between; color: var(--ink-2); font: 400 14px/1 var(--font); pointer-events: none; }
+.sub > div { --h: 56px; display: flex; align-items: center; gap: 2px; padding: 4px 20px 0 44px; background: var(--paper); pointer-events: auto;
+  clip-path: polygon(0 0, calc(100% - var(--h) * var(--tr)) 0, calc(100% - var(--h) * var(--br)) 100%, 0 100%); }
+.sub > .end { gap: 8px; padding: 4px 48px 0 36px; clip-path: polygon(calc(var(--h) * var(--tl)) 0, 100% 0, 100% 100%, calc(var(--h) * var(--bl)) 100%); }
+.sub .set > .g { margin-right: 8px; } .sub .set > .g ~ .g { margin: 0 0 0 8px; }
+.sub button { --h: 30px; height: 30px; padding: 0 12px; color: var(--ink-2); }
+.sub button[aria-selected="true"] { color: var(--paper); background: var(--ink); font-weight: 600; }
+.sub .end b { color: var(--ink); font-weight: 600; }
+/* 焦点：一块「光」色的切片。全界面只有这一种 */
+.f { position: relative; isolation: isolate; transition: color .1s linear, transform .14s var(--ease); }
+.f[data-focus] { color: var(--on-acid); }
+.f[data-focus]::before { content: ""; position: absolute; z-index: -1; inset: 0; background: var(--acid); }
+.f:active { transform: scale(0.985); }
+
+/* 底：按键提示只在这里 */
+.legend { position: absolute; z-index: 2; left: 0; right: 0; bottom: 0; height: 48px; display: flex; align-items: center; justify-content: flex-end; gap: 22px; padding: 0 32px; background: var(--bar); color: var(--on-bar); font: 400 13px/1 var(--font); }
+.legend > span { display: inline-flex; align-items: center; gap: 7px; }
+.legend .draft { --h: 30px; margin-right: auto; height: 30px; padding: 0 18px; background: var(--acid); color: var(--on-acid); }
+.legend .draft b { font-weight: 600; }
+
+/* ── 键位：总览图 ── */
+.diagram { position: absolute; inset: 0; }
+.diagram > svg.pad { position: absolute; left: 330px; top: 120px; width: 520px; }
+.pad .shell { fill: #fff; stroke: var(--shell-line); stroke-width: 2.5; }
+.pad .core { fill: #0b1026; } .pad .soft { fill: #e9eef7; } .pad .mark { fill: none; stroke: #566080; stroke-width: 1.7; stroke-linejoin: round; stroke-linecap: round; }
+.pad .lb { fill: none; stroke: var(--acid); stroke-width: 5; stroke-linecap: round; }
+.pad .shade { fill: color-mix(in srgb, var(--slab-base) 78%, #000); }
+.diagram > svg.wire { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wire line { stroke: var(--wire); stroke-width: 2; }
+.wire circle { fill: color-mix(in srgb, var(--acid) 60%, transparent); stroke: var(--wire); stroke-width: 2; }
+.call { --h: 42px; position: absolute; display: flex; align-items: center; gap: 12px; height: 42px; padding: 0 20px; font: 400 16px/1 var(--font); white-space: nowrap; }
+.call .none { color: var(--ink-3); }
+.call[data-focus] .none { color: inherit; opacity: .6; }
+.layers { position: absolute; top: 492px; transform: translateX(-50%); display: flex; align-items: center; gap: 2px; color: var(--on-slab); font: 400 14px/1 var(--font); }
+.layers button { --h: 34px; display: inline-flex; align-items: center; gap: 6px; height: 34px; padding: 0 18px; color: var(--on-slab-2); white-space: nowrap; }
+.layers button[aria-selected="true"] { background: var(--on-slab); color: var(--slab-base); font-weight: 600; }
+.layers > .g { margin-left: 12px; color: var(--on-slab-2); }
+
+/* 编辑抽屉 */
+.sheet { position: absolute; z-index: 3; top: 0; right: 0; bottom: 0; width: 590px; padding: 44px 32px 0 196px; display: none; background: var(--bar); color: var(--on-bar); }
+.sheet[data-on] { display: block; animation: sheet .3s var(--ease); }
+@keyframes sheet { from { transform: translateX(120px); } }
+.sheet h2 { display: flex; align-items: center; gap: 14px; margin-bottom: 4px; font: 600 36px/46px var(--font); letter-spacing: -0.02em; }
+.sheet h2 .g { min-width: 36px; width: 36px; height: 36px; } .sheet h2 .g svg { width: 16px; height: 16px; }
+.sheet > p { margin-bottom: 22px; color: var(--on-bar-2); }
+
+/* 选项行 */
+.opts { display: grid; }
+.opts h3 { margin: 20px 0 4px 22px; color: var(--ink-3); font: 600 12px/16px var(--font); letter-spacing: .1em; }
+.opts h3:first-child { margin-top: 0; }
+.opt { --h: 52px; display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 16px; width: 100%; height: 52px; padding: 0 22px; text-align: left; font: 400 17px/1 var(--font); box-shadow: inset 0 -1px 0 var(--rule); }
+.opt[data-focus] { box-shadow: none; }
+.opt .val { display: inline-flex; align-items: center; gap: 12px; color: var(--ink-2); }
+.opt[data-focus] .val { color: inherit; font-weight: 600; }
+.opt .arr { width: 10px; opacity: 0; font: 600 18px/1 var(--font); }
+.opt[data-focus] .arr { opacity: 1; }
+.opt .go { color: var(--ink-3); } .opt[data-focus] .go { color: inherit; }
+.meter { position: relative; width: 150px; height: 8px; background: color-mix(in srgb, currentColor 16%, transparent); }
+.meter::before { content: ""; position: absolute; inset: 0 auto 0 0; width: calc(var(--v) * 100%); background: var(--ink); transition: width .12s var(--ease); }
+.opt[data-focus] .meter::before { background: currentColor; }
+.opt .num { min-width: 3.4em; text-align: right; font: 700 20px/1 var(--digit); padding-top: 3px; }
+.sheet .opts h3 { color: var(--on-bar-2); }
+.sheet .opt { box-shadow: inset 0 -1px 0 color-mix(in srgb, var(--on-bar) 16%, transparent); }
+.sheet .opt[data-focus] { box-shadow: none; }
+.sheet .opt .val, .sheet .opt .go { color: var(--on-bar-2); }
+.sheet .opt[data-focus] .val, .sheet .opt[data-focus] .go { color: inherit; }
+
+/* ── 设置：选项 + 情境 ── */
+.set-list { position: absolute; left: 48px; top: 68px; width: 530px; }
+.ctx { position: absolute; left: 816px; right: 44px; top: 96px; display: grid; gap: 12px; color: var(--on-slab); }
+.ctx .art svg { display: block; width: 168px; height: 168px; margin: 0 0 8px -12px; }
+.art .l { fill: none; stroke: var(--on-slab-2); stroke-width: 1.5; } .art .l3 { fill: none; stroke: var(--on-slab-2); stroke-width: 3; stroke-linecap: round; }
+.art .w { fill: var(--on-slab); } .art .wl { fill: none; stroke: var(--on-slab); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.art .a { fill: var(--art-hi); } .art .al { fill: none; stroke: var(--art-hi); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.ctx h2 { font: 600 32px/42px var(--font); letter-spacing: -0.02em; }
+.ctx p { color: var(--on-slab-2); font: 400 17px/28px var(--font); min-height: 56px; }
+.ctx small { color: var(--on-slab-2); font: 700 18px/1 var(--digit); letter-spacing: .04em; }
+
+/* ── 装备栏 ── */
+.wheel { position: absolute; left: 60px; top: 84px; width: 500px; height: 500px; color: var(--on-slab); }
+.wheel > svg { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; overflow: visible; }
+.wheel .ring { fill: none; stroke: color-mix(in srgb, var(--on-slab) 36%, transparent); stroke-width: 2; }
+#arc { fill: none; stroke: var(--acid); stroke-width: 10; stroke-dasharray: 122 1361; transition: transform .3s var(--ease); }
+.slot { position: absolute; display: grid; place-items: center; width: 92px; height: 92px; margin: -46px 0 0 -46px; border-radius: 50%; background: var(--slot-bg); color: var(--slot-fg); box-shadow: inset 0 0 0 1.5px var(--slot-line); }
+.slot svg { width: 36px; height: 36px; }
+.slot[data-empty] { background: none; box-shadow: none; border: 2px dashed color-mix(in srgb, var(--on-slab) 55%, transparent); color: var(--on-slab); }
+.slot[data-focus] { background: var(--acid); color: var(--on-acid); transform: scale(1.12); border-color: transparent; box-shadow: none; }
+.slot[data-focus]::before { display: none; }
+.hub { position: absolute; left: 50%; top: 50%; transform: translate(-50%, -50%); text-align: center; pointer-events: none; }
+.hub b { display: block; font: 600 30px/38px var(--font); letter-spacing: -0.02em; }
+.hub span { color: var(--on-slab-2); font: 400 14px/20px var(--font); }
+.side { position: absolute; left: 730px; right: 48px; top: 104px; }
+
+.blank { position: absolute; inset: 0; display: grid; place-content: center; justify-items: center; gap: 8px; color: var(--ink-3); text-align: center; }
+.blank b { color: var(--ink); font: 600 36px/46px var(--font); }
+
+/* ── 时刻：整屏的警告 ── */
+.moment { position: absolute; z-index: 5; inset: 0; display: none; grid-template-rows: auto 1fr auto auto; justify-items: center; background: var(--alert); color: var(--on-alert); text-align: center; }
+.moment[data-on] { display: grid; animation: wipe .34s var(--ease); }
+@keyframes wipe { from { clip-path: inset(0 0 0 100%); } to { clip-path: inset(0); } }
+.hazard { width: 100%; height: 26px; background: repeating-linear-gradient(-58deg, var(--on-alert) 0 18px, transparent 18px 36px); }
+.fuse { position: absolute; top: 26px; left: 0; right: 0; height: 6px; background: var(--on-alert); transform-origin: left; animation: fuse 12s linear forwards; }
+@keyframes fuse { to { transform: scaleX(0); } }
+.moment .in { align-self: center; display: grid; justify-items: center; gap: 10px; }
+.steps { display: flex; align-items: center; gap: 10px; font: 700 20px/1 var(--digit); letter-spacing: .08em; }
+.steps span { font: 600 14px/1 var(--font); letter-spacing: .1em; }
+.steps i { --h: 8px; width: 34px; height: 8px; background: color-mix(in srgb, var(--on-alert) 24%, transparent); } .steps i[data-on] { background: var(--on-alert); }
+.moment h2 { font: 600 76px/92px var(--font); letter-spacing: -0.04em; }
+.moment p { max-width: 20em; font: 400 18px/28px var(--font); }
+.dials { display: flex; gap: 56px; margin: 20px 0 8px; }
+.dials figure { display: grid; justify-items: center; gap: 10px; font: 600 14px/1 var(--font); }
+.dials svg { width: 148px; height: 148px; }
+.dials .disc { fill: var(--on-alert); } .dials .zone { fill: var(--dial-zone); } .dials .dot { fill: var(--dial-dot); }
+.moment .how { --h: 40px; height: 40px; padding: 0 24px; display: inline-flex; align-items: center; background: var(--on-alert); color: var(--alert); font: 600 15px/1 var(--font); }
+.window .moment .legend { position: static; width: 100%; justify-content: center; background: none; color: inherit; font-weight: 600; box-shadow: none; backdrop-filter: none; }
+
+/* ── 质感：全息 ── 板是半透明的，带扫描线和细边；面板透出底下；大字变细 */
+[data-tex="holo"] #slab-scan { display: block; }
+[data-tex="holo"] #slab-line { stroke-width: 1; opacity: .8; }
+[data-tex="holo"] .top { border-bottom-width: 1px; border-color: color-mix(in srgb, var(--slab) 60%, transparent); }
+[data-tex="holo"] :is(.legend, .sheet) { backdrop-filter: blur(14px); }
+[data-tex="holo"] .legend { box-shadow: inset 0 1px 0 color-mix(in srgb, var(--slab) 40%, transparent); }
+[data-tex="holo"] :is(.ctx h2, .hub b, .sheet h2, .blank b) { font-weight: 300; letter-spacing: .04em; }
+[data-tex="holo"] .opts h3 { letter-spacing: .24em; }
+[data-tex="holo"] .numeral { font-weight: 400; }
+[data-tex="holo"] .f[data-focus] { filter: drop-shadow(0 0 10px color-mix(in srgb, var(--acid) 45%, transparent)); }
+
+/* ── 质感：辉光 ── 板只剩发光的边；焦点、灯条、连线都带光晕；页码是空心的 */
+[data-tex="glow"] #slab-line { stroke-width: 2; }
+[data-tex="glow"] .slab { filter: drop-shadow(0 0 6px var(--slab)) drop-shadow(0 0 22px color-mix(in srgb, var(--slab) 70%, transparent)); }
+[data-tex="glow"] .top { border-bottom-color: var(--slab); box-shadow: 0 0 18px color-mix(in srgb, var(--slab) 70%, transparent); }
+[data-tex="glow"] .legend { box-shadow: inset 0 2px 0 var(--slab), 0 0 22px color-mix(in srgb, var(--slab) 70%, transparent); }
+[data-tex="glow"] :is(.f[data-focus], .plate) { filter: drop-shadow(0 0 6px var(--acid)) drop-shadow(0 0 20px color-mix(in srgb, var(--acid) 65%, transparent)); }
+[data-tex="glow"] :is(.wire, .pad .lb, #arc) { filter: drop-shadow(0 0 5px var(--acid)) drop-shadow(0 0 14px var(--acid)); }
+[data-tex="glow"] .numeral { color: transparent; -webkit-text-stroke: 1.5px color-mix(in srgb, var(--slab) 55%, transparent); }
+[data-tex="glow"] :is(.ctx h2, .hub b, .sheet h2) { text-shadow: 0 0 18px color-mix(in srgb, var(--slab) 80%, transparent); }
+
+/* ── 调参台（只是样稿的工具，不是界面的一部分）── */
+.tune { position: absolute; left: 0; right: 0; bottom: 0; height: 88px; display: grid; grid-template-rows: 1fr 1fr; gap: 6px; padding: 10px 16px; border-radius: 12px; background: #15171c; color: #c9cedb; font: 400 12px/1 var(--font); }
+.tune > div { display: flex; align-items: center; gap: 18px; }
+.tune label, .tune .grp { display: inline-flex; align-items: center; gap: 6px; white-space: nowrap; }
+.tune em { font-style: normal; color: #7d8496; }
+.tune button { height: 26px; padding: 0 10px; border-radius: 6px; background: #23262e; color: #c9cedb; }
+.tune button[aria-pressed="true"] { background: #f2f4f8; color: #15171c; font-weight: 600; }
+.tune button i { display: inline-block; width: 8px; height: 8px; margin-right: 2px; }
+.tune input[type="range"] { width: 150px; accent-color: #f2f4f8; }
+.tune input[type="color"] { width: 28px; height: 24px; padding: 0; border: 1px solid #3a3f4c; border-radius: 5px; background: none; }
+.tune output { min-width: 4.4em; color: #f2f4f8; font-variant-numeric: tabular-nums; }
+.tune .tip { margin-left: auto; color: #7d8496; }
+</style>
+</head>
+<body>
+<div class="rig" id="rig">
+<div class="window" id="window" data-tex="flat">
+  <svg class="slab" viewBox="0 0 1180 684" aria-hidden="true">
+    <defs><pattern id="scan" width="4" height="4" patternUnits="userSpaceOnUse"><rect width="4" height="1" fill="currentColor"/></pattern></defs>
+    <polygon id="slab-fill"/><polygon id="slab-scan"/><polygon id="slab-line"/>
+  </svg>
+  <header class="top">
+    <div class="brand">DS CONTROL WIRELESS</div>
+    <nav class="tabs" id="tabs" aria-label="页面"><span class="g">L1</span><span class="g">R1</span><i class="plate" id="plate"><b></b></i></nav>
+    <div class="hud"><span>蓝牙</span><span class="batt"><i></i>75</span><span class="alert" title="提醒中心：报错和待处理的事都收在这里">1</span></div>
+  </header>
+
+  <!-- 键位：总览图 -->
+  <section class="page" data-page="键位">
+    <b class="numeral" id="num-keys">01</b>
+    <div class="sub"><div class="set"><span class="g sm">L2</span><button aria-selected="true">手柄</button><button>组合键</button><button>宏</button><button>方案</button><span class="g sm">R2</span></div>
+      <div class="end">方案<b>全局</b></div></div>
+    <div class="diagram" id="diagram">
+      <svg class="pad" viewBox="30 40 500 330" aria-hidden="true">
+        <ellipse class="shade" cx="280" cy="358" rx="176" ry="9"/>
+        <path class="core" d="M92 96C104 60 150 50 190 56v22H96Z"/><path class="core" d="M468 96C456 60 410 50 370 56v22h94Z"/>
+        <path class="shell" d="M150 66C200 54 360 54 410 66c45 4 68 30 80 68 22 70 38 138 22 182-10 26-50 28-68 0-20-36-40-76-72-84H188c-32 8-52 48-72 84-18 28-58 26-68 0-16-44 0-112 22-182 12-38 35-64 80-68Z"/>
+        <path class="core" d="M186 158c30 10 158 10 188 0 24 10 30 50-2 74H188c-32-24-26-64-2-74Z"/>
+        <path class="soft" d="M210 70h140c5 0 7 4 6 9l-16 62c-2 8-8 12-16 12h-88c-8 0-14-4-16-12l-16-62c-1-5 1-9 6-9Z"/>
+        <path class="lb" d="M204 82 219 142M356 82 341 142"/>
+        <g class="soft">
+          <rect x="119" y="98" width="18" height="24" rx="5"/><rect x="119" y="136" width="18" height="24" rx="5"/>
+          <rect x="94" y="120" width="24" height="18" rx="5"/><rect x="138" y="120" width="24" height="18" rx="5"/>
+          <rect x="176" y="80" width="7" height="16" rx="3.5"/><rect x="377" y="80" width="7" height="16" rx="3.5"/>
+          <circle cx="432" cy="100" r="13"/><circle cx="460" cy="129" r="13"/><circle cx="404" cy="129" r="13"/><circle cx="432" cy="158" r="13"/>
+        </g>
+        <g class="mark"><path d="M432 94l5.5 9.5h-11Z"/><circle cx="460" cy="129" r="5.5"/><rect x="399" y="124" width="10" height="10" rx="1"/><path d="M427 153l10 10M437 153l-10 10"/></g>
+        <circle cx="222" cy="198" r="27" fill="#000414"/><circle cx="222" cy="198" r="18" fill="#2a3252"/>
+        <circle cx="338" cy="198" r="27" fill="#000414"/><circle cx="338" cy="198" r="18" fill="#2a3252"/>
+        <circle cx="280" cy="204" r="7" fill="#2a3252"/>
+      </svg>
+      <svg class="wire" viewBox="0 0 1180 684"><line id="wire" opacity="0"/><circle id="ring" r="0"/></svg>
+      <div class="layers" id="layers"><button aria-selected="true" data-layer="base">单按</button><button data-layer="l1">按住<span class="g sm">L1</span></button><button data-layer="hold">长按</button><span class="g sm s" title="方块键换层"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="2.5" y="2.5" width="7" height="7" rx=".8"/></svg></span></div>
+    </div>
+    <aside class="sheet" id="sheet" aria-label="编辑按键"><h2 id="sheet-title"></h2><p id="sheet-sub"></p><div class="opts" id="sheet-opts"></div></aside>
+  </section>
+
+  <!-- 装备栏 -->
+  <section class="page" data-page="装备栏">
+    <b class="numeral" style="left:36px">02</b>
+    <div class="sub"><div class="set"><span class="g sm">L2</span><button aria-selected="true">主轮</button><button>第二轮</button><button>＋ 新建</button><span class="g sm">R2</span></div><div class="end">方案<b>全局</b></div></div>
+    <div class="wheel" id="wheel">
+      <svg viewBox="-250 -250 500 500"><circle class="ring" r="236"/><circle class="ring" r="112"/><circle id="arc" r="236"/></svg>
+      <div class="hub"><b id="hub-name">终端</b><span id="hub-what">打开 App</span></div>
+    </div>
+    <div class="side">
+      <div class="opts" id="wheel-opts">
+        <h3>这一格</h3>
+        <button class="opt f"><span>动作</span><span class="val"><span id="w-act">打开 App · 终端</span><span class="go">›</span></span></button>
+        <button class="opt f"><span>图标</span><span class="val">跟随 App<span class="go">›</span></span></button>
+        <button class="opt f"><span>手感</span><span class="val">咔嗒<span class="go">›</span></span></button>
+        <h3>这个轮</h3>
+        <button class="opt f"><span>呼出</span><span class="val"><span class="g sm">L2</span><span class="g sm">R2</span><span class="go">›</span></span></button>
+        <button class="opt f" data-values="6|8|10|12"><span>格数</span><span class="val"><b class="arr">‹</b><span class="v">8</span><b class="arr">›</b></span></button>
+      </div>
+    </div>
+  </section>
+
+  <!-- 设置：选项 + 情境 -->
+  <section class="page" data-page="设置">
+    <b class="numeral" style="right:36px">07</b>
+    <div class="sub"><div class="set"><span class="g sm">L2</span><button>手柄</button><button aria-selected="true">光标与按键</button><button>智能体</button><button>双机</button><button>通用</button><span class="g sm">R2</span></div></div>
+    <div class="set-list">
+      <div class="opts" id="set-opts">
+        <h3>光标</h3>
+        <button class="opt f" data-min="1" data-max="2760" data-art="stick" data-desc="右摇杆推到底时，光标每秒走多远。" data-meta="默认 1600 · 范围 1–10000"><span>光标速度</span><span class="val"><span class="meter" style="--v:.58"></span><span class="num">1600</span></span></button>
+        <button class="opt f" data-min="1" data-max="3040" data-art="scroll" data-desc="左摇杆推到底时，页面每秒滚多远。" data-meta="默认 1400 · 范围 1–10000"><span>滚动速度</span><span class="val"><span class="meter" style="--v:.46"></span><span class="num">1400</span></span></button>
+        <button class="opt f" data-values="关|开" data-art="invert" data-desc="开启后，向上推是向下滚。" data-meta="默认 关"><span>反转滚动</span><span class="val"><b class="arr">‹</b><span class="v">关</span><b class="arr">›</b></span></button>
+        <button class="opt f" data-art="more" data-desc="死区、缩放、加速和减速。很少需要改。" data-meta="4 项"><span>更多</span><span class="val"><span class="go">›</span></span></button>
+        <h3>按键</h3>
+        <button class="opt f" data-min="0.1" data-max="1.6" data-unit=" 秒" data-fixed="2" data-art="repeat" data-desc="按住一个键，过多久开始连发。" data-meta="默认 0.4 秒 · 范围 0.1–2 秒"><span>重复等待</span><span class="val"><span class="meter" style="--v:.2"></span><span class="num">0.40 秒</span></span></button>
+        <button class="opt f" data-min="0.02" data-max="0.4" data-unit=" 秒" data-fixed="2" data-art="repeat" data-desc="连发时，两次之间隔多久。" data-meta="默认 0.05 秒 · 范围 0.02–1 秒"><span>重复间隔</span><span class="val"><span class="meter" style="--v:.08"></span><span class="num">0.05 秒</span></span></button>
+        <h3>安全</h3>
+        <button class="opt f" id="guard" data-art="guard" data-desc="手柄离手时，智能体自动停下。关闭要过三次警告。" data-meta="默认 开"><span>手柄动态检测</span><span class="val"><span class="v">开</span><span class="go">›</span></span></button>
+      </div>
+    </div>
+    <aside class="ctx" aria-live="polite"><div class="art" id="ctx-art"></div><h2 id="ctx-title"></h2><p id="ctx-desc"></p><small id="ctx-meta"></small></aside>
+  </section>
+
+  <footer class="legend" id="legend"></footer>
+
+  <!-- 时刻：关闭动态检测 -->
+  <div class="moment" id="moment" role="alertdialog" aria-label="关闭动态检测">
+    <i class="hazard"></i><i class="fuse"></i>
+    <div class="in">
+      <div class="steps"><span>警告</span>1 / 3<i data-on></i><i></i><i></i></div>
+      <h2>没人看着</h2>
+      <p>放下手柄后，智能体仍会继续点按和输入。</p>
+      <div class="dials">
+        <figure><svg viewBox="-74 -74 148 148"><circle class="disc" r="70"/><path class="zone" d="M-49.5 -49.5A70 70 0 0 1 0 -70L0 -40A40 40 0 0 0 -28.3 -28.3Z"/><circle class="dot" cx="-10" cy="-16" r="10"/></svg>左摇杆</figure>
+        <figure><svg viewBox="-74 -74 148 148"><circle class="disc" r="70"/><path class="zone" d="M70 0A70 70 0 0 1 49.5 49.5L28.3 28.3A40 40 0 0 0 40 0Z"/><circle class="dot" cx="5" cy="4" r="10"/></svg>右摇杆</figure>
+      </div>
+      <div class="how">把两个摇杆推进亮区，按住</div>
+    </div>
+    <div class="legend"><span><i class="g s"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7"><circle cx="6" cy="6" r="3.8"/></svg></i>取消，全部作废</span></div>
+    <i class="hazard"></i>
+  </div>
+</div>
+
+<!-- 调参台 -->
+<div class="tune" id="tune">
+  <div><span class="grp"><em>主题</em><span class="grp" id="t-themes"></span></span>
+    <span class="grp"><em>质感</em><span class="grp" id="t-tex"></span></span><span class="tip">Q / E 翻页 · 方向键 · 回车 · Esc · T 换主题</span></div>
+  <div><span class="grp"><em>形</em><span class="grp" id="t-shape"></span></span>
+    <label><em>斜度</em><input type="range" id="t-angle" min="-20" max="20" step="1" /><output id="t-angle-out"></output></label>
+    <span class="grp"><em>色板</em><label>底<input type="color" data-color="paper" /></label><label>字<input type="color" data-color="ink" /></label><label>板<input type="color" data-color="slab" /></label><label>光<input type="color" data-color="acid" /></label><label>警<input type="color" data-color="alert" /></label></span></div>
+</div>
+</div>
+
+<script>
+const $ = (selector, root = document) => root.querySelector(selector), $$ = (selector, root = document) => [...root.querySelectorAll(selector)]
+const win = $('#window')
+
+// ══ 参数 ══  一套设计只有这四样可调：形、斜度、质感、五个颜色。
+const themes = {
+  晴空: { shape: 'para', angle: 12, tex: 'flat', colors: { paper: '#ffffff', ink: '#0b1026', slab: '#0062f2', acid: '#d4ff2a', alert: '#ff4b26' } },
+  夜航: { shape: 'para', angle: 12, tex: 'flat', colors: { paper: '#0b1026', ink: '#eef2ff', slab: '#0062f2', acid: '#d4ff2a', alert: '#ff4b26' } },
+  酸雨: { shape: 'para', angle: -14, tex: 'flat', colors: { paper: '#f1efe4', ink: '#0a0a0a', slab: '#c6ff1f', acid: '#4a2bff', alert: '#ff2e6c' } },
+  红线: { shape: 'para', angle: 0, tex: 'flat', colors: { paper: '#ffffff', ink: '#16181d', slab: '#e41f28', acid: '#19a8f0', alert: '#16181d' } },
+  混凝土: { shape: 'para', angle: 10, tex: 'flat', colors: { paper: '#d8d4cc', ink: '#121212', slab: '#121212', acid: '#e4231b', alert: '#e4231b' } },
+  雾岸: { shape: 'para', angle: -8, tex: 'holo', colors: { paper: '#0a0f14', ink: '#d5e6ee', slab: '#6fd3f0', acid: '#ffb23e', alert: '#ff5a3c' } },
+  光网: { shape: 'para', angle: 16, tex: 'glow', colors: { paper: '#020509', ink: '#ddf7ff', slab: '#19e3ff', acid: '#d4ff2a', alert: '#ff7a1a' } },
+}
+const shapeNames = { para: '平行四边形' }, texNames = { flat: '平涂', holo: '全息', glow: '辉光' }
+const state = { theme: '晴空', ...structuredClone(themes.晴空) }
+
+// 颜色的算术
+const rgb = color => [1, 3, 5].map(i => parseInt(color.slice(i, i + 2), 16))
+const hex = values => '#' + values.map(v => Math.round(v).toString(16).padStart(2, '0')).join('')
+const mix = (a, b, share) => hex(rgb(a).map((v, i) => v + (rgb(b)[i] - v) * share))
+const alpha = (color, a) => `rgba(${rgb(color).join(',')},${a})`
+const lum = color => { const [r, g, b] = rgb(color).map(v => { v /= 255; return v <= 0.03928 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4 }); return 0.2126 * r + 0.7152 * g + 0.0722 * b }
+const contrast = (a, b) => { const [hi, lo] = [lum(a), lum(b)].sort((x, y) => y - x); return (hi + 0.05) / (lo + 0.05) }
+const best = (on, options) => options.reduce((pick, option) => contrast(option, on) > contrast(pick, on) ? option : pick)
+
+// 斜度和形 → 板的两条边各往哪边倒（l、r），小片的四个角各切多少（cut）。
+function lean() {
+  const k = Math.tan(state.angle * Math.PI / 180), m = Math.abs(k)
+  return state.shape === 'para' ? { l: k, r: k, cut: [Math.max(0, k), Math.max(0, -k), Math.max(0, k), Math.max(0, -k)] }
+    : state.shape === 'trap' ? { l: m, r: -m, cut: [m, m, 0, 0] } : { l: -m, r: m, cut: [0, 0, m, m] }
+}
+// 每一页的板：左边、右边的位置（null 是伸出窗口），和这两条边绕着转的高度 at（那一页主角的中心）。页内坐标，板占 y 0…684。
+const TOP = 0, BOTTOM = 684
+const slabs = { 键位: { l: 290, r: 890, at: 290 }, 装备栏: { l: null, r: 620, at: 334 }, 设置: { l: 700, r: null, at: 366 } }
+const rest = { l: 1150, r: null, at: 366 }
+const edge = (spec, side, y) => spec[side] === null ? (side === 'l' ? -40 : 1220) : spec[side] + lean()[side] * (spec.at - y)
+const slabPoints = name => { const spec = slabs[name] ?? rest; return [edge(spec, 'l', TOP), TOP, edge(spec, 'r', TOP), TOP, edge(spec, 'r', BOTTOM), BOTTOM, edge(spec, 'l', BOTTOM), BOTTOM] }
+let slabNow = null, slabTimer = 0
+function moveSlab(target, duration) {
+  cancelAnimationFrame(slabTimer)
+  const from = slabNow ?? target, start = performance.now()
+  const draw = points => { const text = points.map(v => v.toFixed(1)).join(' '); for (const id of ['slab-fill', 'slab-scan', 'slab-line']) $('#' + id).setAttribute('points', text); slabNow = points }
+  if (!duration) return draw(target)
+  const tick = now => { const t = Math.min(1, (now - start) / duration), e = 1 - (1 - t) ** 4; draw(from.map((v, i) => v + (target[i] - v) * e)); if (t < 1) slabTimer = requestAnimationFrame(tick) }
+  slabTimer = requestAnimationFrame(tick)
+}
+
+function apply(duration = 0) {
+  const { paper, ink, slab, acid, alert } = state.colors, tex = state.tex, flat = tex === 'flat'
+  const dark = lum(paper) < lum(ink), darkest = dark ? paper : ink, lightest = dark ? ink : paper
+  const slabBase = flat ? slab : mix(paper, slab, tex === 'holo' ? 0.16 : 0.06)   // 板上的字实际压着的颜色
+  const onSlab = best(slabBase, [lightest, darkest]), onAlert = best(alert, ['#0b1026', '#ffffff', darkest, lightest])
+  const vars = {
+    paper, ink, slab, acid, alert, 'slab-base': slabBase, 'on-slab': onSlab, 'on-alert': onAlert,
+    'slab-fill': flat ? slab : alpha(slab, tex === 'holo' ? 0.16 : 0.06),
+    'slab-tint': flat ? mix(slab, onSlab, 0.17) : alpha(slab, 0.26),
+    'on-plate': best(slab, [lightest, darkest]), 'on-acid': best(acid, [darkest, lightest, '#0b1026', '#ffffff']),
+    bar: dark ? (tex === 'holo' ? alpha(mix(paper, ink, 0.1), 0.86) : mix(paper, ink, 0.1)) : ink, 'on-bar': dark ? ink : paper,
+    wire: contrast(ink, slabBase) > 2.2 ? ink : onSlab,
+    'shell-line': contrast('#ffffff', slabBase) < 1.7 ? darkest : 'transparent',
+    'slot-bg': flat ? onSlab : alpha(slab, 0.1), 'slot-fg': flat ? best(onSlab, [darkest, lightest]) : onSlab, 'slot-line': flat ? 'transparent' : alpha(onSlab, 0.6),
+    'art-hi': contrast(acid, slabBase) > 1.6 ? acid : onSlab,
+    'dial-zone': contrast(acid, onAlert) > 1.6 ? acid : alert, 'dial-dot': best(onAlert, ['#ffffff', '#0b1026']),
+  }
+  for (const [name, value] of Object.entries(vars)) win.style.setProperty('--' + name, value)
+  const k = lean(); ['tl', 'tr', 'br', 'bl'].forEach((name, i) => win.style.setProperty('--' + name, k.cut[i].toFixed(4)))
+  win.dataset.tex = tex
+  document.body.style.setProperty('--outside', dark ? '#000000' : mix(paper, ink, 0.12))
+  // 跟着板走的东西：两列键位标签、层切换、页码、抽屉的斜边
+  const keys = slabs.键位
+  parts.forEach(part => { part.edge = edge(keys, part.side, part.cy) + (part.side === 'l' ? -22 : 22)
+    part.el.style.right = part.side === 'l' ? 1180 - part.edge + 'px' : ''; part.el.style.left = part.side === 'l' ? '' : part.edge + 'px' })
+  $('#layers').style.left = (edge(keys, 'l', 509) + edge(keys, 'r', 509)) / 2 + 'px'
+  $('#num-keys').style.left = Math.max(edge(keys, 'l', 534), edge(keys, 'l', BOTTOM)) + 8 + 'px'
+  const sheetEdge = y => Math.max(0, 72.5 + k.l * (342 - y)).toFixed(1)
+  $('#sheet').style.clipPath = `polygon(${sheetEdge(0)}px 0, 100% 0, 100% 100%, ${sheetEdge(684)}px 100%)`
+  if (focused?.classList.contains('call')) point(parts.find(part => part.el === focused))
+  moveSlab(slabPoints(names[current] ?? '键位'), duration)
+  // 调参台自己的状态
+  $$('#t-themes button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.theme))
+  $$('#t-shape button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.shape))
+  $$('#t-tex button').forEach(b => b.setAttribute('aria-pressed', b.dataset.id === state.tex))
+  $('#t-angle').value = state.angle; $('#t-angle-out').textContent = state.angle === 0 ? '竖直' : `${state.angle > 0 ? '右' : '左'}倾 ${Math.abs(state.angle)}°`
+  $$('#tune input[type="color"]').forEach(input => { input.value = state.colors[input.dataset.color] })
+}
+
+// ══ 界面 ══
+// 焦点由页面自己记（data-focus），窗口不在前台时也照样显示。
+let focused = null
+function focusOn(el) {
+  if (!el) return
+  if (focused && focused !== el) { focused.removeAttribute('data-focus'); focused.dispatchEvent(new Event('unpick')) }
+  focused = el; el.setAttribute('data-focus', ''); el.focus({ preventScroll: true }); el.dispatchEvent(new Event('pick'))
+}
+const shapes = {
+  cross: '<path d="M2.8 2.8l6.4 6.4M9.2 2.8l-6.4 6.4" stroke-linecap="round"/>', circle: '<circle cx="6" cy="6" r="3.8"/>',
+  square: '<rect x="2.5" y="2.5" width="7" height="7" rx=".8"/>', triangle: '<path d="M6 2l4.3 7.6H1.7Z" stroke-linejoin="round"/>',
+  dpad: '<path d="M4.5 1.5h3v3h3v3h-3v3h-3v-3h-3v-3h3Z" stroke-linejoin="round"/>', pad: '<rect x="1.5" y="3" width="9" height="6" rx="1.5"/>',
+  menu: '<path d="M2.5 3.5h7M2.5 6h7M2.5 8.5h7" stroke-linecap="round"/>', share: '<path d="M3.5 2.5v7M6 4v4M8.5 2.5v7" stroke-linecap="round"/>',
+}
+const glyph = (key, size = '') => shapes[key]
+  ? `<span class="g s ${size}"><svg viewBox="0 0 12 12" fill="none" stroke="currentColor" stroke-width="1.7">${shapes[key]}</svg></span>`
+  : `<span class="g ${size}">${key}</span>`
+
+// ── 翻页 ──
+const names = ['键位', '装备栏', '随手记', '提醒', '工坊', '实验室', '设置']
+const tabs = $('#tabs'), plate = $('#plate')
+names.forEach((name, i) => {
+  if (!$(`[data-page="${name}"]`)) { const page = document.createElement('section'); page.className = 'page'; page.dataset.page = name
+    page.innerHTML = `<b class="numeral" style="right:36px">0${i + 1}</b><div class="blank"><b>${name}</b>这一页样稿没有画</div>`; win.insertBefore(page, $('#legend')) }
+  const tab = document.createElement('button'); tab.className = 't'; tab.textContent = name; tab.addEventListener('click', () => go(name)); tabs.insertBefore(tab, tabs.children[tabs.children.length - 2])
+})
+let current = -1
+function go(name) {
+  const index = names.indexOf(name), dir = index < current ? -1 : 1, first = current < 0; current = index
+  $$('.page').forEach(page => { page.toggleAttribute('data-on', page.dataset.page === name); page.dataset.dir = dir })
+  $$('.t', tabs).forEach((tab, i) => { tab.setAttribute('aria-selected', i === index); if (i === index) { plate.style.left = tab.offsetLeft + 'px'; plate.style.width = tab.offsetWidth + 'px' } })
+  moveSlab(slabPoints(name), first ? 0 : 520)
+  closeSheet(); legend(name); focusOn($(`[data-page="${name}"] .f`))
+}
+const legends = {
+  键位: [[['cross'], '编辑'], [['square'], '换层'], [['L2', 'R2'], '换组']], 装备栏: [[['cross'], '编辑'], [['triangle'], '试一下'], [['L2', 'R2'], '换轮']],
+  设置: [[['dpad'], '调整'], [['cross'], '进入'], [['circle'], '返回'], [['L2', 'R2'], '换组']],
+}
+function legend(name) {
+  const items = legends[name] ?? [[['circle'], '返回']]
+  $('#legend').innerHTML = (name === '键位' || name === '装备栏' ? `<span class="draft">${glyph('triangle', 'sm')}<b>应用</b>2 处修改</span>` : '')
+    + items.map(([keys, label]) => `<span>${keys.map(key => glyph(key, 'sm')).join('')}${label}</span>`).join('')
+}
+
+// ── 键位总览 ──
+const parts = [
+  { side: 'l', key: 'L2', name: 'L2 扳机', base: '减速光标', l1: '缩小', hold: null, x: 415, y: 141, r: 18 },
+  { side: 'l', key: 'L1', name: 'L1 肩键', base: '组合层', l1: null, hold: '切换 App', x: 455, y: 151, r: 15 },
+  { side: 'l', key: 'share', name: '创建键', base: '截屏', l1: '全选', hold: '录屏', x: 486, y: 170, r: 11 },
+  { side: 'l', key: 'pad', name: '触控板', base: '移动与点按', l1: '调度中心', hold: null, x: 590, y: 193, r: 38 },
+  { side: 'l', key: 'dpad', name: '十字键', base: '方向键', l1: '翻页', hold: null, x: 432, y: 213, r: 38 },
+  { side: 'l', key: 'L', name: '左摇杆', base: '滚动', l1: '缩放', hold: null, x: 530, y: 284, r: 31 },
+  { side: 'l', key: 'L3', name: '按下左摇杆', base: '鼠标中键', l1: null, hold: null, x: 530, y: 284, r: 21 },
+  { side: 'r', key: 'R2', name: 'R2 扳机', base: '加速光标', l1: '放大', hold: null, x: 765, y: 141, r: 18 },
+  { side: 'r', key: 'R1', name: 'R1 肩键', base: '随手记', l1: null, hold: '切换 App', x: 725, y: 151, r: 15 },
+  { side: 'r', key: 'menu', name: '选项键', base: '回车', l1: '保存', hold: '进入编辑', x: 695, y: 170, r: 11 },
+  { side: 'r', key: 'triangle', name: '三角键', base: '关闭标签页', l1: '切到另一台 Mac', hold: null, x: 748, y: 182, r: 17 },
+  { side: 'r', key: 'circle', name: '圆圈键', base: '鼠标右键', l1: '剪切', hold: null, x: 777, y: 213, r: 17 },
+  { side: 'r', key: 'cross', name: '叉键', base: '鼠标左键', l1: '粘贴', hold: null, x: 748, y: 243, r: 17 },
+  { side: 'r', key: 'square', name: '方块键', base: '退格', l1: '复制', hold: '删除整行', x: 719, y: 213, r: 17 },
+  { side: 'r', key: 'R', name: '右摇杆', base: '光标', l1: '精确光标', hold: null, x: 650, y: 284, r: 31 },
+]
+let layer = 'base'
+const diagram = $('#diagram'), wire = $('#wire'), ring = $('#ring')
+const rows = { l: 0, r: 0 }
+parts.forEach(part => {
+  const top = (part.side === 'l' ? 112 : 86) + rows[part.side]++ * 52
+  const el = document.createElement('button'); el.className = 'call f'; el.dataset.side = part.side; el.style.top = top + 'px'; part.el = el; part.cy = top + 21
+  el.addEventListener('pick', () => point(part)); el.addEventListener('unpick', () => { wire.setAttribute('opacity', 0); ring.setAttribute('r', 0) })
+  el.addEventListener('click', () => openSheet(part)); diagram.appendChild(el)
+})
+function paint() {
+  parts.forEach(part => { const text = part[layer] ? `<span>${part[layer]}</span>` : '<span class="none">未设置</span>'
+    part.el.innerHTML = part.side === 'l' ? text + glyph(part.key) : glyph(part.key) + text })
+}
+function point(part) {
+  wire.setAttribute('x1', part.edge); wire.setAttribute('y1', part.cy); wire.setAttribute('x2', part.x + (part.side === 'l' ? -part.r : part.r)); wire.setAttribute('y2', part.y)
+  wire.setAttribute('opacity', 1); ring.setAttribute('cx', part.x); ring.setAttribute('cy', part.y); ring.setAttribute('r', part.r)
+}
+$$('#layers button').forEach(button => button.addEventListener('click', () => { layer = button.dataset.layer; $$('#layers button').forEach(b => b.setAttribute('aria-selected', b === button)); paint() }))
+paint()
+
+const sheet = $('#sheet')
+function openSheet(part) {
+  $('#sheet-title').innerHTML = glyph(part.key) + part.name
+  $('#sheet-sub').textContent = '全局方案'
+  const row = (label, value) => `<button class="opt f"><span>${label}</span><span class="val">${value ?? '<span style="opacity:.6">未设置</span>'}<span class="go">›</span></span></button>`
+  $('#sheet-opts').innerHTML = '<h3>做什么</h3>' + row('单按', part.base) + row(`按住 ${glyph('L1', 'sm')}`, part.l1) + row('长按', part.hold)
+    + '<h3>手感</h3>' + row('按下', '轻点') + '<h3>例外</h3>' + row('按 App 另设', '无') + row('恢复默认', '')
+  sheet.dataset.from = parts.indexOf(part); sheet.toggleAttribute('data-on', true); hoverFocus(sheet); focusOn($('.f', sheet))
+}
+function closeSheet() { if (!sheet.hasAttribute('data-on')) return false; sheet.removeAttribute('data-on'); focusOn(parts[+sheet.dataset.from]?.el); return true }
+
+// ── 装备栏 ──
+const icons = {
+  term: '<path d="M5 8l5 4-5 4M13 16h6" />', globe: '<circle cx="12" cy="12" r="8"/><path d="M4 12h16M12 4c3 3 3 13 0 16M12 4c-3 3-3 13 0 16"/>',
+  note: '<path d="M7 4h8l3 3v13H7ZM10 11h5M10 15h5"/>', mic: '<rect x="9.5" y="3.5" width="5" height="10" rx="2.5"/><path d="M6.5 11.5a5.5 5.5 0 0 0 11 0M12 17v3.5"/>',
+  shot: '<path d="M4 9V5h4M20 9V5h-4M4 15v4h4M20 15v4h-4"/>', plus: '<path d="M12 6v12M6 12h12"/>',
+}
+const slots = [['终端', '打开 App', 'term'], ['浏览器', '打开 App', 'globe'], ['笔记', '打开 App', 'note'], ['随手记', '内置功能', 'mic'], ['截屏', '宏', 'shot'], null, null, null]
+const wheel = $('#wheel')
+slots.forEach((slot, i) => {
+  const angle = i / slots.length * Math.PI * 2, el = document.createElement('button')
+  el.className = 'slot f'; el.style.left = 250 + Math.sin(angle) * 175 + 'px'; el.style.top = 250 - Math.cos(angle) * 175 + 'px'
+  if (!slot) el.toggleAttribute('data-empty', true)
+  el.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round">${icons[slot ? slot[2] : 'plus']}</svg>`
+  el.addEventListener('pick', () => { $('#hub-name').textContent = slot ? slot[0] : '空位'; $('#hub-what').textContent = slot ? slot[1] : '叉键添加'
+    $('#w-act').textContent = slot ? `${slot[1]} · ${slot[0]}` : '未设置'; $('#arc').style.transform = `rotate(${i * 45 - 90 - 14.8}deg)` })
+  wheel.appendChild(el)
+})
+
+// ── 设置：情境面板 ──
+const art = {
+  stick: '<circle class="l" cx="84" cy="84" r="62"/><circle class="l" cx="84" cy="84" r="14" stroke-dasharray="3 4"/><path class="al" d="M84 84 122 52"/><circle class="w" cx="122" cy="52" r="11"/>',
+  scroll: '<rect class="l" x="50" y="26" width="68" height="116" rx="12"/><path class="l3" d="M64 50h40M64 66h40M64 82h28"/><path class="al" d="M84 100v28m-9-9 9 9 9-9"/>',
+  invert: '<path class="wl" d="M62 120V48m-12 12 12-12 12 12"/><path class="al" d="M106 48v72m-12-12 12 12 12-12"/>',
+  repeat: '<path class="l" d="M22 84h124"/><rect class="w" x="24" y="64" width="10" height="40" rx="5"/><g class="a"><rect x="80" y="70" width="7" height="28" rx="3.5"/><rect x="95" y="70" width="7" height="28" rx="3.5"/><rect x="110" y="70" width="7" height="28" rx="3.5"/><rect x="125" y="70" width="7" height="28" rx="3.5"/><rect x="140" y="70" width="7" height="28" rx="3.5"/></g>',
+  more: '<path class="l3" d="M44 58h80M44 84h80M44 110h80"/><circle class="w" cx="104" cy="58" r="8"/><circle class="w" cx="64" cy="84" r="8"/><circle class="a" cx="92" cy="110" r="8"/>',
+  guard: '<path class="w" d="M52 70c10-4 54-4 64 0 16 3 26 34 22 46-3 8-14 8-18 0l-8-14H56l-8 14c-4 8-15 8-18 0-4-12 6-43 22-46Z"/><path class="al" d="M30 50c-8 10-8 22 0 32M138 50c8 10 8 22 0 32"/><path class="al" opacity=".5" d="M18 42c-12 16-12 34 0 50M150 42c12 16 12 34 0 50"/>',
+}
+$$('#set-opts .opt').forEach(option => option.addEventListener('pick', () => {
+  $('#ctx-art').innerHTML = `<svg viewBox="0 0 168 168">${art[option.dataset.art]}</svg>`
+  $('#ctx-title').textContent = option.firstElementChild.textContent; $('#ctx-desc').textContent = option.dataset.desc; $('#ctx-meta').textContent = option.dataset.meta
+}))
+function nudge(option, step) {
+  if (option.dataset.values) { const values = option.dataset.values.split('|'), v = $('.v', option); v.textContent = values[(values.indexOf(v.textContent) + step + values.length) % values.length]; return true }
+  const meter = $('.meter', option); if (!meter) return false
+  const value = Math.min(1, Math.max(0, parseFloat(meter.style.getPropertyValue('--v')) + step * 0.04)); meter.style.setProperty('--v', value)
+  const min = +option.dataset.min, max = +option.dataset.max, fixed = +(option.dataset.fixed ?? 0)
+  $('.num', option).textContent = (min + (max - min) * value).toFixed(fixed) + (option.dataset.unit ?? ''); return true
+}
+
+// ── 时刻 ──
+const moment = $('#moment')
+$('#guard').addEventListener('click', () => moment.toggleAttribute('data-on', true))
+const closeMoment = () => { if (!moment.hasAttribute('data-on')) return false; moment.removeAttribute('data-on'); focusOn($('#guard')); return true }
+moment.addEventListener('click', closeMoment)
+
+// ── 调参台 ──
+const chips = (host, items, pick) => Object.entries(items).forEach(([id, label]) => { const b = document.createElement('button'); b.dataset.id = id; b.innerHTML = label
+  b.addEventListener('click', () => { pick(id); b.blur() }); host.appendChild(b) })
+const setTheme = id => { Object.assign(state, { theme: id }, structuredClone(themes[id])); apply(420) }
+chips($('#t-themes'), Object.fromEntries(Object.entries(themes).map(([id, t]) => [id, `<i style="background:${t.colors.slab}"></i><i style="background:${t.colors.acid}"></i> ${id}`])), setTheme)
+chips($('#t-shape'), shapeNames, id => { state.shape = id; state.theme = null; apply(300) })
+chips($('#t-tex'), texNames, id => { state.tex = id; state.theme = null; apply(0) })
+$('#t-angle').addEventListener('input', event => { state.angle = +event.target.value; state.theme = null; apply(0) })
+$$('#tune input[type="color"]').forEach(input => input.addEventListener('input', () => { state.colors[input.dataset.color] = input.value; state.theme = null; apply(0) }))
+
+// ── 走法：鼠标移上去就是焦点；方向键走，回车进，Esc 退，Q / E 翻页，T 换主题 ──
+const hoverFocus = root => $$('.f', root).forEach(el => { if (!el.dataset.hover) { el.dataset.hover = 1; el.addEventListener('mouseenter', () => focusOn(el)) } })
+hoverFocus(document)
+addEventListener('keydown', event => {
+  if (event.target.matches?.('input')) return
+  if (event.key === 'Escape') { closeMoment() || closeSheet(); return }
+  if (event.key === 't') { const ids = Object.keys(themes); setTheme(ids[(ids.indexOf(state.theme) + 1) % ids.length]); return }
+  if (moment.hasAttribute('data-on')) return
+  if (event.key === 'q' || event.key === 'e') { go(names[(current + (event.key === 'q' ? -1 : 1) + names.length) % names.length]); return }
+  const scope = sheet.hasAttribute('data-on') ? sheet : $('.page[data-on]'), items = $$('.f', scope), at = items.indexOf(focused)
+  if (event.key === 'Enter' && focused && document.activeElement !== focused) { focused.click(); return }
+  if (!items.length || !event.key.startsWith('Arrow')) return
+  event.preventDefault()
+  const here = items[at], horizontal = event.key === 'ArrowLeft' || event.key === 'ArrowRight', step = event.key === 'ArrowLeft' || event.key === 'ArrowUp' ? -1 : 1
+  if (horizontal && here?.classList.contains('opt') && nudge(here, step)) return
+  if (horizontal && here?.classList.contains('call')) { const side = here.dataset.side, other = items.filter(el => el.dataset.side !== side), mine = items.filter(el => el.dataset.side === side)
+    if ((side === 'l') === (step === 1)) focusOn(other[Math.min(other.length - 1, mine.indexOf(here))]); return }
+  if (here?.classList.contains('call')) { const mine = items.filter(el => el.dataset.side === here.dataset.side); focusOn(mine[(mine.indexOf(here) + step + mine.length) % mine.length]); return }
+  focusOn(items[(at + step + items.length) % items.length])
+})
+
+const fit = () => { $('#rig').style.transform = `scale(${Math.min(1, innerWidth / 1204, innerHeight / 936)})` }
+addEventListener('resize', fit); fit()
+// 地址后面可以带「#页/主题」，比如 #设置/光网
+const [wantPage, wantTheme] = decodeURIComponent(location.hash.slice(1)).split('/')
+if (themes[wantTheme]) Object.assign(state, { theme: wantTheme }, structuredClone(themes[wantTheme]))
+apply(0); go(names.includes(wantPage) ? wantPage : '键位')
+</script>
+</body>
+</html>

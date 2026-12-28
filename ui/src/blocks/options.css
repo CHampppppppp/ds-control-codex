@@ -1,0 +1,25 @@
+/* TASTE-507 · 选项列表: the settings list (design.md §3.10 设置): left, at most 560 wide, its groups under small headings;
+   the context panel sits on the slab beside it (context.css). */
+.b-settings[data-context] { display: block; }
+/* It scrolls, so it cuts what reaches past it: room below for the focus ring (refit.css: 6) of a text field in the last row. */
+.b-settings-list { width: var(--settings-list, clamp(400px, 45%, 560px)); min-width: 0; max-height: var(--b-list-height, none); padding-bottom: var(--space-8); overflow-y: auto; overscroll-behavior: contain; }
+.b-opt-group { display: grid; min-width: 0; }
+.b-opt-group-title { margin: var(--space-24) 0 var(--space-4) var(--space-24); color: var(--ink-3); font-size: var(--text-legend); line-height: 16px;
+  font-weight: var(--weight-strong); letter-spacing: .1em; }
+.b-layer-page > .b-opt-group:first-child > .b-opt-group-title { margin-top: 0; }
+/* One layer in: the way back, the layer's name, its rows. */
+.b-layer { display: grid; min-width: 0; }
+.b-layer[hidden] { display: none; }
+.b-layer-back { display: inline-flex; align-items: center; gap: var(--space-4); justify-self: start; height: var(--spacing-pager);
+  padding: 0 var(--space-8) 0 var(--space-16); border: 0; border-radius: 0; background: transparent; color: var(--ink-2); font-size: var(--text-option); cursor: pointer; }
+.b-layer-title { margin-top: var(--space-8); }
+.b-layer-body, .b-layer-content { display: grid; gap: var(--space-16); min-width: 0; }
+
+/* TASTE-509: a status or the one sentence a group keeps (Agent › 安全: the emergency stop) lines up with the rows. */
+.b-opt-group > .b-hint, .b-opt-group > .b-notice { margin: var(--space-8) var(--space-24) 0; }
+/* Buttons under the rows: clear of the last rule, and starting where the titles start. */
+.b-opt-group > .b-inline { margin: var(--space-16) var(--space-24) 0; }
+/* A plain row (a text field, a list's own rows) on an 「选项 + 情境」 page or one layer in: on the option rows' lines. */
+.b-settings[data-context] .b-row { padding-inline: var(--space-24); }
+/* A layer's own buttons and lines (双机's 生成 / 保存并连接) start where its rows do. */
+.b-layer-body > .b-layer-content > :is(.b-inline, .b-hint, .b-notice) { margin-inline: var(--space-24); }

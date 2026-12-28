@@ -1,0 +1,19 @@
+.preview-banner {
+  position: sticky;
+  top: 0;
+  z-index: 20;
+  padding: 7px 18px;
+  border-bottom: 1px solid var(--border-strong);
+  background: var(--accent-soft);
+  color: var(--accent-text);
+  font-size: 12px;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+}
+.preview-nav { display: flex; gap: 4px; }
+.preview-nav button { padding: 5px 10px; border-radius: 6px; color: var(--muted); }
+.preview-nav button:hover { color: var(--text); background: var(--raised); }
+.preview-nav button[aria-current="page"] { color: var(--accent-text); background: var(--surface); }

@@ -1,0 +1,7 @@
+/* RULES-DEBT · 定版的三页（空中画画、骰子、手感确认：design.md「这一轮不动」）要逐像素不变。共用积木的间距收到阶梯上以后，
+   这三页里用到的、值变了的几处在这里留住旧值。只放这几处；别的都照共用积木。style.ts 的 exempt.spacing 放行这个文件。 */
+.lab-body-panel .b-slider { gap: 10px; }
+.lab-body-panel .b-card-head > div:first-child { gap: 3px; }
+.lab-body-panel .scene-current-colour { gap: 6px; }
+.lab-body-panel .b-confirm-trigger { gap: 10px; }
+.lab-body-panel .b-card-foot { gap: 6px 8px; }

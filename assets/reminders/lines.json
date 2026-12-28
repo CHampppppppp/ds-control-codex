@@ -1,0 +1,26 @@
+{
+  "note": "The sentences the controller speaks, one folder of WAV files for each language. Made with scripts/generate-reminder-voices.py. The App only plays the files.",
+  "source": "kokoro",
+  "model": "Kokoro-82M v1.0 (hexgrad, Apache-2.0)",
+  "speed": 1.0,
+  "languages": {
+    "zh-Hans": {
+      "voice": "zf_xiaoxiao",
+      "lines": {
+        "battery-low": "手柄电量低于百分之二十，记得充电。",
+        "battery-critical": "手柄电量只剩百分之十了，请尽快充电。",
+        "stand": "已经用了一阵子了，起来活动一下吧。",
+        "water": "记得喝点水哦。"
+      }
+    },
+    "en": {
+      "voice": "af_heart",
+      "lines": {
+        "battery-low": "Controller battery is below twenty percent. Remember to charge it.",
+        "battery-critical": "Only ten percent battery left. Please charge the controller soon.",
+        "stand": "You've been at it for a while. How about a little stretch?",
+        "water": "Remember to drink some water."
+      }
+    }
+  }
+}

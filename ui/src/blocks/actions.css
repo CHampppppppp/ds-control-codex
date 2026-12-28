@@ -1,0 +1,23 @@
+/* R3-05 · 动作排（design.md §3.13 G）：贴在会滚的那个区域的底边上，内容在它上面滚。
+   SHAPE-FIX（§3.17 斜的纪律 4）：垫的底就是它所在的面，看上去和面是一样的：底色是面的 --paper（板上是 --slab-base，
+   辉光、全息的板中间就是这个色，theme/model.ts），全息的板上再铺同一套扫描线（从板的顶上数起，和板的线对上：actions.tsx 量的 --b-scan-y）。 */
+.b-action-row { position: sticky; bottom: 0; z-index: 3; display: flex; flex-wrap: wrap; align-items: center; gap: var(--space-8);
+  padding-block: var(--space-12); }
+/* 底画在垫着的一层上，往下多铺一道：会滚的那一栏底下留了一道边（给影子和焦点片），内容不从动作排下面露出来。 */
+.b-action-row::before { content: ""; position: absolute; inset: 0 0 calc(-1 * var(--space-8)); z-index: -1; background: var(--paper); pointer-events: none; }
+:is([data-surface="slab"], .b-slab-panel, .b-context) .b-action-row:not(:is([data-surface="sheet"], [data-surface="paper"]) *)::before {
+  background: var(--tex-scan-face) 0 var(--b-scan-y, 0px), var(--paper); }
+/* 内容滚到它下面时：一道往上投的影子（--lift-1 那一档，方向朝上）。 */
+/* 辉光时换成一道板色的细线（R3-02：质感从最近的作用域取，走 --in-glow / --out-glow 开关）。 */
+.b-action-row[data-under] { box-shadow: var(--out-glow, 0 -1px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent), 0 -6px 12px color-mix(in srgb, var(--shade) var(--shade-b), transparent)) var(--in-glow, 0 -1px 0 color-mix(in srgb, var(--slab) 55%, transparent)); }
+.b-action-row-end { display: block; height: 0; }
+/* 放在卡片的脚里：脚本身贴底（sticky 只在父元素的框里动）。 */
+.b-card-foot:has(> .b-action-row) { position: sticky; bottom: 0; z-index: 3; padding-top: 0; box-shadow: none; }
+.b-card-foot > .b-action-row { flex: 1 1 100%; }
+/* 板上一块（SlabPanel）的脚里也一样：设置比窗口长时，动作排贴着栏底。 */
+.b-slab-panel-foot:has(> .b-action-row) { position: sticky; bottom: 0; z-index: 3; }
+.b-slab-panel-foot > .b-action-row { flex: 1 1 100%; }
+/* 垫的底一直铺到滚动区的底边（脚的内边 8 + 栏的内边 8）：动作排下面不再露出一条内容。 */
+.b-card[data-form="open"] > .b-card-foot > .b-action-row::before, .b-slab-panel-foot > .b-action-row::before { bottom: calc(-1 * var(--space-24)); }
+/* ST-01 · spread：第一个动作在左头，其余的在右头（编辑画布：重置选区 … 用于提醒）。 */
+.b-action-row[data-spread] > :first-child { margin-inline-end: auto; }

@@ -1,0 +1,31 @@
+/* blocks-bench-lab · 物理确认的「舞台」：板正中，不是卡片，不涂警。板的颜色；大标题；两个大转盘和扳机条一直在；都居中。 */
+.b-confirm[data-stage] { margin: 0; padding: 0; border: 0; background: none; box-shadow: none; color: var(--on-slab); text-align: center; }
+.b-confirm[data-stage] .b-card-head { display: grid; justify-content: center; justify-items: center; gap: var(--space-12); padding: 0; border: 0; }
+.b-confirm[data-stage] .b-card-head h3 { margin: 0; font-size: var(--text-heading); font-weight: var(--weight-strong); line-height: 1.1; color: var(--on-slab); }
+.b-confirm[data-stage] .b-card-body { display: grid; justify-content: center; justify-items: center; gap: var(--space-12); padding: var(--space-12) 0 0; }
+.b-confirm[data-stage] .b-card-foot { justify-content: center; padding: var(--space-12) 0 0; border: 0; background: none; }
+.b-confirm[data-stage] .b-hint, .b-confirm[data-stage] .b-notice { color: var(--on-slab-2); background: none; border: 0; }
+.b-confirm[data-stage] .b-notice[data-tone="error"] { color: var(--on-slab); font-weight: var(--weight-strong); }
+/* The gesture, said once: a block in the slab's ink. */
+.b-confirm[data-stage] .b-card-head .b-hint { display: inline-flex; align-items: center; height: 40px; padding: 0 var(--space-24);
+  background: var(--on-slab); color: var(--slab-base); font-size: var(--text-hint); font-weight: var(--weight-strong); }
+
+.b-confirm[data-stage] .b-confirm-sticks { gap: var(--space-48); }
+.b-confirm[data-stage] .b-confirm-dial > svg { width: 148px; height: 148px; }
+.b-confirm[data-stage] .b-confirm-dial > figcaption { color: inherit; font-size: var(--text-legend); font-weight: var(--weight-strong); }
+.b-confirm[data-stage] .b-confirm-rim { fill: color-mix(in srgb, var(--on-slab) 16%, transparent); stroke: var(--on-slab); }
+.b-confirm[data-stage] .b-confirm-reach { stroke: var(--on-slab-2); }
+.b-confirm[data-stage] .b-confirm-target { fill: color-mix(in srgb, var(--on-slab) 40%, transparent); stroke: var(--on-slab); }
+.b-confirm[data-stage] .b-confirm-arrow { stroke: var(--on-slab); }
+.b-confirm[data-stage] .b-confirm-dot { fill: var(--on-slab); }
+.b-confirm[data-stage] .b-confirm-dial[data-in] .b-confirm-dot { fill: var(--acid); }
+.b-confirm[data-stage] .b-confirm-triggers, .b-confirm[data-stage] .b-confirm-progress { width: min(360px, 100%); }
+.b-confirm[data-stage] .b-confirm-trigger { color: inherit; font-size: var(--text-legend); }
+.b-confirm[data-stage] .b-confirm-track, .b-confirm[data-stage] .b-confirm-progress { border: 0; border-radius: 0;
+  background: color-mix(in srgb, var(--on-slab) 24%, transparent); }
+.b-confirm[data-stage] .b-confirm-band { background: color-mix(in srgb, var(--on-slab) 50%, transparent); }
+.b-confirm[data-stage] .b-confirm-fill, .b-confirm[data-stage] .b-confirm-trigger[data-in] .b-confirm-fill { border-right-color: var(--on-slab); }
+.b-confirm[data-stage] .b-confirm-progress > span { background: var(--on-slab); }
+/* The entry (试一次) and 取消 on the slab: the main one in the slab's ink (its fill slice is drawn in --slab), the other in its colour. */
+.b-confirm[data-stage] .b-card-foot button { color: var(--on-slab); font-weight: var(--weight-strong); }
+.b-confirm[data-stage] .b-card-foot .ui-button--default { --slab: var(--on-slab); color: var(--slab-base); }

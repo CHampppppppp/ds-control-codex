@@ -1,0 +1,21 @@
+/* 帮助层：编辑抽屉里只有字和一张图解。字是正文字号，行距放宽；图解的线条用底栏上的字色，光色照旧。 */
+.b-help { display: grid; gap: var(--space-16); max-width: 32em; }
+.b-help-text { margin: 0; font-size: var(--text-option); line-height: 1.7; color: var(--on-bar); }
+.b-help-text > strong { font-weight: var(--weight-strong); }
+.b-help-art { display: block; width: 120px; height: 120px; margin-inline-start: calc(-1 * var(--space-8)); }
+.b-help-art .l { fill: none; stroke: var(--on-bar-2); stroke-width: 1.5; }
+.b-help-art .l3 { fill: none; stroke: var(--on-bar-2); stroke-width: 3; stroke-linecap: round; }
+.b-help-art .w { fill: var(--on-bar); }
+.b-help-art .wl { fill: none; stroke: var(--on-bar); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.b-help-art .a { fill: var(--acid); }
+.b-help-art .al { fill: none; stroke: var(--acid); stroke-width: 2.5; stroke-linecap: round; stroke-linejoin: round; }
+.b-drawer-done { align-self: flex-start; margin-top: var(--space-8); }
+/* 行尾的 ?：只给鼠标；手柄和键盘用 Options。 */
+.b-opt-help { flex: none; margin-inline: calc(-1 * var(--space-4)); color: inherit; }
+/* 组名、卡片名、抽屉标题旁边的 ?；一块区域右上角的 ?。 */
+.b-help-mark { flex: none; color: inherit; }
+.b-opt-group-title > .b-help-mark { width: 24px; height: 24px; margin: -4px 0 -4px var(--space-4); vertical-align: middle; }
+.b-help-area { position: relative; }
+.b-help-area > .b-help-mark { position: absolute; top: 0; right: 0; z-index: 1; }
+.b-drawer-title > .b-help-mark { margin-inline-start: var(--space-8); vertical-align: middle; color: var(--on-bar-2); }
+.b-row-title > .b-help-mark { width: 24px; height: 24px; margin: -4px 0 -4px var(--space-4); vertical-align: middle; }

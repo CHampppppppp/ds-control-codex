@@ -1,0 +1,22 @@
+{
+  "schemaVersion": 1,
+  "parameters": {
+    "cursorSpeed": 2100,
+    "cursorDeadzone": 0.30000000000000004,
+    "scrollDeadzone": 1.2e-1,
+    "slowReduction": 0.47500000000000014,
+    "fastIncrease": 1.0E0,
+    "touchpadSensitivity": 0.010000000000000000208166817117216851,
+    "zoomInterval": 0.2000000000000000111,
+    "repeatInterval": 5e-2,
+    "cursorCurve": 2.5,
+    "comboWindow": 0.15000000000000002
+  },
+  "theme": {
+    "current": "night-desk",
+    "mine": {
+      "night-desk": { "name": "夜里的桌子 🌙", "shape": "para", "angle": 12, "tex": "glow",
+                      "colors": { "paper": "#020509", "ink": "#ddf7ff", "slab": "#19e3ff", "acid": "#19e3ff", "alert": "#ff7a1a" } }
+    }
+  }
+}

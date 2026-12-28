@@ -1,0 +1,2087 @@
+{
+  "about" : "Written by KeyFactsFixtureTests (DS_WRITE_KEY_FACTS=1 swift test --filter KeyFactsFixtureTests).",
+  "baseSlots" : [
+    "cross",
+    "circle",
+    "square",
+    "triangle",
+    "create",
+    "options",
+    "optionsHold",
+    "l1",
+    "r1",
+    "l2",
+    "r2",
+    "l3",
+    "r3",
+    "home",
+    "touchpad",
+    "touchpadHold",
+    "up",
+    "down",
+    "left",
+    "right"
+  ],
+  "cases" : [
+    {
+      "config" : {
+        "apps" : {
+          "com.apple.finder" : {
+            "base" : {
+              "l2" : "undo",
+              "r2" : "selectAll",
+              "square" : "copy",
+              "triangle" : "paste"
+            }
+          },
+          "com.apple.Preview" : {
+            "base" : {
+              "create" : "save",
+              "l2" : "zoomOut",
+              "r2" : "zoomIn",
+              "r3" : "reset",
+              "square" : "copy"
+            },
+            "triggers" : {
+              "double:square" : "selectAll"
+            }
+          },
+          "com.google.Chrome" : {
+            "base" : {
+              "l2" : "undo",
+              "r2" : "redo"
+            },
+            "triggers" : {
+              "double:circle" : "copy",
+              "double:triangle" : "cut",
+              "hold:triangle" : "paste"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "escape",
+          "create" : "screenshot_area",
+          "cross" : "mouse_left",
+          "down" : "arrow_down",
+          "home" : "none",
+          "l1" : "cmd_grave",
+          "l2" : "none",
+          "l3" : "mouse_middle",
+          "left" : "arrow_left",
+          "leftStick" : "none",
+          "options" : "tab",
+          "optionsHold" : "escape",
+          "r1" : "cmd_tab",
+          "r2" : "none",
+          "r3" : "none",
+          "right" : "arrow_right",
+          "rightStick" : "none",
+          "square" : "mouse_right",
+          "touchpad" : "space",
+          "touchpadHold" : "dictation",
+          "triangle" : "return",
+          "up" : "arrow_up"
+        },
+        "macro" : {
+          "circle" : "cut",
+          "create" : "selectAll",
+          "cross" : "paste",
+          "down" : "none",
+          "l3" : "none",
+          "left" : "undo",
+          "options" : "save",
+          "r1" : "slash",
+          "r2" : "at",
+          "r3" : "reset",
+          "right" : "redo",
+          "rightStickDown" : "zoomOut",
+          "rightStickUp" : "zoomIn",
+          "square" : "copy",
+          "triangle" : "handoff",
+          "up" : "interrupt"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "chord:r1+circle" : "zoomIn",
+          "double:touchpad" : "dictation_toggle",
+          "hold:l3+r3" : "keyboard_toggle",
+          "seq:l1+l2>circle" : "volume_mute",
+          "seq:l1+l2>cross" : "media_play",
+          "seq:l1+l2>down" : "volume_down",
+          "seq:l1+l2>left" : "media_prev",
+          "seq:l1+l2>right" : "media_next",
+          "seq:l1+l2>square" : "screenshot_area",
+          "seq:l1+l2>triangle" : "screenshot_full",
+          "seq:l1+l2>up" : "volume_up"
+        }
+      },
+      "layers" : {
+        "com.apple.finder" : {
+          "entries" : [
+            {
+              "action" : "undo",
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "selectAll",
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "copy",
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "mouse_right"
+            },
+            {
+              "action" : "paste",
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "return"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "mouse_left",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "screenshot_area",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "tab",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_grave",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_tab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "global"
+            }
+          ]
+        },
+        "com.apple.Preview" : {
+          "entries" : [
+            {
+              "action" : "save",
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "screenshot_area"
+            },
+            {
+              "action" : "zoomOut",
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "zoomIn",
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "reset",
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "copy",
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "mouse_right"
+            },
+            {
+              "action" : "selectAll",
+              "key" : "square",
+              "path" : "triggers.double:square",
+              "pattern" : "double",
+              "source" : "own"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "mouse_left",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "return",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "tab",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_grave",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_tab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "global"
+            }
+          ]
+        },
+        "com.google.Chrome" : {
+          "entries" : [
+            {
+              "action" : "undo",
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "redo",
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "own"
+            },
+            {
+              "action" : "copy",
+              "key" : "circle",
+              "path" : "triggers.double:circle",
+              "pattern" : "double",
+              "source" : "own"
+            },
+            {
+              "action" : "cut",
+              "key" : "triangle",
+              "path" : "triggers.double:triangle",
+              "pattern" : "double",
+              "source" : "own"
+            },
+            {
+              "action" : "paste",
+              "key" : "triangle",
+              "path" : "triggers.hold:triangle",
+              "pattern" : "hold",
+              "source" : "own"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "mouse_left",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_right",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "return",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "screenshot_area",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "tab",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_grave",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_tab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "global"
+            }
+          ]
+        },
+        "com.lunar13737.ds-control" : {
+          "entries" : [
+
+          ],
+          "inherited" : [
+            {
+              "action" : "pad_confirm",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_back",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "mouse_right",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_primary",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "screenshot_area",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_options",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevTab",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextTab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevSection",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextSection",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_home",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_move",
+              "inherited" : true,
+              "key" : "leftStick",
+              "path" : "base.leftStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_scroll",
+              "inherited" : true,
+              "key" : "rightStick",
+              "path" : "base.rightStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            }
+          ]
+        }
+      },
+      "name" : "the maintainer's three apps"
+    },
+    {
+      "config" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "circle" : "none"
+            },
+            "triggers" : {
+              "double:cross" : "none"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "escape",
+          "create" : "shift_tab",
+          "cross" : "mouse_left",
+          "down" : "arrow_down",
+          "home" : "none",
+          "l1" : "cmd_grave",
+          "l2" : "none",
+          "l3" : "mouse_middle",
+          "left" : "arrow_left",
+          "leftStick" : "none",
+          "options" : "tab",
+          "optionsHold" : "escape",
+          "r1" : "cmd_tab",
+          "r2" : "none",
+          "r3" : "none",
+          "right" : "arrow_right",
+          "rightStick" : "none",
+          "square" : "shift_return",
+          "touchpad" : "space",
+          "touchpadHold" : "dictation",
+          "triangle" : "backspace",
+          "up" : "arrow_up"
+        },
+        "macro" : {
+          "circle" : "cut",
+          "create" : "selectAll",
+          "cross" : "paste",
+          "down" : "none",
+          "l3" : "none",
+          "left" : "undo",
+          "options" : "save",
+          "r1" : "slash",
+          "r2" : "at",
+          "r3" : "reset",
+          "right" : "redo",
+          "rightStickDown" : "zoomOut",
+          "rightStickUp" : "zoomIn",
+          "square" : "copy",
+          "triangle" : "handoff",
+          "up" : "interrupt"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:cross" : "copy",
+          "double:touchpad" : "dictation_toggle",
+          "hold:l3+r3" : "keyboard_toggle",
+          "seq:l1+l2>circle" : "volume_mute",
+          "seq:l1+l2>cross" : "media_play",
+          "seq:l1+l2>down" : "volume_down",
+          "seq:l1+l2>left" : "media_prev",
+          "seq:l1+l2>right" : "media_next",
+          "seq:l1+l2>square" : "screenshot_area",
+          "seq:l1+l2>triangle" : "screenshot_full",
+          "seq:l1+l2>up" : "volume_up"
+        }
+      },
+      "layers" : {
+        "com.google.Chrome" : {
+          "entries" : [
+            {
+              "action" : "none",
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "escape"
+            },
+            {
+              "action" : "none",
+              "key" : "cross",
+              "path" : "triggers.double:cross",
+              "pattern" : "double",
+              "source" : "own",
+              "was" : "copy"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "mouse_left",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "shift_return",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "backspace",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "shift_tab",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "tab",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_grave",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_tab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "global"
+            }
+          ]
+        },
+        "com.lunar13737.ds-control" : {
+          "entries" : [
+
+          ],
+          "inherited" : [
+            {
+              "action" : "pad_confirm",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_back",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "shift_return",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_primary",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "shift_tab",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_options",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevTab",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextTab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevSection",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextSection",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_home",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_move",
+              "inherited" : true,
+              "key" : "leftStick",
+              "path" : "base.leftStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_scroll",
+              "inherited" : true,
+              "key" : "rightStick",
+              "path" : "base.rightStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            }
+          ]
+        }
+      },
+      "name" : "an app's none and a value equal to Global"
+    },
+    {
+      "config" : {
+        "apps" : {
+          "com.lunar13737.ds-control" : {
+            "base" : {
+              "circle" : "pad_home",
+              "square" : "copy"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "mouse_right",
+          "create" : "shift_tab",
+          "cross" : "mouse_left",
+          "down" : "arrow_down",
+          "home" : "none",
+          "l1" : "cmd_grave",
+          "l2" : "none",
+          "l3" : "mouse_middle",
+          "left" : "arrow_left",
+          "leftStick" : "none",
+          "options" : "tab",
+          "optionsHold" : "escape",
+          "r1" : "cmd_tab",
+          "r2" : "none",
+          "r3" : "none",
+          "right" : "arrow_right",
+          "rightStick" : "none",
+          "square" : "shift_return",
+          "touchpad" : "space",
+          "touchpadHold" : "dictation",
+          "triangle" : "backspace",
+          "up" : "arrow_up"
+        },
+        "macro" : {
+          "circle" : "cut",
+          "create" : "selectAll",
+          "cross" : "paste",
+          "down" : "none",
+          "l3" : "none",
+          "left" : "undo",
+          "options" : "save",
+          "r1" : "slash",
+          "r2" : "at",
+          "r3" : "reset",
+          "right" : "redo",
+          "rightStickDown" : "zoomOut",
+          "rightStickUp" : "zoomIn",
+          "square" : "copy",
+          "triangle" : "handoff",
+          "up" : "interrupt"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:touchpad" : "dictation_toggle",
+          "hold:l3+r3" : "keyboard_toggle",
+          "seq:l1+l2>circle" : "volume_mute",
+          "seq:l1+l2>cross" : "media_play",
+          "seq:l1+l2>down" : "volume_down",
+          "seq:l1+l2>left" : "media_prev",
+          "seq:l1+l2>right" : "media_next",
+          "seq:l1+l2>square" : "screenshot_area",
+          "seq:l1+l2>triangle" : "screenshot_full",
+          "seq:l1+l2>up" : "volume_up"
+        }
+      },
+      "layers" : {
+        "com.lunar13737.ds-control" : {
+          "entries" : [
+            {
+              "action" : "pad_home",
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "pad_back"
+            },
+            {
+              "action" : "copy",
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "own",
+              "was" : "shift_return"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "pad_confirm",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_primary",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "shift_tab",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_options",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevTab",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextTab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevSection",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextSection",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_home",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_move",
+              "inherited" : true,
+              "key" : "leftStick",
+              "path" : "base.leftStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_scroll",
+              "inherited" : true,
+              "key" : "rightStick",
+              "path" : "base.rightStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            }
+          ]
+        }
+      },
+      "name" : "DS Control's own keys"
+    },
+    {
+      "config" : {
+        "apps" : {
+          "com.google.Chrome" : {
+            "base" : {
+              "optionsHold" : "copy"
+            },
+            "macro" : {
+              "circle" : "copy"
+            },
+            "triggers" : {
+              "chord:circle+r1" : "paste",
+              "double:touchpadQ1" : "save",
+              "hold:cross@1.0" : "copy",
+              "hold:options@1.5" : "none",
+              "hold:rightStickDown+leftStickDown@1.0" : "cut",
+              "seq:l1+l2>up,right" : "undo",
+              "tap:touchpadQ2" : "redo"
+            }
+          }
+        },
+        "base" : {
+          "circle" : "mouse_right",
+          "create" : "shift_tab",
+          "cross" : "mouse_left",
+          "down" : "arrow_down",
+          "home" : "none",
+          "l1" : "cmd_grave",
+          "l2" : "none",
+          "l3" : "mouse_middle",
+          "left" : "arrow_left",
+          "leftStick" : "none",
+          "options" : "tab",
+          "optionsHold" : "escape",
+          "r1" : "cmd_tab",
+          "r2" : "none",
+          "r3" : "none",
+          "right" : "arrow_right",
+          "rightStick" : "none",
+          "square" : "shift_return",
+          "touchpad" : "space",
+          "touchpadHold" : "dictation",
+          "triangle" : "backspace",
+          "up" : "arrow_up"
+        },
+        "macro" : {
+          "circle" : "cut",
+          "create" : "selectAll",
+          "cross" : "paste",
+          "down" : "none",
+          "l3" : "none",
+          "left" : "undo",
+          "options" : "save",
+          "r1" : "slash",
+          "r2" : "at",
+          "r3" : "reset",
+          "right" : "redo",
+          "rightStickDown" : "zoomOut",
+          "rightStickUp" : "zoomIn",
+          "square" : "copy",
+          "triangle" : "handoff",
+          "up" : "interrupt"
+        },
+        "schemaVersion" : 1,
+        "triggers" : {
+          "double:touchpad" : "dictation_toggle",
+          "hold:l3+r3" : "keyboard_toggle",
+          "seq:l1+l2>circle" : "volume_mute",
+          "seq:l1+l2>cross" : "media_play",
+          "seq:l1+l2>down" : "volume_down",
+          "seq:l1+l2>left" : "media_prev",
+          "seq:l1+l2>right" : "media_next",
+          "seq:l1+l2>square" : "screenshot_area",
+          "seq:l1+l2>triangle" : "screenshot_full",
+          "seq:l1+l2>up" : "volume_up"
+        }
+      },
+      "layers" : {
+        "com.google.Chrome" : {
+          "entries" : [
+            {
+              "action" : "copy",
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "own",
+              "was" : "escape"
+            },
+            {
+              "action" : "copy",
+              "key" : "circle",
+              "path" : "macro.circle",
+              "pattern" : "l1",
+              "source" : "own",
+              "was" : "cut"
+            },
+            {
+              "action" : "paste",
+              "combo" : "chord:circle+r1",
+              "key" : "circle",
+              "path" : "triggers.chord:circle+r1",
+              "pattern" : "chord",
+              "source" : "own"
+            },
+            {
+              "action" : "save",
+              "combo" : "double:touchpadQ1",
+              "key" : "touchpad",
+              "path" : "triggers.double:touchpadQ1",
+              "pattern" : "double",
+              "source" : "own"
+            },
+            {
+              "action" : "copy",
+              "combo" : "hold:cross@1.0",
+              "key" : "cross",
+              "path" : "triggers.hold:cross@1.0",
+              "pattern" : "hold",
+              "source" : "own"
+            },
+            {
+              "action" : "cut",
+              "combo" : "hold:rightStickDown+leftStickDown@1.0",
+              "key" : "rightStickDown",
+              "path" : "triggers.hold:rightStickDown+leftStickDown@1.0",
+              "pattern" : "hold",
+              "source" : "own"
+            },
+            {
+              "action" : "none",
+              "combo" : "hold:options@1.5",
+              "key" : "options",
+              "path" : "triggers.hold:options@1.5",
+              "pattern" : "hold",
+              "source" : "own"
+            },
+            {
+              "action" : "undo",
+              "combo" : "seq:l1+l2>up,right",
+              "key" : "right",
+              "path" : "triggers.seq:l1+l2>up,right",
+              "pattern" : "seq",
+              "source" : "own"
+            },
+            {
+              "action" : "redo",
+              "combo" : "tap:touchpadQ2",
+              "key" : "touchpad",
+              "path" : "triggers.tap:touchpadQ2",
+              "pattern" : "touch",
+              "source" : "own"
+            }
+          ],
+          "inherited" : [
+            {
+              "action" : "mouse_left",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_right",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "shift_return",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "backspace",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "shift_tab",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "tab",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_grave",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "cmd_tab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "global"
+            },
+            {
+              "action" : "arrow_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "global"
+            }
+          ]
+        },
+        "com.lunar13737.ds-control" : {
+          "entries" : [
+
+          ],
+          "inherited" : [
+            {
+              "action" : "pad_confirm",
+              "inherited" : true,
+              "key" : "cross",
+              "path" : "base.cross",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_back",
+              "inherited" : true,
+              "key" : "circle",
+              "path" : "base.circle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "shift_return",
+              "inherited" : true,
+              "key" : "square",
+              "path" : "base.square",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_primary",
+              "inherited" : true,
+              "key" : "triangle",
+              "path" : "base.triangle",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "shift_tab",
+              "inherited" : true,
+              "key" : "create",
+              "path" : "base.create",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_options",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.options",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "escape",
+              "inherited" : true,
+              "key" : "options",
+              "path" : "base.optionsHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevTab",
+              "inherited" : true,
+              "key" : "l1",
+              "path" : "base.l1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextTab",
+              "inherited" : true,
+              "key" : "r1",
+              "path" : "base.r1",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_prevSection",
+              "inherited" : true,
+              "key" : "l2",
+              "path" : "base.l2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_nextSection",
+              "inherited" : true,
+              "key" : "r2",
+              "path" : "base.r2",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "mouse_middle",
+              "inherited" : true,
+              "key" : "l3",
+              "path" : "base.l3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "none",
+              "inherited" : true,
+              "key" : "r3",
+              "path" : "base.r3",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_home",
+              "inherited" : true,
+              "key" : "home",
+              "path" : "base.home",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "space",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpad",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "dictation",
+              "inherited" : true,
+              "key" : "touchpad",
+              "path" : "base.touchpadHold",
+              "pattern" : "hold",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_up",
+              "inherited" : true,
+              "key" : "up",
+              "path" : "base.up",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_down",
+              "inherited" : true,
+              "key" : "down",
+              "path" : "base.down",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_left",
+              "inherited" : true,
+              "key" : "left",
+              "path" : "base.left",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_right",
+              "inherited" : true,
+              "key" : "right",
+              "path" : "base.right",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_move",
+              "inherited" : true,
+              "key" : "leftStick",
+              "path" : "base.leftStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            },
+            {
+              "action" : "pad_scroll",
+              "inherited" : true,
+              "key" : "rightStick",
+              "path" : "base.rightStick",
+              "pattern" : "press",
+              "source" : "selfDefault"
+            }
+          ]
+        }
+      },
+      "name" : "combos as the draft spells them"
+    }
+  ],
+  "inputOrder" : [
+    "l1",
+    "r1",
+    "l2",
+    "r2",
+    "l3",
+    "r3",
+    "cross",
+    "circle",
+    "square",
+    "triangle",
+    "create",
+    "options",
+    "home",
+    "up",
+    "down",
+    "left",
+    "right",
+    "r3",
+    "leftStickUp",
+    "rightStickUp",
+    "leftStickDown",
+    "rightStickDown",
+    "leftStickLeft",
+    "rightStickLeft",
+    "leftStickRight",
+    "rightStickRight",
+    "lsUp",
+    "rsUp",
+    "lsDown",
+    "rsDown",
+    "lsLeft",
+    "rsLeft",
+    "lsRight",
+    "rsRight",
+    "l2Full",
+    "r2Full",
+    "touchpad",
+    "touchpadLeft",
+    "touchpadQ1",
+    "touchpadQ2",
+    "touchpadQ3",
+    "touchpadQ4",
+    "touchpadRight"
+  ],
+  "selfBase" : {
+    "circle" : "pad_back",
+    "cross" : "pad_confirm",
+    "down" : "pad_down",
+    "home" : "pad_home",
+    "l1" : "pad_prevTab",
+    "l2" : "pad_prevSection",
+    "left" : "pad_left",
+    "leftStick" : "pad_move",
+    "options" : "pad_options",
+    "r1" : "pad_nextTab",
+    "r2" : "pad_nextSection",
+    "right" : "pad_right",
+    "rightStick" : "pad_scroll",
+    "triangle" : "pad_primary",
+    "up" : "pad_up"
+  },
+  "selfBaseSlots" : [
+    "cross",
+    "circle",
+    "square",
+    "triangle",
+    "create",
+    "options",
+    "optionsHold",
+    "l1",
+    "r1",
+    "l2",
+    "r2",
+    "l3",
+    "r3",
+    "home",
+    "touchpad",
+    "touchpadHold",
+    "up",
+    "down",
+    "left",
+    "right",
+    "leftStick",
+    "rightStick"
+  ]
+}

@@ -1,0 +1,24 @@
+{
+  "cases": [
+    { "input": "github.com", "expected": "github.com" },
+    { "input": "  GitHub.com. ", "expected": "github.com" },
+    { "input": "github.com...", "expected": "github.com" },
+    { "input": "https://Gist.GitHub.com/user/123?tab=1", "expected": "gist.github.com" },
+    { "input": "http://localhost:3000/dashboard", "expected": "localhost" },
+    { "input": "localhost", "expected": "localhost" },
+    { "input": "127.0.0.1", "expected": "127.0.0.1" },
+    { "input": "http://127.0.0.1:8080/api", "expected": "127.0.0.1" },
+    { "input": "192.168.1.10", "expected": "192.168.1.10" },
+    { "input": "999.0.0.1", "expected": null },
+    { "input": "127.0.0.01", "expected": null },
+    { "input": "1.2", "expected": null },
+    { "input": "not a domain", "expected": null },
+    { "input": "ftp://github.com", "expected": null },
+    { "input": "chrome://settings", "expected": null },
+    { "input": "file:///tmp/index.html", "expected": null },
+    { "input": "-bad.example.com", "expected": null },
+    { "input": "a..b.com", "expected": null },
+    { "input": "singlelabel", "expected": null },
+    { "input": "", "expected": null }
+  ]
+}

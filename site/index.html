@@ -1,0 +1,41 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>DS Control</title>
+<meta name="claude:search" content="The DS Control website: a scrolling animated tour of a free, open-source app that runs a computer with a PS5 DualSense controller. Each feature has a question mark with a beginner's explanation and a prompt to copy to an AI Agent, and the first prompt installs the app. Flat bold colours, a big 3D controller, Chinese and English.">
+<meta name="description" content="Turn your DualSense into a Vibe Coding companion. Free and open source, for macOS and Windows.">
+<!--
+  网页。动画就是宣传片那一套（show/），这里只加它旁边的东西：安装提示词、底下那条说明栏、小问号展开的说明、装好它、全部提示词。
+  不直接打开这个文件：先 node site/build.mjs，它把动画、字体和三维库拼进 site/dist，那个文件夹就是整个网页。
+-->
+<script>
+  // 第一次来的人按浏览器的语言；点过右上角就记住。score.js 从这里读。
+  try { if (!sessionStorage.getItem('lang')) sessionStorage.setItem('lang', localStorage.getItem('lang') || (/^zh/i.test(navigator.language) ? 'zh' : 'en')) } catch {}
+</script>
+<script type="importmap">{ "imports": { "three": "./three/three.module.min.js", "three/addons/": "./three/" } }</script>
+<link rel="stylesheet" href="show/show.css">
+<link rel="stylesheet" href="fonts.css">
+<link rel="stylesheet" href="site.css">
+</head>
+<body>
+<header id="top"><a id="brand" href="#top">DS <i>CONTROL</i></a><div id="menu"></div></header>
+<main>
+  <div id="scroll"><div id="pin">
+    <div id="stage" aria-hidden="true"></div>
+    <p id="wait"></p>
+    <aside id="guide" aria-live="polite" hidden></aside>
+    <div id="hud"></div>
+  </div><section id="hello"></section></div>
+  <section id="install"></section>
+  <section id="all"></section>
+  <section id="worry"></section>
+  <section id="why"></section>
+</main>
+<section id="tower" aria-hidden="true"></section>
+<footer id="foot"></footer>
+<div id="toast" role="status"></div>
+<script type="module" src="site.js"></script>
+</body>
+</html>

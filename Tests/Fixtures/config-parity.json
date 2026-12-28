@@ -1,0 +1,14 @@
+{
+  "about": "AC-CORE parity: the same validation result in the library alone (DSConfigTests) and with the App loaded (ds-padTests). `error` is the refused field, null when the file passes. `$shipped` stands for the shipped configuration.",
+  "cases": [
+    {"name": "empty", "config": {"schemaVersion": 1}, "error": null},
+    {"name": "shipped", "config": "$shipped", "error": null},
+    {"name": "slot action", "config": {"schemaVersion": 1, "base": {"l2": "copy"}}, "error": null},
+    {"name": "unknown action", "config": {"schemaVersion": 1, "base": {"l2": "no_such_action"}}, "error": "base.l2"},
+    {"name": "trigger use", "config": {"schemaVersion": 1, "triggerUses": {"safety-wall": "damped-wall"}}, "error": null},
+    {"name": "unknown trigger effect", "config": {"schemaVersion": 1, "triggerUses": {"safety-wall": "no-such-effect"}}, "error": "triggerUses.safety-wall-left"},
+    {"name": "effect by label", "config": {"schemaVersion": 1, "triggerUses": {"recording": "Confirm Wall"}}, "error": "triggerUses.recording"},
+    {"name": "light state", "config": {"schemaVersion": 1, "light": {"order": ["no-such-state"]}}, "error": "light.order"},
+    {"name": "unknown root", "config": {"schemaVersion": 1, "nope": 1}, "error": "$.nope"}
+  ]
+}

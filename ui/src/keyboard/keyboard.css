@@ -1,0 +1,29 @@
+/* X2: the floating keyboard (the panel fades it in and out natively). The key picker's caps (`.mac-keycap`) on the bar's plate; the focused cap a size up in the
+   acid colour, a pressed one dips. The panel is the page: it fills it, with room round the plate for the focus.
+   SHAPE-11 (design.md §3.17 客场): over another app the plate is a rounded shell (`--round-panel`) and the caps are tokens (`--round-token`). */
+html, body, #root { background: transparent; }
+.floating-keyboard { box-sizing: border-box; display: grid; gap: var(--space-8); margin: var(--space-8); padding: var(--space-12) var(--space-16);
+  border-radius: var(--round-panel); background: var(--bar); color: var(--on-bar); }
+.floating-keyboard .mac-keyboard-layout { grid-template-columns: minmax(0, 1fr) 150px; min-width: 0; }
+.floating-keyboard .mac-keycap { border-radius: var(--round-token); background: var(--slab); color: var(--on-slab); font-size: var(--text-legend); cursor: default;
+  transition: transform var(--motion-focus) var(--motion-ease), background var(--motion-focus) var(--motion-ease); }
+.floating-keyboard .mac-keycap[aria-pressed="true"] { box-shadow: inset 0 0 0 2px var(--acid); }
+.floating-keyboard .mac-keycap.is-lit { background: var(--on-slab); color: var(--slab); }
+.floating-keyboard .mac-keycap.is-focus { z-index: 1; background: var(--acid); color: var(--on-acid); transform: scale(1.14); }
+.floating-keyboard .mac-keycap.is-down { transform: scale(0.92); }
+.floating-keyboard .mac-keycap.is-focus.is-down { transform: scale(1.04); }
+/* KBD-MORE: ten hints (Options 中英 added) stay one line in either language: spread evenly over the keyboard's width,
+   at least a small gap apart, rather than a fixed wide gap that wraps the last one. */
+.floating-keyboard-hints { display: flex; flex-wrap: nowrap; justify-content: space-evenly; gap: var(--space-4); white-space: nowrap; font-size: var(--text-legend); color: var(--on-bar-2); }
+.floating-keyboard-hints > span { display: inline-flex; align-items: center; gap: var(--space-4); }
+/* SHAPE-11 (design.md §3.17): the shell's one slant — a short bar of 板 at the hint row's left end, cut at the theme's lean like
+   every slant on the page (`--cut-*` × its own height). */
+.floating-keyboard-hints::before { --h: 18px; content: ""; flex: none; align-self: center; width: calc(4px + var(--h) * (var(--cut-tl, 0) + var(--cut-tr, 0)));
+  height: var(--h); background: var(--slab);
+  clip-path: polygon(calc(var(--h) * var(--cut-tl, 0)) 0, calc(100% - var(--h) * var(--cut-tr, 0)) 0,
+    calc(100% - var(--h) * var(--cut-br, 0)) 100%, calc(var(--h) * var(--cut-bl, 0)) 100%); }
+/* KBD-SHIFT: the emoji page — the category bar over the recent row and the open category, in the same caps; the emoji a
+   size up, the recent row's name and its empty line small. */
+.floating-keyboard[data-page="emoji"] .mac-keyboard-layout { grid-template-columns: minmax(0, 1fr); }
+.floating-keyboard[data-page="emoji"] .mac-keycap { font-size: var(--text-option); }
+.floating-keyboard[data-page="emoji"] .mac-keycap-fixed { font-size: var(--text-legend); color: var(--on-bar-2); background: transparent; }

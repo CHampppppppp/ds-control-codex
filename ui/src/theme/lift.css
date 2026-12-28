@@ -1,0 +1,34 @@
+/* REFIT §2 · 层（design.md §3.12）。颜色还是平涂，不用渐变；叠在上面的一层往下投一道影子，看得出菜单有几层。
+   影子的颜色是「影」：浅色主题用字色，深色主题用黑。三档：
+     --lift-1  贴着的一层：卡片、按钮、选中的页签、焦点片
+     --lift-2  斜板：斜边往底的两侧投一道软影，贴边一条细线（SHAPE-02，§3.17 三层影子的第二层）
+     --lift-3  浮着的：清单里选中或有焦点的一行（压在板上）、抽屉、下拉的清单、取色面板
+   --lift-* 是 filter 的值（切过角的东西只能这样投影）；--cast-* 是同样三档的 box-shadow，给没切角的直角框。
+   辉光质感下光晕就是层次，不再叠影子；降级（低电量、掉帧）时只留贴边的那一道，不做模糊。
+   R3-02：都按主题作用域算（theme/scope.css）：每个作用域重新算一遍，用的是它自己的字色、质感和降级。 */
+:root, [data-theme-scope] {
+  --shade: var(--ink);
+  --shade-a: 14%; --shade-b: 16%;
+  --lift-1: drop-shadow(0 1px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent)) drop-shadow(0 6px 8px color-mix(in srgb, var(--shade) var(--shade-b), transparent));
+  --lift-2: drop-shadow(-1px 0 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent)) drop-shadow(1px 0 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent)) drop-shadow(0 0 18px color-mix(in srgb, var(--shade) calc(var(--shade-b) * 1.4), transparent));
+  --lift-3: drop-shadow(0 4px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent)) drop-shadow(0 28px 40px color-mix(in srgb, var(--shade) calc(var(--shade-b) * 1.5), transparent));
+  --cast-1: 0 1px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent), 0 6px 12px color-mix(in srgb, var(--shade) var(--shade-b), transparent);
+  --cast-2: 0 2px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent), 0 14px 28px color-mix(in srgb, var(--shade) var(--shade-b), transparent);
+  --cast-3: 0 4px 0 color-mix(in srgb, var(--shade) var(--shade-a), transparent), 0 28px 56px color-mix(in srgb, var(--shade) calc(var(--shade-b) * 1.5), transparent);
+  /* 卡片的底：底色往字色靠一点。深色主题靠得多一些（影子在深底上看不清，靠面的明暗分层）。 */
+  --card: color-mix(in srgb, var(--ink) 5%, var(--paper));
+  /* 圆角阶梯（design.md §3.17）：全 App 的圆角只有这三个值，加胶囊和圆；原生只画备忘面板的外壳，用同名同值的常量（AwayShape.swift）。
+     token 记号、单行输入、点选的标号；hud 多行编辑区、气泡、目标框、横幅、Agent 头条；panel 只在客场：随手记面板、虚拟键盘。 */
+  --round-token: 6px;
+  --round-hud: 10px;
+  --round-panel: 16px;
+}
+:root[data-tone="dark"], [data-theme-scope][data-tone="dark"] { --shade: #000; --shade-a: 55%; --shade-b: 60%; --card: color-mix(in srgb, var(--ink) 11%, var(--paper)); }
+:root[data-tex="glow"], [data-theme-scope][data-tex="glow"] { --lift-1: drop-shadow(0 0 0 transparent); --lift-2: drop-shadow(0 0 0 transparent); --lift-3: drop-shadow(0 0 0 transparent);
+  --cast-1: 0 0 0 1px color-mix(in srgb, var(--slab) 55%, transparent); --cast-2: var(--cast-1); --cast-3: 0 0 0 1px var(--slab), 0 0 24px color-mix(in srgb, var(--slab) 45%, transparent);
+  --card: color-mix(in srgb, var(--slab) 9%, var(--paper)); }
+:root[data-tex="holo"], [data-theme-scope][data-tex="holo"] { --card: color-mix(in srgb, var(--slab) 12%, var(--paper)); }
+:root[data-degrade~="lowPower"], :root[data-degrade~="overBudget"], [data-theme-scope][data-degrade~="lowPower"], [data-theme-scope][data-degrade~="overBudget"] {
+  --lift-1: drop-shadow(0 2px 0 color-mix(in srgb, var(--shade) var(--shade-b), transparent));
+  --lift-2: drop-shadow(0 4px 0 color-mix(in srgb, var(--shade) var(--shade-b), transparent));
+  --lift-3: drop-shadow(0 6px 0 color-mix(in srgb, var(--shade) var(--shade-b), transparent)); }

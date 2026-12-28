@@ -1,0 +1,113 @@
+
+
+.scene-cards { display: grid; gap: 12px; padding: 16px var(--space-16) var(--space-16); }
+.scene-card { min-width: 0; overflow: hidden; border: 1px solid var(--border-strong); border-radius: 0; background: var(--surface); }
+.scene-card[data-expanded="true"] { border-color: color-mix(in srgb, var(--accent) 48%, transparent); box-shadow: inset 3px 0 var(--accent); }
+.scene-card-head { display: grid; grid-template-columns: minmax(160px, 1.2fr) minmax(220px, 1fr) auto auto; gap: var(--space-16); align-items: center; padding: var(--space-16) var(--space-16); }
+.scene-card-identity { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: var(--space-4) 12px; align-items: center; min-width: 0; text-align: left; }
+.scene-card-identity strong { grid-column: 1; font-size: 15px; font-weight: 600; }
+/* F-15：说明折行，不省略（省略了没有别处能读全）。 */
+.scene-card-identity small { grid-column: 1; min-width: 0; color: var(--muted); font-size: var(--text-group); overflow-wrap: anywhere; }
+.scene-card-chevron { grid-column: 2; grid-row: 1 / span 2; color: var(--quiet); transition: transform 160ms var(--ease-out); }
+.scene-card[data-expanded="true"] .scene-card-chevron { transform: rotate(180deg); color: var(--accent-text); }
+
+.scene-card-body { max-height: 420px; overflow-y: auto; padding: 0 var(--space-16) 12px; border-top: 1px solid var(--border); background: var(--inset); }
+
+.scene-app-icon { display: grid; place-items: center; width: 34px; height: 34px; flex: 0 0 34px; border: 1px solid var(--border-strong); border-radius: 0; color: var(--accent-text); background: var(--accent-soft); }
+
+@media (max-width: 1050px) { .scene-hero { grid-template-columns: 1fr; } .scene-rule { max-width: none; } .scene-card-head { grid-template-columns: minmax(130px, 1.1fr) minmax(180px, 1fr) auto auto; gap: var(--space-8); } }
+@media (max-width: 760px) { .scene-preview { padding: 16px 12px var(--space-48); } .scene-hero { padding: var(--space-16); } .scene-rule { display: none; } .scene-panel-head { padding: var(--space-16); } .scene-toolbar, .scene-search { width: 100%; } .scene-card-head { grid-template-columns: minmax(0, 1fr) auto; } .scene-card-identity { grid-column: 1 / -1; } .scene-global-field { grid-column: 1; } .scene-count { display: none; } .scene-card-add { grid-column: 2; align-self: end; } }
+@media (max-width: 530px) { .scene-card-head { grid-template-columns: 1fr; } .scene-card-identity, .scene-global-field, .scene-card-add { grid-column: 1; } .scene-card-add { justify-self: start; } .scene-app-list-head { display: none; } .scene-app-row { grid-template-columns: 1fr 34px; gap: 8px; } .scene-app-name { grid-column: 1; grid-row: 1; } .scene-app-action { grid-column: 1 / -1; grid-row: 2; } .scene-app-remove { grid-column: 2; grid-row: 1; } }
+
+/* Four-category action flow, shared by global mappings and app scenes. */
+.scene-card-head { grid-template-columns: minmax(0, 1fr) auto auto; padding: var(--space-12) var(--space-16); }
+
+.scene-card-body { max-height: none; padding: 0 var(--space-16) 8px; }
+
+.scene-action-picker { display: grid; gap: var(--space-8); min-width: 0; }
+
+.scene-action-summary { color: var(--accent-text); font-size: var(--text-group); }
+
+@media (max-width: 760px) {
+  .scene-card-head { grid-template-columns: minmax(0, 1fr) auto; }
+  .scene-card-identity { grid-column: 1; }
+  .scene-card-add { grid-column: 2; }
+  .scene-global-row, .scene-app-row { grid-template-columns: minmax(0, 1fr) 34px; gap: var(--space-8); }
+  .scene-row-title, .scene-app-name { grid-column: 1; padding-top: 0; }
+  .scene-global-row > .scene-action-picker, .scene-app-action { grid-column: 1 / -1; }
+  .scene-app-remove { grid-column: 2; grid-row: 1; margin-top: 0; }
+}
+@media (max-width: 530px) {
+  .scene-card-identity { grid-column: 1; }
+  .scene-card-add { grid-column: 2; align-self: center; }
+  .scene-key-editor, .scene-text-editor { grid-template-columns: 1fr; }
+  .scene-category-options { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+
+/* Design 12: recording a combo, the trash, and locked built-in combos. */
+.combo-recorder, .combo-trash { display: grid; gap: var(--space-8); margin: 0 0 12px; padding: 12px; border: 1px solid var(--accent); border-radius: 0; background: var(--accent-soft); }
+.combo-trash { border-color: var(--border-strong); background: transparent; }
+
+.combo-recorder button, .combo-trash button { display: inline-flex; align-items: center; gap: 4px; min-height: 32px; padding: 0 var(--space-8); border: 1px solid var(--border-strong); border-radius: 0; }
+
+@keyframes combo-pulse { 50% { opacity: 0.3; } }
+
+/* Cards follow their own width, not the window's: two columns at the default window size are each ~500px. */
+.scene-cards { container-type: inline-size; }
+.scene-card-head { display: flex; align-items: center; gap: var(--space-8); }
+.scene-card-head > .scene-card-identity { flex: 1 1 auto; }
+
+@container (max-width: 620px) {
+  .scene-global-row, .scene-app-row { grid-template-columns: minmax(0, 1fr) 34px; gap: var(--space-8); }
+  .scene-row-title { padding-top: 0; }
+  .scene-global-row > .mapping-action-editor, .scene-app-row > .scene-app-action { grid-column: 1 / -1; }
+  .scene-app-row > .scene-app-name { grid-column: 1; grid-row: 1; }
+  .scene-app-row > .scene-app-remove { grid-column: 2; grid-row: 1; }
+  .scene-card-head .scene-card-add { padding-inline: var(--space-8); }
+}
+
+/* Design 13: the card last touched; a refused edit says why on the card itself. */
+.scene-card[data-focus='edited'] { animation: scene-card-flash 1.6s ease-out; }
+.scene-card[data-focus='refused'] { border-color: var(--failure); }
+
+@keyframes scene-card-flash { from { box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 45%, transparent); } to { box-shadow: none; } }
+
+/* PADUI 规范 1、3.10：一个键一行（键名 + 一行摘要），焦点进到这一行才展开；不要外框，用底色分区。 */
+.scene-cards { gap: var(--space-4); }
+.scene-card { position: relative; border: 0; border-radius: 0; background: transparent; }
+.scene-card:hover { background: var(--surface); }
+.scene-card[data-expanded="true"] { border: 0; background: var(--surface); box-shadow: inset 3px 0 var(--accent); }
+.scene-card-head { grid-template-columns: minmax(0, 1fr) auto; padding: var(--space-8) var(--space-12); }
+.scene-card-tools { display: inline-flex; align-items: center; gap: 8px; }
+/* 展开的箭头在行的最右边，不跟在藏起来的按钮前面（那样看着像停在半路）。 */
+.scene-card-head { position: relative; padding-right: calc(var(--space-12) + 16px + var(--space-8)); }
+.scene-card-chevron { position: absolute; right: var(--space-12); top: 50%; margin-top: -8px; }
+/* 行尾的「添加应用」「练习」「重录」「删除」平时不显示，焦点或鼠标在这一行时才出来。 */
+/* 只有展开的一行给按钮留位置；没展开时按钮浮在行尾，鼠标在行上才看得见，名字用整行宽，不提前折行。 */
+.scene-card:not([data-active]):not([data-expanded="true"]) .scene-card-tools { position: absolute; right: calc(var(--space-12) + 16px + var(--space-8)); background: var(--surface); }
+.scene-card:not([data-active]):not([data-expanded="true"]):not(:hover) .scene-card-tools { visibility: hidden; }
+
+.scene-card .scene-card-body { border-top: 0; background: transparent; }
+.scene-card[data-expanded="false"] .scene-card-detail { display: none; }
+
+/* UNIFY: the cards are laid out by the blocks (CardGrid); a key stays one line of the list (PADUI 规范 1), an opened one shows its Global and per-app boxes. */
+.binding-cards { min-width: 0; scroll-margin-top: 62px; }
+.binding-cards-heading { flex: 1 1 100%; display: grid; gap: var(--space-4); min-width: 0; }
+.binding-cards-heading h2 { margin: 0; font-size: var(--text-option); }
+.b-card-grid > .scene-cards { grid-column: 1 / -1; padding: 0; min-width: 0; }
+.scene-card-detail { display: grid; gap: var(--space-8); padding: var(--space-4) var(--space-12) var(--space-12); }
+.scene-card .scene-card-body { display: grid; gap: var(--space-8); max-height: none; padding: 0; overflow: visible; }
+.scene-card-detail .b-card { background: var(--inset); }
+.scene-card-detail .b-card-head h3 { display: inline-flex; align-items: center; gap: var(--space-4); font-size: 13px; }
+.scene-card-tools .ui-button { white-space: nowrap; }
+
+/* The installed-app picker (an edit drawer): the list of apps. */
+.app-picker-list { display: grid; gap: var(--space-4); max-height: min(52vh, 480px); margin: 0; padding: 0; overflow-y: auto; list-style: none; border: 1px solid var(--border); border-radius: 0; }
+.app-picker-list > li > .b-hint { padding: var(--space-16); text-align: center; }
+.app-picker-list .app-picker-app { display: flex; align-items: center; justify-content: flex-start; gap: 12px; width: 100%; height: auto; min-height: 52px; padding: 8px 12px; text-align: left; }
+.app-picker-name { display: grid; gap: 0; flex: 1; min-width: 0; }
+.app-picker-name strong { font-size: var(--text-hint); }
+.app-picker-name small { overflow: hidden; color: var(--muted); font-size: var(--text-group); font-weight: 400; text-overflow: ellipsis; white-space: nowrap; }
+.app-picker-state { color: var(--accent-text); font-size: 12px; }
+.app-picker-app:disabled .app-picker-state { color: var(--quiet); }
+

@@ -1,0 +1,42 @@
+/* R3-04 · 片（design.md §3.13 B）：放在板、底栏或抽屉上，装「要读、要写的内容」的一张实心的纸。
+   底色就是「底」，字就是「字」，直角，--cast-1 的影子（直角的东西用 box-shadow，和 --lift-1 同一档）。
+   片带自己的一套面变量：里面的次要字、分隔线、输入框的线都按「底」这个面取，不透出板的颜色。
+
+   面（data-surface）：slab 板 · bar 底栏 · drawer 抽屉 · sheet 片。站在板、底栏、抽屉上的输入框、多行文本、搜索框，
+   积木自己套上片（下面的选择器）；页面不选。下拉在哪个面上都是一种长相（inputs.css，SHAPE-06）；写字的地方在哪都是小圆角的框（SHAPE-04）。
+   原地写的标题（`look="title"`）没有框，站在哪个面上就用哪个面的字色，不套片。 */
+
+/* 先在根上记下「底」的一套颜色：板上的区域会改写 --paper / --ink（refit.css 的面），记下的不跟着变。
+   R3-02 的主题作用域在自己的元素上重写 --paper 等，这里跟着在那个元素上重新记一次。 */
+:root, [data-theme-scope] { --b-sheet: var(--paper); --b-on-sheet: var(--ink); --b-on-sheet-2: var(--ink-2); --b-on-sheet-3: var(--ink-3);
+  --b-sheet-rule: var(--rule); --b-sheet-card: var(--card); --b-sheet-gap: var(--space-16); }
+
+/* 片的面：一张片，和板、底栏、抽屉上的输入类控件。 */
+[data-surface="sheet"],
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) :is(.b-field, .b-field-area):not(:is([data-surface="sheet"], [data-surface="paper"]) *):where(:not([data-look="title"])) {
+  --paper: var(--b-sheet); --ink: var(--b-on-sheet); --ink-2: var(--b-on-sheet-2); --ink-3: var(--b-on-sheet-3); --rule: var(--b-sheet-rule);
+  --card: var(--b-sheet-card); --canvas: var(--paper); --chrome: var(--paper); --surface: var(--card); --raised: var(--card); --inset: var(--card);
+  --border: var(--rule); --border-strong: var(--ink-3); --text: var(--ink); --muted: var(--ink-2); --quiet: var(--ink-3);
+  color: var(--ink); }
+
+/* 一张片（Sheet）。站在底上（底已经是纸）：不再叠一张，只是一块内容。
+   站在板、底栏、抽屉上：实心、直角、贴着的一层影子，里面留白。 */
+.b-sheet { box-sizing: border-box; min-width: 0; border-radius: 0; }
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) .b-sheet:not(:is([data-surface="sheet"], [data-surface="paper"]) .b-sheet) {
+  padding: var(--space-12) var(--space-16); background: var(--paper); box-shadow: var(--cast-1);
+  /* 片里自己画框的东西（一块自己的编辑区）：底就是片，框线不要，片本身就是框。 */
+  --b-sheet-fill: var(--paper); --b-sheet-edge: transparent; }
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) .b-sheet[data-tight]:not(:is([data-surface="sheet"], [data-surface="paper"]) .b-sheet) { padding: 0; }
+
+/* 板、底栏、抽屉上的输入类控件：控件本身就是一张片。实心的底、不切斜角、一圈 --cast-1；
+   写字的地方和在底上一样是小圆角加一圈细线（inputs.css，SHAPE-04），一眼看得出哪里能写。 */
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) :is(.b-field > :is(.ui-input, .ui-textarea), .b-field-area > .ui-textarea):not(:is([data-surface="sheet"], [data-surface="paper"], [data-look="title"]) *) {
+  clip-path: none; padding-inline: var(--space-12); background: var(--paper); }
+/* ST-16E E-08：带图标的搜索框左边让出图标的位置（上一条的左右内边距更重，不让的话图标压在字上）。 */
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) .b-field.b-field-icon > :is(.ui-input, .ui-textarea):not(:is([data-surface="sheet"], [data-surface="paper"], [data-look="title"]) *) { padding-left: var(--space-32); }
+/* 影子不加权重（:where）：描一圈的焦点也是 box-shadow（refit.css），落上去时是它。 */
+:where(:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) :is(.b-field > :is(.ui-input, .ui-textarea), .b-field-area > .ui-textarea):not(:is([data-surface="sheet"], [data-surface="paper"], [data-look="title"]) *)) {
+  box-shadow: var(--cast-1); }
+/* 正在编辑：片上用一层很淡的板色，不整块染成板色（那样又成了「字压在板色上」）。 */
+:is([data-surface="slab"], [data-surface="bar"], [data-surface="drawer"]) :is(.b-field, .b-field-area) > [data-editing]:not(:is([data-surface="sheet"], [data-surface="paper"], [data-look="title"]) *) {
+  background: color-mix(in srgb, var(--slab) 8%, var(--paper)); }
