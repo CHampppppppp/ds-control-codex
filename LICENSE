@@ -1,21 +1,18 @@
-MIT License
+DS Control for Codex
 
-Copyright (c) 2026 Tian Xia
+Required Notice: Copyright 2026 CHampppppppp
 
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software, and to permit persons to whom the Software is
-furnished to do so, subject to the following conditions:
+The original contributions to this edition are provided under the
+PolyForm Noncommercial License 1.0.0. See licenses/PolyForm-Noncommercial-1.0.0.md
+or https://polyformproject.org/licenses/noncommercial/1.0.0.
+Commercial use of these contributions requires separate permission.
 
-The above copyright notice and this permission notice shall be included in all
-copies or substantial portions of the Software.
+This edition is based on DS Control by Tian Xia (Lunar13737), version 0.6.7,
+https://github.com/Lunar13737/ds-control/tree/b18d7577621b1b6b0ece970267c69c5c3a163334.
+The original DS Control code remains available under the MIT License in
+licenses/DS-Control-MIT.txt. The noncommercial terms apply only to this
+edition's original contributions. They do not restrict rights to the
+upstream code or any third-party material under its own license.
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
-IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
-FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
-AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
-LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
-OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
-SOFTWARE.
+See THIRD_PARTY_NOTICES.md for other credits and terms. In the Windows
+package the two license texts are next to this notice.

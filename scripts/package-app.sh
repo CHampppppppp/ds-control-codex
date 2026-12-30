@@ -151,7 +151,7 @@ mkdir -p "$app/Contents/Resources/locales"
 cp "$root"/locales/*.json "$app/Contents/Resources/locales/"
 rm -rf "$app/Contents/Resources/input-icons"   # KEY-ICONS: a second copy, for the hint bars the App drew itself
 # The license texts that go with every copy, with or without the interface (scripts/check-package-licenses.mjs checks them).
-cp "$root/LICENSE" "$app/Contents/Resources/DS-Control-MIT.txt"
+cp "$root/LICENSE" "$root/licenses/DS-Control-MIT.txt" "$root/licenses/PolyForm-Noncommercial-1.0.0.md" "$app/Contents/Resources/"
 cp "$root/Vendor/opus/COPYING" "$app/Contents/Resources/Opus-COPYING.txt"
 cp "$root/THIRD_PARTY_NOTICES.md" "$app/Contents/Resources/THIRD_PARTY_NOTICES.md"
 if $with_ui; then

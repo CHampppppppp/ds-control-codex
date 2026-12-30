@@ -103,6 +103,43 @@ final class AppSettingsTests: XCTestCase {
         launch().set("another", forKey: key); XCTAssertEqual(said, 1, "a refusal is said")
     }
 
+    func testCodexPresetFirstLaunchOnly() throws {
+        let kept = (Assets.shared, Configuration.live, ConfigurationStore.writer)
+        defer { (Assets.shared, Configuration.live, ConfigurationStore.writer) = kept }
+        let root = URL(fileURLWithPath: #filePath).deletingLastPathComponent().deletingLastPathComponent().deletingLastPathComponent()
+        let data = try Data(contentsOf: root.appendingPathComponent("config/codex-windows.json"))
+        let id = "win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App"
+        for language in ["en", "zh-Hans", ""] {
+            let folder = try ConfigFixture.directory()
+            defer { try? FileManager.default.removeItem(at: folder) }
+            let path = Paths.standardized(folder.path) + "/config.json"
+            let file = URL(fileURLWithPath: path)
+            if !language.isEmpty {
+                try Data(#"{"schemaVersion":1,"appearance":{"language":"\#(language)"}}"#.utf8).write(to: file)
+            }
+            func launch() -> AppSettings {
+                // An explicit --config requires a file. A normal first launch without one resolves to the seed.
+                let found = FileManager.default.fileExists(atPath: path)
+                    ? Configuration.resolve(arguments: ["--config", path])
+                    : Configuration.Resolution(configuration: .shipped, diagnostics: [], path: nil)
+                return AppSettings.open(found, arguments: ["--config", path],
+                                 writer: "test", local: LocalStore(), secrets: SecretSettings(FakeSecretStore(), say: { XCTFail($0) }),
+                                 firstRunPreset: data, move: .absent(because: "a test"), say: { XCTFail($0) })
+            }
+            let first = launch()
+            XCTAssertTrue(first.fresh)
+            if !language.isEmpty { XCTAssertEqual(first.store.current.appearance.language, language) }
+            XCTAssertEqual(first.store.current.apps[id]?.base["square"], .backspace)
+            let second = launch()
+            XCTAssertFalse(second.fresh)
+            XCTAssertEqual(second.store.current.apps[id]?.base["r2"], .return)
+            try Data(#"{"schemaVersion":1,"base":{"square":"tab"}}"#.utf8).write(to: file)
+            let existing = launch()
+            XCTAssertEqual(existing.store.current.base["square"], .tab)
+            XCTAssertNil(existing.store.current.apps[id])
+        }
+    }
+
     /// The Windows installer asks for the language before DS Control has run: the guide still begins, in that language.
     func testTheInstallersLanguageIsNotAnEarlierRun() throws {
         let kept = (Assets.shared, Configuration.live, ConfigurationStore.writer)

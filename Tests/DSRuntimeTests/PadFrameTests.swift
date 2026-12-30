@@ -5,6 +5,30 @@ import XCTest
 @testable import DSTesting
 
 final class PadFrameTests:XCTestCase {
+    func testSquareBackspaceFromControllerReportsAndL1Copy() {
+        let config = ConfigFixture.value(#""base":{"square":"backspace"},"macro":{"square":"copy"}"#)
+        let fixture = BluetoothFixture(configuration: config), rig = fixture.rig, pad = fixture.pad
+        defer { rig.close() }
+        fixture.connect(); rig.events = []
+        func keys() -> [Int] { rig.events.filter { $0.type == .keyDown }.map { Int(KeyboardEventObservation.code($0)) } }
+        pad.buttonX.setValue(1); rig.clock.advance(0.1)
+        pad.buttonX.setValue(0); rig.clock.advance(0.5)
+        XCTAssertEqual(keys(), [51])
+        rig.events = []
+        pad.buttonX.setValue(1); rig.clock.advance(0.38)
+        XCTAssertEqual(keys(), [51])
+        rig.clock.advance(1.04)
+        let held = keys()
+        XCTAssertTrue((11...13).contains(held.count), "one press, then about eleven repeats: \(held)")
+        XCTAssertTrue(held.allSatisfy { $0 == 51 })
+        pad.buttonX.setValue(0); rig.clock.advance(0.5)
+        XCTAssertEqual(keys(), held)
+        rig.events = []
+        pad.leftShoulder.setValue(1); rig.clock.advance(0.45)
+        pad.buttonX.setValue(1); rig.clock.advance(0.75)
+        pad.buttonX.setValue(0); pad.leftShoulder.setValue(0); rig.clock.advance(0.4)
+        XCTAssertEqual(keys(), [8])
+    }
     func testL1L2ComboSurvivesEngineResetAtPrefixAndCanRepeat() {
         let config=ConfigFixture.value(#""triggers":{"seq:l1+l2>right,left":"copy","seq:l1+l2>up":"paste"}"#)
         let fixture=BluetoothFixture(configuration:config),r=fixture.rig,pad=fixture.pad

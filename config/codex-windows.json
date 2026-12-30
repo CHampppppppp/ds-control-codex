@@ -1,0 +1,176 @@
+{
+  "apps" : {
+    "win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App" : {
+      "base" : {
+        "create" : "user:新建对话",
+        "home" : "user:活动视图",
+        "l1" : "user:上一个对话或标签",
+        "l2" : "escape",
+        "options" : "user:侧边栏",
+        "optionsHold" : "tab",
+        "r1" : "user:下一个对话或标签",
+        "r2" : "return",
+        "r3" : "user:Codex 命令菜单",
+        "square" : "backspace",
+        "triangle" : "user:下一个待处理对话"
+      },
+      "macro" : {
+        "l3" : "user:选择项目",
+        "r2" : "none",
+        "r3" : "user:最近模型",
+        "triangle" : "user:推理强度",
+        "up" : "user:引用文件"
+      },
+      "parameters" : {
+        "fastIncrease" : 0,
+        "pressThreshold" : 0.8,
+        "slowReduction" : 0
+      },
+      "triggers" : {
+        "chord:l1+r1" : "user:斜杠命令",
+        "chord:r1+circle" : "none",
+        "chord:r1+square" : "none",
+        "double:r1" : "none",
+        "hold:create" : "shift_tab"
+      }
+    }
+  },
+  "dictation" : {
+    "micLock" : false
+  },
+  "macros" : {
+    "dictation_toggle" : {
+      "keys" : {
+        "mac" : [
+          "AltRight"
+        ],
+        "win" : [
+          "AltRight",
+          "Space"
+        ]
+      }
+    },
+    "user:Codex 命令菜单" : {
+      "keyCodes" : [
+        59,
+        40
+      ],
+      "mode" : "tap"
+    },
+    "user:上一个对话或标签" : {
+      "keyCodes" : [
+        59,
+        56,
+        48
+      ],
+      "mode" : "tap"
+    },
+    "user:下一个对话或标签" : {
+      "keyCodes" : [
+        59,
+        48
+      ],
+      "mode" : "tap"
+    },
+    "user:下一个待处理对话" : {
+      "keyCodes" : [
+        59,
+        58,
+        0
+      ],
+      "mode" : "tap"
+    },
+    "user:侧边栏" : {
+      "keyCodes" : [
+        59,
+        11
+      ],
+      "mode" : "tap"
+    },
+    "user:最近模型" : {
+      "keyCodes" : [
+        58,
+        46
+      ],
+      "mode" : "tap"
+    },
+    "user:引用文件" : {
+      "steps" : [
+        {
+          "text" : "@"
+        }
+      ]
+    },
+    "user:打开 GitHub 页面" : {
+      "steps" : [
+        {
+          "open" : "github.com"
+        }
+      ]
+    },
+    "user:推理强度" : {
+      "keyCodes" : [
+        59,
+        56,
+        46
+      ],
+      "mode" : "tap"
+    },
+    "user:斜杠命令" : {
+      "steps" : [
+        {
+          "text" : "/"
+        }
+      ]
+    },
+    "user:新建对话" : {
+      "keyCodes" : [
+        59,
+        45
+      ],
+      "mode" : "tap"
+    },
+    "user:活动视图" : {
+      "keyCodes" : [
+        59,
+        58,
+        32
+      ],
+      "mode" : "tap"
+    },
+    "user:选择项目" : {
+      "keyCodes" : [
+        59,
+        58,
+        56,
+        31
+      ],
+      "mode" : "tap"
+    }
+  },
+  "parameters" : {
+    "comboWindow" : 0.1,
+    "idleSleepMinutes" : 30,
+    "lockScreenOnLock" : false,
+    "touchpadAcceleration" : 1,
+    "touchpadHoldThreshold" : 0.5,
+    "touchpadSensitivity" : 0.5
+  },
+  "schemaVersion" : 1,
+  "triggerEffects" : {
+    "apps" : {
+      "win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App" : {
+        "r2" : "audition-late-wall"
+      }
+    }
+  },
+  "triggers" : {
+    "chord:l1+r1" : "aida_toggle",
+    "chord:r1+circle" : "user:打开 GitHub 页面",
+    "chord:r1+square" : "user:打开 GitHub 页面",
+    "double:r1" : "memo_record",
+    "double:touchpad" : "none",
+    "tap:touchpadLeft" : "mouse_left",
+    "tap:touchpadRight" : "mouse_right"
+  }
+}

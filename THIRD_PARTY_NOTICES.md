@@ -1,5 +1,13 @@
 # Third-party notices
 
+## Windows notification area
+
+The [PlayStation icon](https://fontawesome.com/icons/playstation?style=brands)
+is from Font Awesome Free 6.7.2, copyright 2024 Fonticons, Inc.,
+licensed under [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/).
+The Windows build renders the SVG at multiple sizes in black and white on transparent backgrounds.
+PlayStation is a trademark of Sony Interactive Entertainment Inc.
+
 ## Input icons (Kenney Input Prompts)
 
 The 75 SVG key icons under `assets/icons/` (production copies in `ui/public/input-icons/`) are from

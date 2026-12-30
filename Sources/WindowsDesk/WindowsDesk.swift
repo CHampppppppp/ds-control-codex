@@ -144,7 +144,13 @@ package final class WindowsDesk {
             if let last = ending { ending = nil; last.wait.cancel(); last.tap() }
             if keysUp { taps.sync {} }                                              // before others go down, or the program ends
         }
-        endVoice = { finish(true) }
+        let mic = WindowsPage.microphoneLock
+        var restore: Cancellation?
+        let route = { (active: Bool) in
+            restore?.cancel(); restore = nil
+            mic.routeHold(active)
+        }
+        endVoice = { finish(true); route(false) }
         let toggle: (Bool) throws -> Void = { [unowned made] down in
             guard down else { return }
             let ended = ending != nil                                               // then this one starts, though the program still records
@@ -181,6 +187,10 @@ package final class WindowsDesk {
         var holding: Holding?, holds = 0
         let hold: (Bool) throws -> Void = { down in
             guard down else {
+                defer {
+                    restore?.cancel()
+                    restore = engine.schedule(after: 0.7) { mic.routeHold(false, wait: false) }
+                }
                 switch holding {
                 case .keys: try voiceOutput.send(false)
                 case .interface: older?.stop(doubaoSaid)
@@ -194,7 +204,7 @@ package final class WindowsDesk {
             let own = voiceKey().map(KeyOutput.keys)
             if let doubao = DoubaoKeys.current() {
                 if let why = before(own, doubao.hold, doubao) {
-                    if why != .off, own == nil, let older { holding = .interface; older.start(doubaoSaid); return }
+                    if why != .off, own == nil, let older { route(true); holding = .interface; older.start(doubaoSaid); return }
                     help(why, doubao.hold); throw why
                 }
                 holds += 1
@@ -202,7 +212,8 @@ package final class WindowsDesk {
                 if own == nil { expectWave(doubao, doubao.hold) { holding != nil && holds == this } }
             }
             holding = .keys
-            try voiceOutput.send(true)
+            route(true)
+            do { try voiceOutput.send(true) } catch { route(false); throw error }
         }
         let voiceLevel = WindowsVoiceLevel()
         pad = PadSession(

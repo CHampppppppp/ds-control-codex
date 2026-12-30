@@ -74,7 +74,26 @@ package final class MicrophoneLock {
     private let queue = DispatchQueue(label: "ds-control.microphone-lock")
     private let guardLock = NSLock()
     private var seen = Snapshot(), waitingSince: Double?, slowSince: Double?, pending = false
-    private var latest: (Bool, String?, ControllerTransport?) = (false, nil, nil)
+    private var latest: (Bool, String?, ControllerTransport?, Bool) = (false, nil, nil, false)
+    private var dictating = false
+
+    /// The Windows hold action switches before the voice key goes down. Other inputs remain untouched.
+    package func routeHold(_ active: Bool, wait: Bool = true) {
+        guard ownOverCable else { return }
+        dictating = active
+        check()
+        if wait { queue.sync {} }
+    }
+
+    private func holdTarget(_ devices: [Device], current: UInt32?, fallback: String?, transport: ControllerTransport?, active: Bool) -> Device? {
+        guard ownOverCable, let fallback, let home = devices.first(where: { $0.uid == fallback }),
+              let selected = devices.first(where: { $0.id == current }) else { return nil }
+        let pad: (Device) -> Bool = { self.isOwn($0) || $0.name.localizedCaseInsensitiveContains("DualSense") }
+        guard !pad(home), selected.id == home.id || pad(selected) else { return nil }
+        guard active, let transport else { return home }
+        if transport == .usb, let cable = devices.first(where: { pad($0) && !isOwn($0) }) { return cable }
+        return devices.first(where: isOwn) ?? home
+    }
     package private(set) var enabled = false, fallback: String?
     /// Where the two settings are kept (the App: its local settings); nil keeps them nowhere.
     private var remember: ((Bool, String?) -> Void)?, listening = false
@@ -136,13 +155,13 @@ package final class MicrophoneLock {
     /// Called on the main thread; the CoreAudio work happens on the queue. Changes that come while one check is
     /// queued or running are folded into one more check after it.
     private func check() {
-        let wanted = (enabled, fallback, transport())
+        let wanted = (enabled, fallback, transport(), dictating)
         guardLock.lock(); let queued = pending; pending = true; latest = wanted; guardLock.unlock()
         guard !queued else { return }
         queue.async { [weak self] in
             guard let self else { return }
-            self.guardLock.lock(); self.pending = false; let (enabled, fallback, transport) = self.latest; self.guardLock.unlock()
-            self.work(enabled: enabled, fallback: fallback, transport: transport)
+            self.guardLock.lock(); self.pending = false; let (enabled, fallback, transport, active) = self.latest; self.guardLock.unlock()
+            self.work(enabled: enabled, fallback: fallback, transport: transport, active: active)
         }
     }
     /// Runs one CoreAudio call, keeping `busy` up to date. True when it answered within `busyAfter`.
@@ -154,14 +173,16 @@ package final class MicrophoneLock {
         guardLock.lock(); waitingSince = nil; slowSince = quick ? nil : slowSince ?? start; guardLock.unlock()
         return (value, quick)
     }
-    private func work(enabled: Bool, fallback: String?, transport: ControllerTransport?) {
+    private func work(enabled: Bool, fallback: String?, transport: ControllerTransport?, active: Bool) {
         let ((devices, current), quick) = timed { (audio.devices(), audio.defaultInput()) }
         guardLock.lock(); seen = Snapshot(loaded: true, devices: devices, current: current); guardLock.unlock()
         guard quick else {
             queue.asyncAfter(deadline: .now() + Self.recheck) { AppEngine.loop.post { [weak self] in self?.check() } }
             return
         }
-        guard enabled, let target = Self.target(devices, fallback: fallback, transport: transport, isOwn: isOwn), current != target.id else { return }
+        let choice = enabled ? Self.target(devices, fallback: fallback, transport: transport, isOwn: isOwn)
+            : holdTarget(devices, current: current, fallback: fallback, transport: transport, active: active)
+        guard let target = choice, current != target.id else { return }
         let ((status, now), _) = timed { (audio.setDefaultInput(target.id), audio.defaultInput()) }
         guardLock.lock(); seen.current = now; guardLock.unlock()
         let message = status == 0 ? L10n.t("app.microphoneLock.restored.status", ["name": target.name]) : L10n.t("app.microphoneLock.restoreFailed.status", ["name": target.name, "status": status])

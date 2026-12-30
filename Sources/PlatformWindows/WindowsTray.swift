@@ -4,7 +4,7 @@ import PAL
 import WinSDK
 
 public final class WindowsTray: Tray, @unchecked Sendable {
-    /// The number of the program's icon in its resources (scripts/win/build-app.ps1).
+    /// Keep Explorer's notification identity stable when changing the tray artwork.
     static let iconID: UINT = 1
     private static let message = UINT(WM_APP) + 2
 
@@ -93,12 +93,27 @@ public final class WindowsTray: Tray, @unchecked Sendable {
         added = false
     }
 
-    /// At the size this system draws them.
+    /// Read the taskbar's theme separately from the application theme. Resource 1 is
+    /// still the application icon. The two tray icons use shared handles like programIcon.
     private static func icon() -> HICON? {
-        programIcon(GetSystemMetrics(SM_CXSMICON), GetSystemMetrics(SM_CYSMICON))
+        let width = GetSystemMetrics(SM_CXSMICON), height = GetSystemMetrics(SM_CYSMICON)
+        let key = #"Software\Microsoft\Windows\CurrentVersion\Themes\Personalize"#
+        var light: DWORD = 0, size = DWORD(MemoryLayout<DWORD>.size)
+        let result = RegGetValueW(HKEY_CURRENT_USER, wide(key), wide("SystemUsesLightTheme"),
+                                  DWORD(RRF_RT_REG_DWORD), nil, &light, &size)
+        let resource = result == ERROR_SUCCESS && light != 0 ? 3 : 2
+        if let icon = LoadImageW(GetModuleHandleW(nil), UnsafePointer<WCHAR>(bitPattern: resource),
+                                 UINT(IMAGE_ICON), width, height, UINT(LR_SHARED)) {
+            return icon.assumingMemoryBound(to: HICON__.self)
+        }
+        return programIcon(width, height)
     }
 
     private func handle(_ message: UINT, _ wParam: WPARAM, _ lParam: LPARAM) -> LRESULT? {
+        if added, message == UINT(WM_SETTINGCHANGE) || message == UINT(WM_THEMECHANGED) {
+            put()
+            return nil
+        }
         if message == taskbarCreated {
             put()
             return 0

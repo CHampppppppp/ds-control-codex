@@ -43,6 +43,17 @@ func emit(_ reply: CLIReply, json: Bool) -> Never {
 }
 
 var request = CLIRequest(words: words, agent: CLIAgent.name())
+if words.first == "codex-event" {
+    guard words.count == 2, ["done", "approval"].contains(words[1]) else { exit(2) }
+    let kind = words[1]
+    func call(_ args: [String]) -> CLIReply? { ask(CLIRequest(words: args, agent: CLIAgent.name())) }
+    if !offline, let state = call(["hand-back"]), state.ok, state.data["handedBack"] as? Bool == false,
+       state.data["connected"] as? Bool == true {
+        _ = call(["try", "event", "agent-" + kind])
+        _ = call(["try", "light", "agent-" + kind, "--for", "2s"])
+    }
+    exit(0)
+}
 
 // `apply <file|->`, `pick run <file|->`, `go` (standard input) and `--file <file|->` (a cue or an effect as JSON): the file is read here,
 // so the App never opens a path an Agent names.

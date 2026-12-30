@@ -28,6 +28,7 @@ package struct AppSettings {
 
     /// `move`: brings in what an older version kept elsewhere, through the transaction, and answers the configuration after it.
     package static func open(_ found: Configuration.Resolution, arguments: [String], writer: String, local: LocalStore, secrets: any SettingsDefaults,
+                             firstRunPreset: Data? = nil,
                              move: Part<(_ path: String, _ transaction: ConfigTransaction) -> Configuration>, say: @escaping (String) -> Void) -> AppSettings {
         let named = arguments.firstIndex(of: "--config").flatMap { arguments.dropFirst($0 + 1).first }
         let asked = Paths.expandingTilde(named ?? found.path ?? AppFolders.configuration() + "/config.json")
@@ -44,7 +45,11 @@ package struct AppSettings {
         local.use(directory: folder.path)
         // AC-CORE: every write goes through the transaction, into history/ beside the file; what is moved in too.
         let transaction = ConfigTransaction(history: ConfigHistory(directory: folder.appendingPathComponent("history", isDirectory: true)))
-        let moved = picked ? begin(found.configuration, path: path, transaction: transaction, say: say) : move.value?(path, transaction) ?? found.configuration
+        // Install the Windows edition's preset only on a clean first launch. Never layer it over a user's settings.
+        let preset = fresh && found.diagnostics.isEmpty ? firstRunPreset : nil
+        let moved = picked || preset != nil
+            ? begin(found.configuration, preset: preset, path: path, transaction: transaction, say: say)
+            : move.value?(path, transaction) ?? found.configuration
         let configuration = found.path != nil && found.diagnostics.isEmpty ? aidaShortcut(moved, path: path, transaction: transaction, local: local, say: say) : moved
         // CFG-CORE: what is in effect has this launch's command line over it, which is never written back.
         Configuration.live = configuration.applyingLaunch(arguments)
@@ -61,8 +66,12 @@ package struct AppSettings {
 
     /// The shipped configuration in the language that was picked. A file is read as differences from the built-in one, so all of
     /// it is saved now; when that fails, the next launch tries again.
-    private static func begin(_ read: Configuration, path: String, transaction: ConfigTransaction, say: (String) -> Void) -> Configuration {
+    private static func begin(_ read: Configuration, preset: Data?, path: String, transaction: ConfigTransaction, say: (String) -> Void) -> Configuration {
         var next = Configuration.shipped
+        if let preset {
+            do { next = try Configuration.validated(preset) }
+            catch { say("\(error)") }
+        }
         next.appearance.language = read.appearance.language
         do {
             // Read back, so that every app's layer has the language too: the store compares what it writes.

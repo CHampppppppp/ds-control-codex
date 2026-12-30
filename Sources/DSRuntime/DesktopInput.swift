@@ -514,6 +514,7 @@ package enum DesktopInput {
             blocked.formIntersection(sample.buttons)
             let pressed = sample.buttons.subtracting(previous.buttons).subtracting(blocked)
             let released = previous.buttons.subtracting(sample.buttons)
+            if released.contains(.square) { repeats[.square] = nil }
             defer { previous = sample }
             confirmation.released(sample)
             if !sample.actualButtons.contains(.l1) { confirmationHold=false }
@@ -747,9 +748,18 @@ package enum DesktopInput {
                         if !occupied {out.append(output)}
                     } else {out += baseAction(button)}
                 }
-                for (button, key): (Button, Key) in [(.square, .lineBreak), (.create, .backTab)] where fresh.contains(button) {
-                    _=key;out += baseAction(button)
+                // Pace held Backspace independently of faster arrow repeats. A tap always acts immediately.
+                if fresh.contains(.square) {
+                    out += baseAction(.square)
+                    if action("square", macro: false) == .backspace { repeats[.square] = (now, now) }
+                } else if cause == .tick, sample.buttons.contains(.square), !blocked.contains(.square),
+                          let held = repeats[.square], now - held.since >= configuration.parameters.repeatDelay,
+                          now - held.last >= max(0.09, configuration.parameters.repeatInterval),
+                          action("square", macro: false) == .backspace {
+                    repeats[.square] = (held.since, now)
+                    repeating = true; out += baseAction(.square); repeating = false
                 }
+                if fresh.contains(.create) { out += baseAction(.create) }
                 let deletion: DeleteRepeater.Input = cause == .tick
                     ? .tick(pressed: sample.buttons.contains(.triangle)) : .button(pressed: sample.buttons.contains(.triangle))
                 let repeatTriangle=deleteRepeater.handle(deletion, at: now)

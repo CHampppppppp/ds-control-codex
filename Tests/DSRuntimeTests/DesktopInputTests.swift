@@ -6,6 +6,24 @@ import DSProtocol
 import PAL
 
 final class ConfirmationInputTests: XCTestCase {
+    func testSquareBackspaceRepeatsOnlyUntilRelease() {
+        var config = Configuration.builtIn
+        config.base["square"] = .backspace
+        var rig = Rig(configuration: config)
+        let held = DesktopInput.Snapshot(buttons: [.square])
+        func count(_ events: [DesktopInput.Output]) -> Int {
+            events.filter { if case .configured("square", .backspace, _) = $0 { return true }; return false }.count
+        }
+        XCTAssertEqual(count(rig.send(held, at: 1)), 1)
+        XCTAssertEqual(count(rig.send(held, at: 1.3, cause: .tick)), 0)
+        XCTAssertEqual(count(rig.send(held, at: 1.41, cause: .tick)), 1)
+        XCTAssertEqual(count(rig.send(held, at: 1.42, cause: .tick)), 0)
+        XCTAssertEqual(count(rig.send(held, at: 1.48, cause: .tick)), 0)
+        XCTAssertEqual(count(rig.send(held, at: 1.51, cause: .tick)), 1)
+        XCTAssertEqual(count(rig.send(.init(), at: 1.52)), 0)
+        XCTAssertEqual(count(rig.send(.init(), at: 2, cause: .tick)), 0)
+        XCTAssertEqual(count(rig.send(held, at: 2.1)), 1)
+    }
     private struct Rig {
         var engine: DesktopInput.Engine
         var sample = DesktopInput.Snapshot()

@@ -27,6 +27,7 @@ New-Item -ItemType Directory -Force $work | Out-Null
 
 & node (Join-Path $root 'scripts\win\app-icon.mjs') (Join-Path $work 'app.ico')
 if ($LASTEXITCODE -ne 0) { throw 'the icon could not be made' }
+& (Join-Path $PSScriptRoot 'tray-icons.ps1') -Destination $work
 
 [IO.File]::WriteAllText((Join-Path $work 'app.manifest'), @"
 <?xml version="1.0" encoding="UTF-8" standalone="yes"?>
@@ -46,10 +47,12 @@ if ($LASTEXITCODE -ne 0) { throw 'the icon could not be made' }
   </application>
 </assembly>
 "@)
-# 1 ICON is what PlatformWindows.WindowsTray loads; 1 24 is the manifest's place.
+# Icon 1 is for the app and shortcuts. 2 and 3 are tray-only variants for dark and light taskbars.
 [IO.File]::WriteAllText((Join-Path $work 'app.rc'), @"
 #include <winver.h>
 1 ICON "app.ico"
+2 ICON "tray-white.ico"
+3 ICON "tray-black.ico"
 1 24 "app.manifest"
 VS_VERSION_INFO VERSIONINFO
 FILEVERSION $numbers
@@ -63,7 +66,7 @@ BEGIN
     BEGIN
       VALUE "FileDescription", "DS Control"
       VALUE "FileVersion", "$version"
-      VALUE "ProductName", "DS Control"
+      VALUE "ProductName", "DS Control - Codex Personal"
       VALUE "ProductVersion", "$version"
     END
   END
@@ -154,7 +157,8 @@ Copy-Item (Join-Path $root 'docs\agent-setup.md') $app -Force
 Copy-Item (Join-Path $root 'THIRD_PARTY_NOTICES.md'), (Join-Path $PSScriptRoot 'elevated.ps1') $app -Force
 Copy-Item (Join-Path $root 'ui\LICENSE') (Join-Path $app 'UI-LICENSE.txt') -Force
 # The license texts that go with every copy (scripts/check-package-licenses.mjs checks them below).
-Copy-Item (Join-Path $root 'LICENSE') (Join-Path $app 'DS-Control-MIT.txt') -Force
+Copy-Item (Join-Path $root 'licenses\DS-Control-MIT.txt'), (Join-Path $root 'LICENSE'), (Join-Path $root 'licenses\PolyForm-Noncommercial-1.0.0.md') $app -Force
+Copy-Item (Join-Path $root 'config\codex-windows.json'), (Join-Path $root 'config\codex-windows.txt') $app -Force
 Copy-Item (Join-Path $root 'Vendor\opus\COPYING') (Join-Path $app 'Opus-COPYING.txt') -Force
 Copy-Item (Join-Path $root 'Vendor\licenses\Swift-LICENSE.txt'), (Join-Path $root 'Vendor\licenses\ICU-LICENSE.txt') $app -Force
 $licenses = Join-Path $app 'licenses'

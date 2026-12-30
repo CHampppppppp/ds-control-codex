@@ -34,7 +34,7 @@ package enum CLIHandBack {
             lines.append(L10n.t(runtime.handedBack ? "cli.handBack.frontGiven.status" : "cli.handBack.frontKept.status", ["app": CLISpell.appName(front)]))
         }
         lines.append(L10n.t("cli.handBack.change.hint"))
-        return CLIReply(lines: lines, data: ["apps": list, "rules": Dictionary(uniqueKeysWithValues: rules.map { r in (r.setting, on.contains { $0.setting == r.setting }) })])
+        return CLIReply(lines: lines, data: ["apps": list, "handedBack": runtime.handedBack, "connected": runtime.controller != nil, "rules": Dictionary(uniqueKeysWithValues: rules.map { r in (r.setting, on.contains { $0.setting == r.setting }) })])
     }
 
     /// `hand-back set <app> give|keep|auto`: `auto` takes it off the list, so the rules decide.

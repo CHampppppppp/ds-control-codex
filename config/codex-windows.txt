@@ -1,0 +1,29 @@
+bind l1 keys ctrl+shift+tab --name 上一个对话或标签 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind r1 keys ctrl+tab --name 下一个对话或标签 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind double r1 action off --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind r1+circle action off --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind r1+square action off --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind triangle keys ctrl+option+a --name 下一个待处理对话 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold create action shift-tab --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App
+bind hold options action tab --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold l1 then triangle keys ctrl+shift+m --name 推理强度 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold l1 then r3 keys option+m --name 最近模型 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind square action backspace --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind options keys ctrl+b --name 侧边栏 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind ps keys ctrl+option+u --name 活动视图 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind create keys ctrl+n --name 新建对话 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind l1+r1 type / --name 斜杠命令 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold l1 then l3 keys ctrl+option+shift+o --name 选择项目 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold l1 then up type @ --name 引用文件 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind hold l1 then r2 action off --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+set speed-up 0 --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App
+set slow-down 0% --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App
+set lock-screen-on-lock off
+set press-threshold 80% --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App
+trigger rest r2 audition-late-wall --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App
+bind l2 action escape --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+bind r2 action return --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace
+unbind double touchpad
+set touchpad-hold 0.5s
+set mic-lock off
+bind r3 keys ctrl+k --name 'Codex 命令菜单' --app win:aumid:OpenAI.Codex_2p2nqsd0c76g0!App --replace

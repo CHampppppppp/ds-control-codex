@@ -11,7 +11,9 @@ import { fileURLToPath } from 'node:url'
 const root = join(dirname(fileURLToPath(import.meta.url)), '..'), [system, folder] = process.argv.slice(2)
 /** Path in the package: path in the repository. */
 const texts = {
-  'DS-Control-MIT.txt': 'LICENSE',
+  'DS-Control-MIT.txt': 'licenses/DS-Control-MIT.txt',
+  'LICENSE': 'LICENSE',
+  'PolyForm-Noncommercial-1.0.0.md': 'licenses/PolyForm-Noncommercial-1.0.0.md',
   'Opus-COPYING.txt': 'Vendor/opus/COPYING',
   'THIRD_PARTY_NOTICES.md': 'THIRD_PARTY_NOTICES.md',
   'UI-LICENSE.txt': 'ui/LICENSE',

@@ -7,6 +7,22 @@ import XCTest
 @testable import DSAudio
 
 final class MicrophoneLockRulesTests: XCTestCase {
+    func testVoiceHoldRoutesOnlyTheChosenPair() {
+        let pin = FakeInputPin()
+        pin.devices = [mac, wireless, pad, AudioInputDevice(id: 5, uid: "other", name: "External")]
+        pin.current = 1
+        let lock = MicrophoneLock(audio: .init(pin: pin), ownOverCable: true)
+        lock.transport = { .usb }
+        lock.configure(enabled: false, fallback: mac.uid)
+        lock.routeHold(true); XCTAssertEqual(pin.current, 3)
+        lock.routeHold(false); XCTAssertEqual(pin.current, 1)
+        lock.transport = { .bluetooth }
+        lock.routeHold(true); XCTAssertEqual(pin.current, 4)
+        pin.current = 5
+        lock.routeHold(false); lock.routeHold(true); XCTAssertEqual(pin.current, 5)
+        pin.current = 4; lock.transport = { nil }
+        lock.routeHold(false); XCTAssertEqual(pin.current, 1)
+    }
     let mac = AudioInputDevice(id: 1, uid: "mac", name: "MacBook Pro Microphone")
     let pad = AudioInputDevice(id: 3, uid: "pad", name: "DualSense Wireless Controller")
     let wireless = AudioInputDevice(id: 4, uid: MicrophoneLock.bluetoothUID, name: "DualSense Microphone")

@@ -71,6 +71,7 @@ let browser = WindowsWebEnvironment(interface: interface, folder: AppFolders.dat
 nonisolated(unsafe) var app: AppRun?, desk: WindowsDesk?, surface: WindowsAppWindow?, marks: MarksPage?
 engine.post {
     let settings = AppSettings.open(Configuration.startup, arguments: Configuration.launchArguments, writer: version, local: .shared, secrets: SecretSettings(WindowsSecretStore(), say: { print($0) }),
+                                    firstRunPreset: FileManager.default.contents(atPath: (WindowsProgram.path as NSString).deletingLastPathComponent + "/codex-windows.json"),
                                     move: .absent(because: "no version kept its settings elsewhere on Windows"), say: { print($0) })
     // The controller of the other computer, while it drives this one, is one more device (XP-307).
     let hid = HIDConnection(system: .combined(.live(), Handoff.shared.pad.system))
