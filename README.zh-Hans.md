@@ -9,7 +9,7 @@
 
 [**下载 Windows x64 安装包**](https://github.com/CHampppppppp/ds-control-codex/releases/latest/download/DS-Control-Codex-Windows-x64.exe) · [全部版本](https://github.com/CHampppppppp/ds-control-codex/releases) · **支持 USB 有线和蓝牙连接**
 
-基于 [Tian Xia（Lunar13737）](https://github.com/Lunar13737) 的原创项目 [DS Control](https://github.com/Lunar13737)，专为 Codex 优化。首次安装自带下列键位，升级时保留已有设置。
+基于 [Tian Xia（Lunar13737）](https://github.com/Lunar13737) 的原创项目 [DS Control](https://github.com/Lunar13737/ds-control)，专为 Codex 优化。首次安装自带下列键位，升级时保留已有设置。
 
 ## 按键速查
 
