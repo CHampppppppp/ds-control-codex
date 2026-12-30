@@ -17,24 +17,48 @@ Keep the Codex desktop app in focus. For L1 shortcuts, hold L1 and press the sec
 
 | Button | Action |
 | --- | --- |
-| ✕ / ○ | Left / right click |
-| □ | Backspace, hold to repeat |
+| ✕ | Left-click |
+| ○ | Right-click |
+| Tap □ | Backspace once |
+| Hold □ | Repeat Backspace |
 | △ | Jump to the next chat needing attention |
-| R2 / L2 | Send or confirm / cancel. On approval prompts, approve / decline |
-| Left / right stick | Move pointer / scroll |
-| D-pad | Move the caret or navigate menus |
-| Touchpad | Slide to move, click either side for left / right click, hold 0.5 s to dictate¹ |
-| L1 / R1 | Previous / next chat or tab |
-| Create / Options | New chat / toggle sidebar |
-| Hold Create / Options | Focus previous / next control |
+| R2 in the composer | Send the message |
+| R2 in a dialog | Confirm |
+| R2 at an approval prompt | Approve the request |
+| L2 in a dialog | Cancel |
+| L2 at an approval prompt | Decline the request |
+| Left stick | Move the pointer |
+| Right stick | Scroll the page |
+| D-pad while editing text | Move the caret |
+| D-pad in a menu | Change the selection |
+| Swipe on the touchpad | Move the pointer |
+| Click the left side of the touchpad | Left-click |
+| Click the right side of the touchpad | Right-click |
+| Hold the touchpad for 0.5 s | Start dictation¹ |
+| L1 in chats | Switch to the previous chat |
+| R1 in chats | Switch to the next chat |
+| L1 in tabs | Switch to the previous tab |
+| R1 in tabs | Switch to the next tab |
+| Double-tap L1 | Activate Direct Click |
+| Hold R1 | Switch apps |
+| Tap Create | Start a new chat |
+| Hold Create | Focus the previous control |
+| Tap Options | Toggle the sidebar |
+| Hold Options | Focus the next control |
 | PS | Toggle Activity view when available |
-| L3 / R3 | Middle click / command menu |
-| L1 + R1 / L1 + ↑ | Type `/` for commands / `@` to mention files |
-| L1 + □ / ✕ / ○ | Copy / paste / cut |
-| L1 + ← / → | Undo / redo |
-| L1 + L3 / R3 / △ | Project picker / recent models / reasoning effort |
-| Double-tap L1 / hold R1 | Direct click / switch apps |
-| Hold L3 + R3 | Show or hide the on-screen keyboard |
+| L3 | Middle-click |
+| R3 | Open the command menu |
+| Hold L3 + R3 together | Toggle the on-screen keyboard |
+| L1 + R1 | Type `/` for commands |
+| L1 + ↑ | Type `@` to mention a file |
+| L1 + □ | Copy |
+| L1 + ✕ | Paste |
+| L1 + ○ | Cut |
+| L1 + ← | Undo |
+| L1 + → | Redo |
+| L1 + L3 | Choose a project |
+| L1 + R3 | Choose a recent model |
+| L1 + △ | Choose the reasoning effort |
 
 ¹ Requires a configured dictation app. R2 sends Enter and L2 sends Esc at 80% travel. Check the focused control before confirming.
 
